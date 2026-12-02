@@ -3,211 +3,361 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🔥 200人神仙打架 • 終極喜愛度盲盒大亂鬥</title>
+  <title>🦋 200人童話秘境 • 夢幻喜愛度排序大亂鬥</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Canvas Confetti 煙花特效庫 -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+    :root {
+      --rose-mist: #ffd6e8;
+      --lavender-dream: #e6d9ff;
+      --sky-dew: #d6f1ff;
+      --cream-silk: #fffaf5;
+      --berry-ink: #3b1d4a;
+      --soft-plum: #6e4b82;
+    }
 
     body {
       font-family: 'Noto Sans TC', sans-serif;
-      background: #090514;
       min-height: 100vh;
-      color: #ffffff;
+      color: var(--berry-ink);
       overflow-x: hidden;
       position: relative;
-    }
-
-    /* 動態霓虹極光背景 */
-    .aurora-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
       background:
-        radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.38) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.42) 0%, transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.35) 0%, transparent 50%),
-        linear-gradient(135deg, #0b061d 0%, #170b33 50%, #240b36 100%);
-      animation: bgPulse 10s ease-in-out infinite alternate;
-    }
-    @keyframes bgPulse {
-      0% { filter: hue-rotate(0deg) brightness(1); }
-      100% { filter: hue-rotate(18deg) brightness(1.12); }
+        radial-gradient(circle at 12% 15%, rgba(255, 182, 217, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(196, 173, 255, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 75% 82%, rgba(168, 226, 255, 0.68) 0%, transparent 46%),
+        radial-gradient(circle at 22% 85%, rgba(255, 224, 185, 0.65) 0%, transparent 44%),
+        linear-gradient(145deg, #fff5fa 0%, #f5edff 48%, #ebf7ff 100%);
     }
 
-    /* 網格街機地板線條 */
-    .grid-overlay {
+    .fairytale-title-font {
+      font-family: 'Cinzel Decorative', 'Noto Sans TC', serif;
+    }
+
+    /* 華麗童話背景裝飾層 */
+    .fairytale-backdrop {
       position: fixed;
       inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(45px);
+      opacity: 0.65;
+      animation: orbFloat 9s ease-in-out infinite alternate;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.12); }
+    }
+
+    /* 童話城堡與星月剪影層 */
+    .castle-silhouette {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 190px;
       z-index: -1;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      pointer-events: none;
+      opacity: 0.24;
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: contain;
     }
 
-    /* 玻璃霓虹卡片 */
-    .neon-card {
-      background: rgba(24, 16, 48, 0.72);
-      backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    /* 透明蝴蝶特效層 */
+    #butterfly-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
     }
 
-    /* 閃卡流光邊框 */
-    .holo-box {
-      position: relative;
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.25), rgba(139, 92, 246, 0.25), rgba(56, 189, 248, 0.25));
-      border: 2px solid rgba(244, 114, 182, 0.65);
-      box-shadow: 0 0 28px rgba(236, 72, 153, 0.35), inset 0 0 18px rgba(168, 85, 247, 0.25);
+    .butterfly-actor {
+      position: absolute;
+      will-change: transform, opacity;
     }
 
-    /* 3D 街機按鈕 */
-    .btn-arcade-pink {
-      background: linear-gradient(135deg, #ff2a85 0%, #ff5e3a 100%);
-      box-shadow: 0 5px 0 #9d174d, 0 10px 25px rgba(255, 42, 133, 0.45);
-      transition: all 0.12s ease;
-    }
-    .btn-arcade-pink:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 #9d174d, 0 4px 12px rgba(255, 42, 133, 0.45);
+    .butterfly-body-tilt {
+      animation: butterflySway 3.4s ease-in-out infinite alternate;
     }
 
-    .btn-arcade-purple {
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-      box-shadow: 0 5px 0 #4338ca, 0 10px 25px rgba(139, 92, 246, 0.45);
-      transition: all 0.12s ease;
-    }
-    .btn-arcade-purple:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 #4338ca, 0 4px 12px rgba(139, 92, 246, 0.45);
+    .wing-left {
+      transform-origin: 50px 50px;
+      animation: flapLeft 0.42s ease-in-out infinite alternate;
     }
 
-    /* 排名徽章 */
-    .rank-1 { background: linear-gradient(135deg, #fde047, #f59e0b); color: #1e1b4b; box-shadow: 0 0 14px rgba(250, 204, 21, 0.6); }
-    .rank-2 { background: linear-gradient(135deg, #f1f5f9, #94a3b8); color: #0f172a; box-shadow: 0 0 10px rgba(226, 232, 240, 0.4); }
-    .rank-3 { background: linear-gradient(135deg, #fb923c, #b45309); color: #ffffff; box-shadow: 0 0 10px rgba(251, 146, 60, 0.4); }
-    .rank-other { background: rgba(255, 255, 255, 0.14); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.15); }
-
-    /* 動畫特效 */
-    @keyframes cardPop {
-      0% { transform: scale(0.75) rotate(-3deg); opacity: 0; }
-      70% { transform: scale(1.04) rotate(1deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    .wing-right {
+      transform-origin: 50px 50px;
+      animation: flapRight 0.42s ease-in-out infinite alternate;
     }
-    .animate-card-pop { animation: cardPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    @keyframes trashSpin {
+    @keyframes flapLeft {
+      0% { transform: rotateY(0deg) scaleX(1); }
+      100% { transform: rotateY(68deg) scaleX(0.35); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotateY(0deg) scaleX(1); }
+      100% { transform: rotateY(-68deg) scaleX(0.35); }
+    }
+
+    @keyframes butterflySway {
+      0% { transform: rotate(-10deg) translateY(-6px); }
+      100% { transform: rotate(10deg) translateY(8px); }
+    }
+
+    /* 閃爍星塵 */
+    .twinkle-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 0 10px rgba(244, 114, 182, 0.8), 0 0 18px rgba(167, 139, 250, 0.7);
+      animation: starTwinkle 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes starTwinkle {
+      0% { transform: scale(0.7) rotate(0deg); opacity: 0.35; }
+      100% { transform: scale(1.25) rotate(25deg); opacity: 0.95; }
+    }
+
+    /* 夢幻蕾絲奶霜玻璃卡片 */
+    .dream-card {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 14px 36px -10px rgba(168, 85, 247, 0.18),
+        0 4px 14px -2px rgba(244, 114, 182, 0.2),
+        inset 0 0 0 1.5px rgba(249, 168, 212, 0.45);
+    }
+
+    /* 水晶抽卡舞台 */
+    .crystal-stage {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 232, 244, 0.82), rgba(237, 226, 255, 0.86));
+      backdrop-filter: blur(20px);
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 42px -10px rgba(236, 72, 153, 0.25),
+        0 0 0 3px rgba(244, 114, 182, 0.25),
+        inset 0 1px 16px rgba(255, 255, 255, 0.9);
+    }
+
+    /* 銀色帶光澤夢幻字體 */
+    .silver-holo-text {
+      background: linear-gradient(120deg, #5b2c73 0%, #9d4edd 28%, #e0aaff 48%, #7bdff2 68%, #4a1d63 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(192, 132, 252, 0.25));
+    }
+
+    /* 果凍按壓按鈕 */
+    .jelly-pink {
+      background: linear-gradient(135deg, #ff7eb6 0%, #ff5c9d 55%, #c084fc 100%);
+      box-shadow: 0 6px 0 #d64584, 0 12px 24px rgba(255, 92, 157, 0.35);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+    }
+    .jelly-pink:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+    .jelly-pink:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 #d64584, 0 5px 12px rgba(255, 92, 157, 0.3);
+    }
+
+    .jelly-lavender {
+      background: linear-gradient(135deg, #9d8cff 0%, #c084fc 55%, #7dd3fc 100%);
+      box-shadow: 0 6px 0 #745ce0, 0 12px 24px rgba(139, 92, 246, 0.3);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+    }
+    .jelly-lavender:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+    .jelly-lavender:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 #745ce0, 0 5px 12px rgba(139, 92, 246, 0.25);
+    }
+
+    /* 名次徽章 */
+    .badge-1 {
+      background: linear-gradient(135deg, #ffe066, #ffb703, #ff8fab);
+      color: #4a154b;
+      box-shadow: 0 0 16px rgba(255, 183, 3, 0.55);
+    }
+    .badge-2 {
+      background: linear-gradient(135deg, #f8fafc, #cbd5e1, #e9d5ff);
+      color: #334155;
+      box-shadow: 0 0 10px rgba(203, 213, 225, 0.5);
+    }
+    .badge-3 {
+      background: linear-gradient(135deg, #fbcfe8, #f9a8d4, #fdba74);
+      color: #6b21a8;
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.45);
+    }
+    .badge-other {
+      background: rgba(255, 255, 255, 0.85);
+      color: #6b3fa0;
+      border: 1.5px solid rgba(216, 180, 254, 0.8);
+    }
+
+    @keyframes fairyPop {
+      0% { transform: scale(0.84) translateY(10px); opacity: 0; }
+      70% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-fairy-pop { animation: fairyPop 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes trashFly {
       0% { transform: scale(1) rotate(0deg); opacity: 1; }
-      100% { transform: scale(0.1) rotate(360deg) translateY(80px); opacity: 0; }
+      100% { transform: scale(0.15) rotate(280deg) translateY(65px); opacity: 0; }
     }
-    .animate-trash { animation: trashSpin 0.28s ease-in forwards; }
+    .animate-trash-fly { animation: trashFly 0.28s ease-in forwards; }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 15px rgba(244, 114, 182, 0.3); }
-      50% { box-shadow: 0 0 28px rgba(244, 114, 182, 0.7); }
+    .empty-slot-pulse {
+      animation: slotBreath 2.2s ease-in-out infinite;
     }
-    .slot-active { animation: pulseGlow 1.8s infinite; }
+    @keyframes slotBreath {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.25); }
+      50% { box-shadow: 0 0 18px 3px rgba(244, 114, 182, 0.35); }
+    }
 
     .dragging {
       opacity: 0.45;
-      transform: scale(0.98);
-      border: 2px dashed #f472b6 !important;
+      border: 2px dashed #ec4899 !important;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
     }
   </style>
 </head>
-<body class="pb-14 selection:bg-pink-500 selection:text-white">
-  <div class="aurora-bg"></div>
-  <div class="grid-overlay"></div>
+<body class="pb-16">
+
+  <!-- 童話柔光背景層 -->
+  <div class="fairytale-backdrop">
+    <div class="glow-orb w-80 h-80 bg-pink-300/60 top-6 -left-16"></div>
+    <div class="glow-orb w-96 h-96 bg-purple-300/60 top-32 -right-24" style="animation-delay: -3s;"></div>
+    <div class="glow-orb w-80 h-80 bg-sky-200/70 bottom-16 left-1/4" style="animation-delay: -6s;"></div>
+    <div class="glow-orb w-72 h-72 bg-amber-200/60 bottom-8 right-10" style="animation-delay: -2s;"></div>
+  </div>
+
+  <!-- 童話城堡與花蔓剪影 -->
+  <div class="castle-silhouette" id="castle-bg"></div>
+
+  <!-- 閃爍星光點綴 -->
+  <div class="twinkle-star text-lg top-24 left-[10%]">✦</div>
+  <div class="twinkle-star text-2xl top-44 right-[12%]" style="animation-delay: -0.9s;">✧</div>
+  <div class="twinkle-star text-base top-[58%] left-[7%]" style="animation-delay: -1.6s;">✦</div>
+  <div class="twinkle-star text-xl top-[72%] right-[8%]" style="animation-delay: -2.1s;">✧</div>
+
+  <!-- 透明蝴蝶飛舞特效層 -->
+  <div id="butterfly-layer" aria-hidden="true"></div>
 
   <!-- 頂部導航列 -->
-  <header class="max-w-3xl mx-auto px-4 pt-5 pb-3 flex items-center justify-between">
+  <header class="content-layer max-w-3xl mx-auto px-4 pt-6 pb-3 flex items-center justify-between">
     <div onclick="goHome()" class="cursor-pointer flex items-center gap-3 group">
-      <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
-        <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-400 via-purple-400 to-sky-300 p-[2px] shadow-md group-hover:scale-105 transition">
+        <div class="w-full h-full rounded-[14px] bg-white/90 flex items-center justify-center text-pink-500 text-xl">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
       </div>
       <div>
-        <h1 class="font-black text-lg sm:text-xl tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-pink-300 to-cyan-300">
-          200人神仙打架排位賽
+        <h1 class="fairytale-title-font font-black text-base sm:text-xl tracking-wide silver-holo-text">
+          200人童話秘境排位賽
         </h1>
-        <p id="db-status-badge" class="text-[11px] text-slate-300 flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-amber-400 inline-block animate-ping"></span> 連線檢查中...
+        <p id="db-status-badge" class="text-[11px] font-bold text-[#6e4b82] flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 檢查全服連線中...
         </p>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
-      <!-- 音效開關 -->
-      <button onclick="toggleSound()" id="btn-sound" class="w-10 h-10 rounded-xl neon-card hover:bg-white/15 flex items-center justify-center text-amber-300 transition" title="開關音效">
+      <button onclick="toggleSound()" id="btn-sound" class="w-10 h-10 rounded-2xl dream-card hover:bg-white flex items-center justify-center text-purple-600 transition" title="開關夢幻音效">
         <i class="fa-solid fa-volume-high"></i>
       </button>
-      <!-- 排行榜入口 -->
-      <button onclick="openLeaderboard('blind')" class="px-3.5 py-2.5 rounded-xl neon-card hover:bg-white/15 text-xs sm:text-sm font-black text-amber-300 transition flex items-center gap-1.5 border-amber-400/30">
-        <i class="fa-solid fa-trophy"></i> 全服榜
+      <button onclick="openLeaderboard('blind')" class="px-3.5 py-2.5 rounded-2xl dream-card hover:bg-white text-xs sm:text-sm font-black text-purple-800 transition flex items-center gap-1.5">
+        <i class="fa-solid fa-crown text-amber-500"></i> 夢幻榜單
       </button>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 mt-2">
+  <main class="content-layer max-w-3xl mx-auto px-4 mt-2">
 
-    <!-- ==================== 畫面 1：主選單 ==================== -->
-    <section id="view-home" class="space-y-6 animate-card-pop">
-      <div class="neon-card rounded-3xl p-6 sm:p-8 text-center space-y-3 relative overflow-hidden">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-black bg-gradient-to-r from-pink-500/30 to-purple-500/30 text-pink-200 border border-pink-400/40">
-          <span>🎲 200位跨界人物大亂鬥</span>
+    <!-- ==================== 畫面 1：童話主選單 ==================== -->
+    <section id="view-home" class="space-y-6 animate-fairy-pop">
+      <div class="crystal-stage rounded-[2rem] p-6 sm:p-8 text-center space-y-3 relative overflow-hidden">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full text-xs font-black bg-white/85 text-pink-600 border border-pink-200 shadow-sm">
+          <span>🦋 透明蝴蝶仙境</span>
+          <span>•</span>
+          <span>🎀 200位跨界人物</span>
           <span>•</span>
           <span>🗑️ 唔識即抌重抽</span>
         </div>
-        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white drop-shadow">
-          邊個先係你心目中嘅 <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-400">世一神壇</span>？
+
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight silver-holo-text leading-snug">
+          走入童話秘境，排定你嘅心水世一！
         </h2>
-        <p class="text-slate-300 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
-          神明、政治人物、泰百CP、AI、香港藝人、動漫角色同場對決！遇到唔識嘅人物直接抌落垃圾桶重抽，唔會扣佢分。
+
+        <p class="text-[#5c3b6e] text-xs sm:text-sm max-w-xl mx-auto leading-relaxed font-medium">
+          神明、歷史風雲、泰百CP、AI、香港藝人同動漫角色齊聚童話世界！抽到唔認識嘅人物可以直接抌入垃圾桶補抽，唔會影響佢嘅排名。
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-5">
         <!-- 玩法一：盲排鎖死制 -->
-        <div class="neon-card rounded-3xl p-6 flex flex-col justify-between border-pink-500/30 hover:border-pink-400 transition relative overflow-hidden group">
+        <div class="dream-card rounded-[2rem] p-6 flex flex-col justify-between group">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-lg bg-pink-500/20 text-pink-300 text-xs font-black">🔥 心跳刺激度 MAX</span>
-              <i class="fa-solid fa-bolt text-pink-400 text-xl group-hover:scale-125 transition"></i>
+              <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600 border border-pink-200 text-xs font-black">
+                ✨ 水晶盲盒 • 一步定生死
+              </span>
+              <span class="text-xl group-hover:scale-125 transition">🎀</span>
             </div>
-            <h3 class="text-2xl font-black text-white">玩法一：盲排鎖死制</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              每次盲抽 <strong class="text-pink-300">1 位</strong>人物，即刻決定擺第 1 至 7 名空位。<strong class="text-yellow-300">落子無悔！</strong> 留咗第 1 名空位等本命，點知最後抽中劉馬車？
+            <h3 class="text-2xl font-black text-[#431d54]">玩法一：盲排鎖死制</h3>
+            <p class="text-sm text-[#634275] leading-relaxed">
+              每次抽 <strong class="text-pink-600">1 位</strong>人物，即刻放入第 1 至 7 名空位。<strong class="text-purple-700">放低咗就鎖定唔可以改！</strong> 留定第 1 名等心水，定係搏運氣？
             </p>
           </div>
           <div class="mt-6 space-y-2.5">
-            <button onclick="startGame('blind')" class="w-full py-4 rounded-2xl btn-arcade-pink font-black text-base text-white tracking-wide flex items-center justify-center gap-2">
-              <i class="fa-solid fa-play"></i> 立即開抽（盲排模式）
+            <button onclick="startGame('blind')" class="w-full py-4 rounded-2xl jelly-pink font-black text-base text-white tracking-wide flex items-center justify-center gap-2">
+              <i class="fa-solid fa-sparkles"></i> 進入盲排仙境
             </button>
-            <button onclick="openLeaderboard('blind')" class="w-full py-2 rounded-xl text-xs font-bold text-pink-200/80 hover:text-white hover:bg-white/10 transition">
+            <button onclick="openLeaderboard('blind')" class="w-full py-2 rounded-xl text-xs font-bold text-purple-700 hover:bg-white/70 transition">
               查看盲排全服排行榜 →
             </button>
           </div>
         </div>
 
         <!-- 玩法二：同場自由排位制 -->
-        <div class="neon-card rounded-3xl p-6 flex flex-col justify-between border-indigo-500/30 hover:border-indigo-400 transition relative overflow-hidden group">
+        <div class="dream-card rounded-[2rem] p-6 flex flex-col justify-between group">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-black">⚖️ 理性對決 • 支援拖拉</span>
-              <i class="fa-solid fa-crown text-indigo-400 text-xl group-hover:scale-125 transition"></i>
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-200 text-xs font-black">
+                👑 收藏卡陣 • 自由調位
+              </span>
+              <span class="text-xl group-hover:scale-125 transition">🦋</span>
             </div>
-            <h3 class="text-2xl font-black text-white">玩法二：同場自由排位</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              一次過抽出 <strong class="text-indigo-300">7 位</strong>人物同場大亂鬥！直接拖拉或者點擊調位，唔識就抌垃圾桶換人，排到最完美先提交！
+            <h3 class="text-2xl font-black text-[#431d54]">玩法二：同場自由排位</h3>
+            <p class="text-sm text-[#634275] leading-relaxed">
+              一次抽出 <strong class="text-purple-700">7 位</strong>人物同場亮相！可以拖拉卡片、點擊交換或撳上下箭咀調位，唔識就抌垃圾桶換人，排到最靚先提交！
             </p>
           </div>
           <div class="mt-6 space-y-2.5">
-            <button onclick="startGame('free')" class="w-full py-4 rounded-2xl btn-arcade-purple font-black text-base text-white tracking-wide flex items-center justify-center gap-2">
-              <i class="fa-solid fa-play"></i> 立即開抽（自由排位）
+            <button onclick="startGame('free')" class="w-full py-4 rounded-2xl jelly-lavender font-black text-base text-white tracking-wide flex items-center justify-center gap-2">
+              <i class="fa-solid fa-crown"></i> 進入自由排位
             </button>
-            <button onclick="openLeaderboard('free')" class="w-full py-2 rounded-xl text-xs font-bold text-indigo-200/80 hover:text-white hover:bg-white/10 transition">
+            <button onclick="openLeaderboard('free')" class="w-full py-2 rounded-xl text-xs font-bold text-purple-700 hover:bg-white/70 transition">
               查看自由排位排行榜 →
             </button>
           </div>
@@ -217,101 +367,103 @@
 
     <!-- ==================== 畫面 2：盲排鎖死進行中 ==================== -->
     <section id="view-blind" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
-        <span class="px-3 py-1 rounded-full text-xs font-black bg-pink-500/25 text-pink-200 border border-pink-400/40">
-          ⚡ 玩法一：盲排鎖死制
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <span class="px-3.5 py-1 rounded-full text-xs font-black bg-white/85 text-pink-600 border border-pink-200 shadow-sm">
+          ✨ 玩法一：盲排鎖死制
         </span>
-        <div class="flex items-center gap-3 text-xs font-bold">
-          <span class="text-amber-300" id="blind-progress-text">進度：0 / 7</span>
-          <span class="text-slate-400" id="blind-pool-info">候補：199 人</span>
+        <div class="flex items-center gap-3 text-xs font-black">
+          <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800" id="blind-progress-text">進度：0 / 7</span>
+          <span class="text-[#6e4b82]" id="blind-pool-info">候補：199 人</span>
         </div>
       </div>
 
-      <!-- 當前抽中閃卡 -->
-      <div id="blind-stage-box" class="holo-box rounded-3xl p-5 sm:p-6 text-center space-y-4 transition-all">
-        <div class="flex items-center justify-center gap-2">
-          <span id="blind-char-tag" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-white/15 text-cyan-200">✨ 神秘選手</span>
+      <!-- 水晶抽卡舞台 -->
+      <div class="crystal-stage rounded-[2rem] p-6 text-center space-y-4">
+        <div>
+          <span id="blind-char-tag" class="inline-block px-3 py-1 rounded-full text-xs font-black bg-white/90 text-purple-700 border border-purple-200 shadow-sm">
+            🌸 童話抽卡中
+          </span>
         </div>
 
-        <div id="blind-current-card" class="py-4 px-6 rounded-2xl bg-black/40 border border-white/20 mx-auto max-w-md shadow-inner">
-          <h3 id="blind-current-name" class="text-2xl sm:text-4xl font-black text-white tracking-wide break-words drop-shadow">
+        <div id="blind-current-card" class="py-5 px-6 rounded-3xl bg-white/85 border-2 border-pink-200/90 mx-auto max-w-md shadow-inner">
+          <h3 id="blind-current-name" class="text-2xl sm:text-4xl font-black silver-holo-text tracking-wide break-words">
             載入中...
           </h3>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button onclick="rerollBlind()" id="btn-blind-trash" class="px-5 py-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-white font-black text-xs sm:text-sm shadow-lg shadow-rose-600/30 transition flex items-center gap-2 active:scale-95">
-            <i class="fa-solid fa-trash-can"></i> 唔識佢！抌垃圾桶重抽
+        <div class="flex justify-center">
+          <button onclick="rerollBlind()" id="btn-blind-trash" class="px-5 py-2.5 rounded-2xl bg-white/90 hover:bg-rose-50 text-rose-500 border-2 border-rose-200 font-black text-xs sm:text-sm shadow-sm transition flex items-center gap-2 active:scale-95 disabled:opacity-40">
+            <i class="fa-solid fa-trash-can"></i> 唔識佢！抌入垃圾桶重抽
           </button>
         </div>
       </div>
 
       <!-- 7 個排位空槽 -->
-      <div class="space-y-2" id="blind-slots-container"></div>
+      <div class="space-y-2.5" id="blind-slots-container"></div>
     </section>
 
     <!-- ==================== 畫面 3：同場自由排位進行中 ==================== -->
     <section id="view-free" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
-        <span class="px-3 py-1 rounded-full text-xs font-black bg-indigo-500/25 text-indigo-200 border border-indigo-400/40">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <span class="px-3.5 py-1 rounded-full text-xs font-black bg-white/85 text-purple-700 border border-purple-200 shadow-sm">
           👑 玩法二：同場自由排位
         </span>
-        <span class="text-xs font-bold text-slate-300" id="free-pool-info">候補：192 人</span>
+        <span class="text-xs font-black text-[#6e4b82]" id="free-pool-info">候補：192 人</span>
       </div>
 
-      <div class="neon-card rounded-2xl p-3.5 text-xs sm:text-sm text-cyan-100 flex items-center justify-between gap-2 border-cyan-400/30">
-        <span>✨ <strong>自由調位：</strong>直接<strong>拖拉卡片</strong>、點擊兩張交換，或者撳 <strong>▲▼</strong> 排好 1–7 名！</span>
+      <div class="dream-card rounded-2xl p-3.5 text-xs sm:text-sm text-[#563569] font-bold flex items-center justify-between gap-2">
+        <span>🦋 拖拉卡片、點擊兩張交換，或者撳 <strong>▲▼</strong> 排好第 1 至 7 名；唔識就撳垃圾桶換人！</span>
       </div>
 
       <div class="space-y-2.5" id="free-list-container"></div>
 
       <div class="pt-3 flex gap-3">
-        <button onclick="goHome()" class="px-5 py-4 rounded-2xl neon-card hover:bg-white/15 font-bold text-slate-300 transition">
-          放棄
+        <button onclick="goHome()" class="px-5 py-4 rounded-2xl dream-card hover:bg-white font-black text-[#6e4b82] transition">
+          返回
         </button>
-        <button onclick="submitFreeRanking()" class="flex-1 py-4 rounded-2xl btn-arcade-purple font-black text-base text-white tracking-wide">
-          🎉 排好啦！鎖定提交賽果
+        <button onclick="submitFreeRanking()" class="flex-1 py-4 rounded-2xl jelly-lavender font-black text-base text-white tracking-wide">
+          👑 排好啦！提交童話排位
         </button>
       </div>
     </section>
 
     <!-- ==================== 畫面 4：本局結算 + 戰報分享 ==================== -->
-    <section id="view-result" class="hidden space-y-5 animate-card-pop">
-      <div class="holo-box rounded-3xl p-6 text-center space-y-3">
-        <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-black">
-          ✅ 賽果已即時同步至全服排行榜
+    <section id="view-result" class="hidden space-y-5 animate-fairy-pop">
+      <div class="crystal-stage rounded-[2rem] p-6 text-center space-y-3">
+        <div class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-black">
+          ✦ 已同步至全服排行榜 ✦
         </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-white">本局神仙排位戰報</h2>
-        <p id="result-roast-comment" class="text-sm sm:text-base font-bold text-yellow-200 bg-black/30 rounded-2xl p-3.5 border border-yellow-400/25">
-          系統分析緊你嘅品味...
+        <h2 class="text-2xl sm:text-3xl font-black silver-holo-text">本局童話排位戰報</h2>
+        <p id="result-roast-comment" class="text-sm font-bold text-[#4c285e] bg-white/80 rounded-2xl p-3.5 border border-pink-200">
+          正在生成童話評語...
         </p>
       </div>
 
-      <div class="neon-card rounded-3xl p-5 space-y-2" id="result-summary-list"></div>
+      <div class="dream-card rounded-[2rem] p-5 space-y-2" id="result-summary-list"></div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <button onclick="copyShareText()" id="btn-copy-share" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-share-nodes"></i> 複製戰報挑機朋友
+        <button onclick="copyShareText()" id="btn-copy-share" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-300 via-pink-300 to-purple-300 text-[#3b1d4a] font-black text-sm shadow-md hover:brightness-105 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-wand-sparkles"></i> 複製戰報分享
         </button>
-        <button id="btn-play-again" class="py-3.5 px-4 rounded-2xl btn-arcade-pink font-black text-sm text-white flex items-center justify-center gap-2">
+        <button id="btn-play-again" class="py-3.5 px-4 rounded-2xl jelly-pink font-black text-sm text-white flex items-center justify-center gap-2">
           <i class="fa-solid fa-rotate-right"></i> 再玩一局
         </button>
-        <button id="btn-view-mode-lb" class="py-3.5 px-4 rounded-2xl neon-card hover:bg-white/15 font-black text-sm text-white flex items-center justify-center gap-2">
-          <i class="fa-solid fa-trophy text-amber-400"></i> 睇全服榜
+        <button id="btn-view-mode-lb" class="py-3.5 px-4 rounded-2xl dream-card hover:bg-white font-black text-sm text-[#431d54] flex items-center justify-center gap-2">
+          <i class="fa-solid fa-crown text-amber-500"></i> 查看榜單
         </button>
       </div>
     </section>
 
     <!-- ==================== 畫面 5：全服排行榜 ==================== -->
-    <section id="view-leaderboard" class="hidden space-y-5 animate-card-pop">
+    <section id="view-leaderboard" class="hidden space-y-5 animate-fairy-pop">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl neon-card hover:bg-white/15 text-sm font-black flex items-center gap-2">
-          <i class="fa-solid fa-arrow-left text-pink-400"></i> 返回主頁
+        <button onclick="goHome()" class="px-4 py-2 rounded-2xl dream-card hover:bg-white text-sm font-black text-[#431d54] flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left text-pink-500"></i> 返回主頁
         </button>
 
-        <div class="flex p-1 rounded-2xl neon-card">
+        <div class="flex p-1 rounded-2xl dream-card">
           <button id="tab-lb-blind" onclick="switchLeaderboardTab('blind')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition">
-            ⚡ 盲排鎖死榜
+            ✨ 盲排鎖死榜
           </button>
           <button id="tab-lb-free" onclick="switchLeaderboardTab('free')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition">
             👑 自由排位榜
@@ -319,25 +471,25 @@
         </div>
       </div>
 
-      <div class="neon-card rounded-3xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+      <div class="dream-card rounded-[2rem] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/70 pb-3.5">
           <div>
-            <h2 id="lb-title" class="text-xl font-black text-white">盲排鎖死制 • 全服喜愛度榜</h2>
-            <p class="text-xs text-slate-300 mt-1">
-              公平勝率算法（第1名 100% ～ 第7名 0%）｜有效登場滿 <strong class="text-amber-300">3 次</strong> 正式上榜
+            <h2 id="lb-title" class="text-xl font-black text-[#431d54]">盲排鎖死制 • 全服喜愛度榜</h2>
+            <p class="text-xs text-[#6e4b82] mt-1 font-medium">
+              公平勝率算法（第1名 100% ～ 第7名 0%）｜有效登場滿 <strong class="text-pink-600">3 次</strong> 正式上榜
             </p>
           </div>
-          <input type="text" id="lb-search" oninput="renderLeaderboard()" placeholder="🔍 搜尋人物..." class="px-3.5 py-2 rounded-xl bg-black/40 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pink-400 w-full sm:w-48" />
+          <input type="text" id="lb-search" oninput="renderLeaderboard()" placeholder="🔍 搜尋人物..." class="px-3.5 py-2 rounded-2xl bg-white/90 border border-purple-200 text-sm text-[#3b1d4a] placeholder-purple-300 focus:outline-none focus:border-pink-400 w-full sm:w-48" />
         </div>
 
         <div id="lb-qualified-list" class="space-y-2.5">
-          <p class="text-center text-slate-400 py-8">載入全服數據中...</p>
+          <p class="text-center text-[#6e4b82] py-8">載入全服數據中...</p>
         </div>
       </div>
 
-      <div class="neon-card rounded-3xl p-5 space-y-3">
-        <h3 class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-2">
-          <i class="fa-solid fa-hourglass-half"></i> 累積數據中（有效排位未滿 3 次，暫不計入正式排名）
+      <div class="dream-card rounded-[2rem] p-5 space-y-3">
+        <h3 class="text-xs sm:text-sm font-black text-purple-800 flex items-center gap-2">
+          <i class="fa-solid fa-seedling text-pink-500"></i> 累積數據中（有效排位未滿 3 次，暫不計入正式排名）
         </h3>
         <div id="lb-pending-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
@@ -351,7 +503,7 @@
 
   <script>
     // =========================================================================
-    // Firebase 連線設定（已填入你的專屬全服資料庫設定）
+    // Firebase 全服資料庫設定
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyAEPatuXWBQDWBXpHjIKTMGWVhhTv09Ogo",
@@ -364,34 +516,127 @@
     };
 
     // =========================================================================
-    // 網頁合成器音效系統（無需外部音檔，純 Web Audio API 即時發聲）
+    // 童話城堡剪影 SVG 與透明蝴蝶特效生成
+    // =========================================================================
+    function initCastleBackdrop() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" preserveAspectRatio="none">
+          <path fill="#b794f4" d="M0,220 L0,165 L60,165 L60,130 L80,110 L100,130 L100,165 L150,165 L150,145 L170,145 L170,165 L230,165 L230,95 L250,55 L270,95 L270,125 L310,125 L310,75 L335,28 L360,75 L360,115 L405,115 L405,50 L430,8 L455,50 L455,120 L510,120 L510,85 L532,45 L554,85 L554,155 L630,155 L630,110 L652,72 L674,110 L674,155 L760,155 L760,92 L785,48 L810,92 L810,145 L880,145 L880,105 L902,68 L924,105 L924,160 L1010,160 L1010,120 L1030,88 L1050,120 L1050,165 L1200,165 L1200,220 Z"/>
+        </svg>`;
+      document.getElementById("castle-bg").style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    }
+
+    function createTranslucentButterflySVG(palette) {
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="${palette.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${palette.c1}" stop-opacity="0.72"/>
+              <stop offset="55%" stop-color="${palette.c2}" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.75"/>
+            </linearGradient>
+          </defs>
+          <g class="butterfly-body-tilt">
+            <!-- 左翼（半透明翅膀 + 細緻花紋） -->
+            <g class="wing-left">
+              <path d="M50,48 C34,20 8,16 10,40 C11,53 28,56 48,52 C32,58 18,74 28,84 C37,92 48,74 50,56 Z"
+                    fill="url(#${palette.id})" stroke="${palette.stroke}" stroke-width="1.6"/>
+              <circle cx="26" cy="36" r="5" fill="rgba(255,255,255,0.65)"/>
+              <circle cx="34" cy="72" r="3.5" fill="rgba(255,255,255,0.6)"/>
+            </g>
+            <!-- 右翼（半透明翅膀 + 細緻花紋） -->
+            <g class="wing-right">
+              <path d="M50,48 C66,20 92,16 90,40 C89,53 72,56 52,52 C68,58 82,74 72,84 C63,92 52,74 50,56 Z"
+                    fill="url(#${palette.id})" stroke="${palette.stroke}" stroke-width="1.6"/>
+              <circle cx="74" cy="36" r="5" fill="rgba(255,255,255,0.65)"/>
+              <circle cx="66" cy="72" r="3.5" fill="rgba(255,255,255,0.6)"/>
+            </g>
+            <!-- 蝴蝶身體與觸鬚 -->
+            <ellipse cx="50" cy="52" rx="2.4" ry="14" fill="rgba(255,255,255,0.9)" stroke="${palette.stroke}" stroke-width="1"/>
+            <path d="M49,39 Q44,29 39,28 M51,39 Q56,29 61,28" fill="none" stroke="${palette.stroke}" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+    }
+
+    function spawnTranslucentButterflies() {
+      const layer = document.getElementById("butterfly-layer");
+      const palettes = [
+        { id: "bfGrad1", c1: "#ff9ebb", c2: "#e0b0ff", stroke: "rgba(255,255,255,0.9)" },
+        { id: "bfGrad2", c1: "#a5e4ff", c2: "#d8b4fe", stroke: "rgba(255,255,255,0.92)" },
+        { id: "bfGrad3", c1: "#ffd6a5", c2: "#ffadad", stroke: "rgba(255,255,255,0.9)" },
+        { id: "bfGrad4", c1: "#fbcfe8", c2: "#bae6fd", stroke: "rgba(255,255,255,0.95)" }
+      ];
+
+      const count = 9;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        const size = 44 + Math.random() * 34;
+        const pal = palettes[i % palettes.length];
+        el.className = "butterfly-actor";
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.innerHTML = createTranslucentButterflySVG(pal);
+        layer.appendChild(el);
+
+        animateSingleButterfly(el, i * 1800);
+      }
+    }
+
+    function animateSingleButterfly(el, delay) {
+      setTimeout(() => {
+        const launch = () => {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const fromLeft = Math.random() > 0.45;
+          const startX = fromLeft ? -80 : vw + 80;
+          const endX = fromLeft ? vw + 80 : -80;
+          const startY = 60 + Math.random() * (vh * 0.7);
+          const waveY = (Math.random() - 0.5) * 180;
+          const duration = 12000 + Math.random() * 9000;
+          const scaleX = fromLeft ? 1 : -1;
+
+          const anim = el.animate([
+            { transform: `translate3d(${startX}px, ${startY}px, 0) scaleX(${scaleX})`, opacity: 0 },
+            { transform: `translate3d(${(startX + endX) * 0.25}px, ${startY + waveY * 0.6}px, 0) scaleX(${scaleX})`, opacity: 0.88, offset: 0.2 },
+            { transform: `translate3d(${(startX + endX) * 0.75}px, ${startY - waveY * 0.6}px, 0) scaleX(${scaleX})`, opacity: 0.88, offset: 0.8 },
+            { transform: `translate3d(${endX}px, ${startY + waveY * 0.2}px, 0) scaleX(${scaleX})`, opacity: 0 }
+          ], {
+            duration: duration,
+            easing: "ease-in-out"
+          });
+
+          anim.onfinish = launch;
+        };
+        launch();
+      }, delay);
+    }
+
+    // =========================================================================
+    // 夢幻音效系統
     // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
 
     function getAudioCtx() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
-      const btn = document.getElementById("btn-sound");
-      btn.innerHTML = soundEnabled
+      document.getElementById("btn-sound").innerHTML = soundEnabled
         ? '<i class="fa-solid fa-volume-high"></i>'
-        : '<i class="fa-solid fa-volume-xmark text-slate-500"></i>';
+        : '<i class="fa-solid fa-volume-xmark text-slate-400"></i>';
     }
 
-    function playTone(freq, type = "sine", duration = 0.12, vol = 0.12) {
+    function playChime(freq, duration = 0.14, vol = 0.1) {
       if (!soundEnabled) return;
       try {
         const ctx = getAudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = type;
+        osc.type = "sine";
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
         gain.gain.setValueAtTime(vol, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
@@ -402,17 +647,17 @@
       } catch (e) {}
     }
 
-    function sfxPop() { playTone(580, "triangle", 0.1, 0.15); setTimeout(() => playTone(820, "sine", 0.12, 0.12), 55); }
-    function sfxTrash() { playTone(320, "sawtooth", 0.12, 0.12); setTimeout(() => playTone(160, "sawtooth", 0.18, 0.12), 80); }
-    function sfxSwap() { playTone(440, "sine", 0.08, 0.1); }
-    function sfxWin() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-        setTimeout(() => playTone(f, "triangle", 0.25, 0.15), idx * 95);
+    function sfxMagicPop() { playChime(659.25, 0.12, 0.12); setTimeout(() => playChime(987.77, 0.16, 0.11), 65); }
+    function sfxTrashSoft() { playChime(392, 0.1, 0.1); setTimeout(() => playChime(261.63, 0.15, 0.1), 75); }
+    function sfxClickSoft() { playChime(523.25, 0.08, 0.09); }
+    function sfxFairyWin() {
+      [587.33, 739.99, 880, 1174.66].forEach((f, idx) => {
+        setTimeout(() => playChime(f, 0.25, 0.12), idx * 100);
       });
     }
 
     // =========================================================================
-    // 200 個人物完整名單 + 自動趣味標籤分類
+    // 200 個人物完整名單 + 童話標籤
     // =========================================================================
     const RAW_CHARACTERS = [
       "霍金", "路易十六", "習近平", "毛澤東", "孫中山", "特朗普", "拜登", "奧巴馬", "金正恩", "金主愛",
@@ -423,7 +668,7 @@
       "La", "Baifern Pimchanok", "Nadech yaya", "Lingorm", "BKPP", "Lenamiu", "Oombam", "Tanyuyu", "Emibonnie", "Namtanfilm",
       "Milklove", "FreenBecky", "Englot", "JanJingjing", "LMSY", "諸葛亮", "豬八戒", "李白", "蘇軾", "藺相如",
       "林黛玉", "武則天", "秦始皇", "孫悟空", "孫子", "孔子", "孟子", "老子", "韓非子", "Baby shark",
-      "喜羊羊", "多啦A夢", "蠟筆小新", "Steve Jobs", "John pork", "周杰倫", "炭治郎", "溫迪", "王櫓杰", "張桂源",
+      "喜羊羊", "多啦A夢", "蠟筆小新", "Steve Jobs", "John park", "周杰倫", "炭治郎", "溫迪", "王櫓杰", "張桂源",
       "五條悟", "虎杖悠仁", "Ado", "米津玄師", "Mafumafu", "蔡天鳳", "鄺球", "鄺港智", "劉馬車", "尊",
       "有感筆電", "放火", "鷗麥麥麥", "錫蘭", "蘇菲", "笑波子", "羅倫", "米豆綠", "詩敏", "黃子弘凡",
       "Mr Beast", "Ishowspeed", "蕭邦", "Emma Watson", "迪麗熱巴", "白鹿", "Angelababy", "田曦薇", "虞書欣", "張凌赫",
@@ -437,30 +682,27 @@
       "BESTie", "Blackpink", "Illit", "Babymonster", "NewJeans", "Hearts2hearts", "Ive", "g-Idel", "Fifty Fifty", "Shu Yamino"
     ];
 
-    function getCharBadge(name) {
+    function getFairyTag(name) {
       const n = name.toLowerCase();
-      if (["耶穌", "上帝", "聖母瑪利婭", "allah"].includes(n)) return "😇 神級降臨";
-      if (["gemini", "deepseek", "豆包", "siri", "chat gpt"].includes(n)) return "🤖 AI 智腦";
-      if (["lingorm", "bkpp", "lenamiu", "oombam", "tanyuyu", "emibonnie", "namtanfilm", "milklove", "freenbecky", "englot", "janjingjing", "lmsy", "nadech yaya"].includes(n)) return "💖 泰圈神仙CP";
-      if (["多啦a夢", "蠟筆小新", "喜羊羊", "五條悟", "炭治郎", "虎杖悠仁", "溫迪", "奶龍", "baby shark", "孫悟空", "豬八戒"].includes(n)) return "🎮 二次元/萌物";
-      if (["習近平", "毛澤東", "特朗普", "拜登", "奧巴馬", "金正恩", "普京", "李家超", "林鄭月娥", "蔡英文", "柯文哲", "賴清德", "韓國瑜", "路易十六", "秦始皇", "武則天", "蔣介石"].includes(n)) return "🏛️ 政壇/歷史風雲";
-      if (["孔子", "孟子", "老子", "韓非子", "李白", "蘇軾", "諸葛亮", "霍金", "steve jobs", "蕭邦"].includes(n)) return "📜 教科書傳奇";
-      if (["blackpink", "newjeans", "ive", "illit", "babymonster", "fifty fifty", "hearts2hearts", "g-idel", "bestie", "張元英", "安宥真", "周子瑜", "taylor swift", "ado", "米津玄師"].includes(n)) return "🎤 國際樂壇/女團";
-      if (["劉馬車", "鄺球", "鄺港智", "王妃天崩開局穿越整頓霸凌者侶廣洋", "侶廣洋"].includes(n)) return "⚠️ 核彈級話題人物";
-      return "🌟 演藝/人氣焦點";
+      if (["耶穌", "上帝", "聖母瑪利婭", "allah"].includes(n)) return "👼 光耀神話";
+      if (["gemini", "deepseek", "豆包", "siri", "chat gpt"].includes(n)) return "🔮 魔法精靈AI";
+      if (["lingorm", "bkpp", "lenamiu", "oombam", "tanyuyu", "emibonnie", "namtanfilm", "milklove", "freenbecky", "englot", "janjingjing", "lmsy", "nadech yaya"].includes(n)) return "💖 夢幻CP";
+      if (["多啦a夢", "蠟筆小新", "喜羊羊", "五條悟", "炭治郎", "虎杖悠仁", "溫迪", "奶龍", "baby shark", "孫悟空", "豬八戒"].includes(n)) return "🌸 童話/動漫星";
+      if (["blackpink", "newjeans", "ive", "illit", "babymonster", "fifty fifty", "hearts2hearts", "g-idel", "bestie", "張元英", "安宥真", "周子瑜", "taylor swift", "ado", "米津玄師"].includes(n)) return "🎀 星光舞台";
+      return "🦋 秘境嘉賓";
     }
 
     const CHARACTERS = Array.from(new Set(RAW_CHARACTERS)).map((name, idx) => ({
       id: `char_${idx}`,
-      name: name,
-      tag: getCharBadge(name)
+      name,
+      tag: getFairyTag(name)
     }));
 
     const RANK_SCORES = [100, 83.3333, 66.6667, 50, 33.3333, 16.6667, 0];
     const MIN_APPEARANCES = 3;
 
     // =========================================================================
-    // Firebase 初始化與讀寫
+    // Firebase 連線與排行榜存取
     // =========================================================================
     let db = null;
     let useFirebase = false;
@@ -474,7 +716,7 @@
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> 全服連線排行榜已啟用`;
       } catch (err) {
         useFirebase = false;
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 本機模式（連線異常）`;
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 本機模式`;
       }
     }
 
@@ -514,7 +756,7 @@
     }
 
     // =========================================================================
-    // 遊戲核心狀態
+    // 遊戲狀態與玩法
     // =========================================================================
     let currentMode = "blind";
     let pool = [];
@@ -539,7 +781,7 @@
     }
 
     function goHome() {
-      sfxSwap();
+      sfxClickSoft();
       showView("view-home");
     }
 
@@ -557,7 +799,7 @@
     }
 
     function startGame(mode) {
-      sfxPop();
+      sfxMagicPop();
       currentMode = mode;
       pool = shuffleArray(CHARACTERS);
 
@@ -576,9 +818,7 @@
       }
     }
 
-    // =========================================================================
-    // 玩法一：盲排鎖死制（加入老虎機滾動抽卡特效）
-    // =========================================================================
+    // 盲排模式
     function animateSlotReveal(targetChar) {
       if (!targetChar) return;
       isRolling = true;
@@ -586,28 +826,27 @@
       const tagEl = document.getElementById("blind-char-tag");
       const cardEl = document.getElementById("blind-current-card");
 
-      cardEl.classList.remove("animate-trash", "animate-card-pop");
-      tagEl.textContent = "🎰 隨機抽取中...";
+      cardEl.classList.remove("animate-trash-fly", "animate-fairy-pop");
+      tagEl.textContent = "🦋 蝴蝶帶嚟新人物...";
 
       let ticks = 0;
-      const maxTicks = 7;
       const interval = setInterval(() => {
         const randomSample = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
         nameEl.textContent = randomSample.name;
-        playTone(300 + ticks * 45, "sine", 0.04, 0.06);
+        playChime(500 + ticks * 50, 0.04, 0.05);
         ticks++;
-        if (ticks >= maxTicks) {
+        if (ticks >= 7) {
           clearInterval(interval);
           nameEl.textContent = targetChar.name;
           tagEl.textContent = targetChar.tag;
-          cardEl.classList.add("animate-card-pop");
-          sfxPop();
+          cardEl.classList.add("animate-fairy-pop");
+          sfxMagicPop();
           isRolling = false;
         }
-      }, 35);
+      }, 36);
 
-      const filledCount = blindSlots.filter(x => x !== null).length;
-      document.getElementById("blind-progress-text").textContent = `進度：${filledCount} / 7`;
+      const filled = blindSlots.filter(x => x !== null).length;
+      document.getElementById("blind-progress-text").textContent = `進度：${filled} / 7`;
       document.getElementById("blind-pool-info").textContent = `候補：${pool.length} 人`;
       document.getElementById("btn-blind-trash").disabled = pool.length === 0;
     }
@@ -618,32 +857,32 @@
 
       for (let i = 0; i < 7; i++) {
         const slotChar = blindSlots[i];
-        const badgeClass = i === 0 ? "rank-1" : i === 1 ? "rank-2" : i === 2 ? "rank-3" : "rank-other";
-        const crownIcon = i === 0 ? "👑 " : "";
+        const badgeClass = i === 0 ? "badge-1" : i === 1 ? "badge-2" : i === 2 ? "badge-3" : "badge-other";
+        const crown = i === 0 ? "👑 " : "";
 
         const div = document.createElement("div");
         if (slotChar) {
-          div.className = "neon-card rounded-2xl p-3.5 flex items-center justify-between border-white/25 animate-card-pop";
+          div.className = "dream-card rounded-2xl p-3.5 flex items-center justify-between animate-fairy-pop";
           div.innerHTML = `
             <div class="flex items-center gap-3.5 min-w-0">
               <span class="w-9 h-9 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm">${i + 1}</span>
               <div class="min-w-0">
-                <span class="font-black text-base sm:text-lg text-white block truncate">${crownIcon}${escapeHtml(slotChar.name)}</span>
-                <span class="text-[10px] text-slate-400">${slotChar.tag}</span>
+                <span class="font-black text-base sm:text-lg text-[#3b1d4a] block truncate">${crown}${escapeHtml(slotChar.name)}</span>
+                <span class="text-[11px] text-[#7c5691] font-medium">${slotChar.tag}</span>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs text-slate-300 font-bold shrink-0"><i class="fa-solid fa-lock mr-1 text-pink-400"></i>已鎖定</span>
+            <span class="px-2.5 py-1 rounded-xl bg-purple-100/80 text-xs text-purple-700 font-bold shrink-0">✦ 已鎖定</span>
           `;
         } else {
-          div.className = "rounded-2xl p-3.5 border-2 border-dashed border-pink-400/50 bg-pink-500/5 hover:bg-pink-500/20 hover:border-pink-300 cursor-pointer transition flex items-center justify-between group slot-active";
+          div.className = "rounded-2xl p-3.5 border-2 border-dashed border-pink-300 bg-white/55 hover:bg-pink-100/70 hover:border-pink-400 cursor-pointer transition flex items-center justify-between group empty-slot-pulse";
           div.onclick = () => placeBlindSlot(i);
           div.innerHTML = `
             <div class="flex items-center gap-3.5">
-              <span class="w-9 h-9 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm opacity-85 group-hover:scale-110 transition">${i + 1}</span>
-              <span class="text-sm sm:text-base text-pink-200 group-hover:text-white font-black">點擊放入第 ${i + 1} 名空位</span>
+              <span class="w-9 h-9 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm group-hover:scale-110 transition">${i + 1}</span>
+              <span class="text-sm sm:text-base text-purple-800 group-hover:text-pink-600 font-black">點擊放入第 ${i + 1} 名空位</span>
             </div>
-            <span class="w-8 h-8 rounded-full bg-pink-500/30 text-pink-200 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition">
-              <i class="fa-solid fa-arrow-down"></i>
+            <span class="w-8 h-8 rounded-full bg-pink-200/80 text-pink-600 flex items-center justify-center group-hover:bg-pink-400 group-hover:text-white transition">
+              <i class="fa-solid fa-heart"></i>
             </span>
           `;
         }
@@ -652,14 +891,10 @@
     }
 
     function rerollBlind() {
-      if (isRolling) return;
-      if (pool.length === 0) {
-        alert("候補名單已經抽晒啦！");
-        return;
-      }
-      sfxTrash();
+      if (isRolling || pool.length === 0) return;
+      sfxTrashSoft();
       const cardEl = document.getElementById("blind-current-card");
-      cardEl.classList.add("animate-trash");
+      cardEl.classList.add("animate-trash-fly");
       setTimeout(() => {
         blindCurrentChar = drawOneFromPool();
         animateSlotReveal(blindCurrentChar);
@@ -668,7 +903,7 @@
 
     async function placeBlindSlot(index) {
       if (isRolling || blindSlots[index] !== null || !blindCurrentChar) return;
-      sfxPop();
+      sfxMagicPop();
       blindSlots[index] = blindCurrentChar;
       renderBlindSlots();
 
@@ -682,24 +917,20 @@
       }
     }
 
-    // =========================================================================
-    // 玩法二：同場自由排位制（支援 Drag & Drop 拖拉 + 點擊交換 + 上下按鈕）
-    // =========================================================================
+    // 自由排位模式
     function renderFreeGame() {
       document.getElementById("free-pool-info").textContent = `候補：${pool.length} 人`;
       const container = document.getElementById("free-list-container");
       container.innerHTML = "";
 
       freeList.forEach((char, idx) => {
-        const badgeClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "rank-other";
+        const badgeClass = idx === 0 ? "badge-1" : idx === 1 ? "badge-2" : idx === 2 ? "badge-3" : "badge-other";
         const isSelected = selectedSwapIndex === idx;
 
         const row = document.createElement("div");
         row.draggable = true;
-        row.dataset.index = idx;
-        row.className = `neon-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2 transition cursor-grab active:cursor-grabbing ${isSelected ? "ring-2 ring-amber-400 bg-amber-500/20 scale-[1.01]" : "hover:border-indigo-400/60"}`;
+        row.className = `dream-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2 transition cursor-grab active:cursor-grabbing ${isSelected ? "ring-2 ring-pink-400 bg-pink-100/80 scale-[1.01]" : "hover:bg-white/90"}`;
 
-        // 拖拉事件
         row.ondragstart = (e) => {
           dragSrcIndex = idx;
           row.classList.add("dragging");
@@ -710,33 +941,32 @@
         row.ondrop = (e) => {
           e.preventDefault();
           if (dragSrcIndex !== null && dragSrcIndex !== idx) {
-            const movedItem = freeList.splice(dragSrcIndex, 1)[0];
-            freeList.splice(idx, 0, movedItem);
+            const moved = freeList.splice(dragSrcIndex, 1)[0];
+            freeList.splice(idx, 0, moved);
             selectedSwapIndex = null;
-            sfxSwap();
+            sfxClickSoft();
             renderFreeGame();
           }
         };
 
         row.innerHTML = `
           <div onclick="handleCardTapSwap(${idx})" class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
-            <i class="fa-solid fa-grip-vertical text-slate-500 text-xs hidden sm:inline"></i>
             <span class="w-9 h-9 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm">${idx + 1}</span>
             <div class="min-w-0">
-              <span class="font-black text-base sm:text-lg text-white block truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
-              <span class="text-[10px] text-indigo-200/75">${char.tag}</span>
+              <span class="font-black text-base sm:text-lg text-[#3b1d4a] block truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
+              <span class="text-[11px] text-[#7c5691] font-medium">${char.tag}</span>
             </div>
-            ${isSelected ? '<span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-black shrink-0">再點另一張交換</span>' : ''}
+            ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-pink-400 text-white text-[11px] font-black shrink-0">再點另一張交換</span>' : ''}
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="moveFreeItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-white/10 hover:bg-indigo-500 disabled:opacity-20 flex items-center justify-center text-xs transition" title="上移">
+            <button onclick="moveFreeItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 hover:bg-purple-200 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs transition" title="上移">
               <i class="fa-solid fa-chevron-up"></i>
             </button>
-            <button onclick="moveFreeItem(${idx}, 1)" ${idx === 6 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-white/10 hover:bg-indigo-500 disabled:opacity-20 flex items-center justify-center text-xs transition" title="下移">
+            <button onclick="moveFreeItem(${idx}, 1)" ${idx === 6 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 hover:bg-purple-200 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs transition" title="下移">
               <i class="fa-solid fa-chevron-down"></i>
             </button>
-            <button onclick="rerollFreeItem(${idx})" class="w-8 h-8 rounded-xl bg-rose-500/25 hover:bg-rose-500 text-rose-200 hover:text-white flex items-center justify-center text-xs transition ml-1" title="唔識佢！抌垃圾桶換人">
+            <button onclick="rerollFreeItem(${idx})" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-400 text-rose-500 hover:text-white flex items-center justify-center text-xs transition ml-1" title="唔識佢！抌垃圾桶換人">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>
@@ -749,13 +979,13 @@
       const target = index + direction;
       if (target < 0 || target >= freeList.length) return;
       selectedSwapIndex = null;
-      sfxSwap();
+      sfxClickSoft();
       [freeList[index], freeList[target]] = [freeList[target], freeList[index]];
       renderFreeGame();
     }
 
     function handleCardTapSwap(index) {
-      sfxSwap();
+      sfxClickSoft();
       if (selectedSwapIndex === null) {
         selectedSwapIndex = index;
       } else if (selectedSwapIndex === index) {
@@ -763,17 +993,14 @@
       } else {
         [freeList[selectedSwapIndex], freeList[index]] = [freeList[index], freeList[selectedSwapIndex]];
         selectedSwapIndex = null;
-        sfxPop();
+        sfxMagicPop();
       }
       renderFreeGame();
     }
 
     function rerollFreeItem(index) {
-      if (pool.length === 0) {
-        alert("候補名單已經抽晒啦！");
-        return;
-      }
-      sfxTrash();
+      if (pool.length === 0) return;
+      sfxTrashSoft();
       selectedSwapIndex = null;
       freeList[index] = drawOneFromPool();
       renderFreeGame();
@@ -783,46 +1010,47 @@
       await finishGame("free", freeList);
     }
 
-    // =========================================================================
-    // 結算 + 煙花特效 + 戰報分享
-    // =========================================================================
-    function generateRoastComment(first, last) {
-      const templates = [
-        `🔥 系統判定：你竟然將【${first}】捧上世一神壇，同時無情將【${last}】踩落第7名地底！`,
-        `😱 世紀對決結果出爐：【${first}】成為你心目中嘅唯一真愛，而【${last}】慘遭墊底淘汰！`,
-        `🏆 品味認證：寧願要【${first}】都唔要【${last}】，呢份排位夠晒大膽！`
+    // 結算與夢幻彩帶
+    function generateFairyComment(first, last) {
+      const lines = [
+        `🦋 童話占卜：你將【${first}】捧上花冠寶座，同時將【${last}】排喺第7名！`,
+        `✨ 星光評語：【${first}】成為今局心水第一，而【${last}】就留待下一輪再戰！`,
+        `🎀 秘境紀錄：第1名頒畀【${first}】，第7名係【${last}】，呢份排位夠晒特別！`
       ];
-      return templates[Math.floor(Math.random() * templates.length)];
+      return lines[Math.floor(Math.random() * lines.length)];
     }
 
     async function finishGame(mode, rankedChars) {
-      sfxWin();
+      sfxFairyWin();
       if (typeof confetti === "function") {
-        confetti({ particleCount: 95, spread: 75, origin: { y: 0.6 } });
+        confetti({
+          particleCount: 90,
+          spread: 75,
+          colors: ["#ff7eb6", "#c084fc", "#7dd3fc", "#fde047", "#ffffff"],
+          origin: { y: 0.62 }
+        });
       }
 
       await saveGameResult(mode, rankedChars);
 
-      const modeTitle = mode === "blind" ? "⚡盲排鎖死制" : "👑同場自由排位";
-      const roast = generateRoastComment(rankedChars[0].name, rankedChars[6].name);
-      document.getElementById("result-roast-comment").textContent = roast;
+      const modeTitle = mode === "blind" ? "盲排鎖死制" : "同場自由排位";
+      document.getElementById("result-roast-comment").textContent = generateFairyComment(rankedChars[0].name, rankedChars[6].name);
 
-      // 生成一鍵分享文案
-      const lines = rankedChars.map((c, i) => `${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`} ${c.name}`).join("\n");
-      lastShareText = `🔥【200人神仙打架排位賽】(${modeTitle})\n我嘅本局戰績：\n${lines}\n\n👉 嚟挑戰全服排行榜：\n${window.location.href}`;
+      const shareRows = rankedChars.map((c, i) => `${i === 0 ? "👑" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`} ${c.name}`).join("\n");
+      lastShareText = `🦋【200人童話秘境排位賽】(${modeTitle})\n我嘅排位結果：\n${shareRows}\n\n👉 嚟玩埋一份：\n${window.location.href}`;
 
       const list = document.getElementById("result-summary-list");
       list.innerHTML = "";
       rankedChars.forEach((char, idx) => {
-        const badgeClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "rank-other";
+        const badgeClass = idx === 0 ? "badge-1" : idx === 1 ? "badge-2" : idx === 2 ? "badge-3" : "badge-other";
         const score = Math.round(RANK_SCORES[idx] * 10) / 10;
         list.innerHTML += `
-          <div class="flex items-center justify-between py-2.5 px-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center justify-between py-2.5 px-3.5 rounded-2xl bg-white/70 border border-purple-100">
             <div class="flex items-center gap-3 min-w-0">
               <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
-              <span class="font-black text-white truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
+              <span class="font-black text-[#3b1d4a] truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
             </div>
-            <span class="text-xs font-black text-emerald-300 shrink-0 ml-2">+${score} 勝率分</span>
+            <span class="text-xs font-black text-purple-700 shrink-0 ml-2">+${score} 分</span>
           </div>
         `;
       });
@@ -835,19 +1063,17 @@
 
     function copyShareText() {
       navigator.clipboard.writeText(lastShareText).then(() => {
-        sfxPop();
+        sfxMagicPop();
         const btn = document.getElementById("btn-copy-share");
-        const oldHtml = btn.innerHTML;
-        btn.innerHTML = `<i class="fa-solid fa-check"></i> 已複製！快去貼畀朋友`;
-        setTimeout(() => btn.innerHTML = oldHtml, 2200);
+        const old = btn.innerHTML;
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> 已複製戰報！`;
+        setTimeout(() => btn.innerHTML = old, 2000);
       });
     }
 
-    // =========================================================================
-    // 排行榜渲染
-    // =========================================================================
+    // 排行榜
     async function openLeaderboard(mode) {
-      sfxSwap();
+      sfxClickSoft();
       activeLbTab = mode;
       showView("view-leaderboard");
       await switchLeaderboardTab(mode);
@@ -859,16 +1085,16 @@
       const tabFree = document.getElementById("tab-lb-free");
 
       if (mode === "blind") {
-        tabBlind.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg";
-        tabFree.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white";
-        document.getElementById("lb-title").textContent = "⚡ 盲排鎖死制 • 全服喜愛度榜";
+        tabBlind.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-pink-400 to-purple-400 text-white shadow";
+        tabFree.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#6e4b82] hover:text-[#3b1d4a]";
+        document.getElementById("lb-title").textContent = "✨ 盲排鎖死制 • 全服喜愛度榜";
       } else {
-        tabFree.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg";
-        tabBlind.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white";
+        tabFree.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-purple-400 to-sky-400 text-white shadow";
+        tabBlind.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#6e4b82] hover:text-[#3b1d4a]";
         document.getElementById("lb-title").textContent = "👑 同場自由排位 • 全服喜愛度榜";
       }
 
-      document.getElementById("lb-qualified-list").innerHTML = `<p class="text-center text-slate-300 py-8"><i class="fa-solid fa-spinner fa-spin mr-2 text-pink-400"></i>讀取最新全服數據中...</p>`;
+      document.getElementById("lb-qualified-list").innerHTML = `<p class="text-center text-[#6e4b82] py-8"><i class="fa-solid fa-spinner fa-spin mr-2 text-pink-400"></i>讀取全服榜單中...</p>`;
       cachedLbData = await fetchLeaderboardData(mode);
       renderLeaderboard();
     }
@@ -882,36 +1108,30 @@
       }));
 
       const filtered = keyword ? entries.filter(e => e.name.toLowerCase().includes(keyword)) : entries;
-
-      const qualified = filtered
-        .filter(e => e.count >= MIN_APPEARANCES)
-        .sort((a, b) => b.winRate - a.winRate || b.count - a.count);
-
-      const pending = filtered
-        .filter(e => e.count > 0 && e.count < MIN_APPEARANCES)
-        .sort((a, b) => b.winRate - a.winRate);
+      const qualified = filtered.filter(e => e.count >= MIN_APPEARANCES).sort((a, b) => b.winRate - a.winRate || b.count - a.count);
+      const pending = filtered.filter(e => e.count > 0 && e.count < MIN_APPEARANCES).sort((a, b) => b.winRate - a.winRate);
 
       const qContainer = document.getElementById("lb-qualified-list");
       if (qualified.length === 0) {
-        qContainer.innerHTML = `<p class="text-center text-slate-300 py-8 text-sm">暫時未有人物累積滿 ${MIN_APPEARANCES} 次有效排位，快啲玩多幾局衝榜啦！</p>`;
+        qContainer.innerHTML = `<p class="text-center text-[#6e4b82] py-8 text-sm font-medium">暫時未有人物累積滿 ${MIN_APPEARANCES} 次有效排位，快啲玩多幾局啦！</p>`;
       } else {
         qContainer.innerHTML = qualified.map((item, idx) => {
-          const badgeClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "rank-other";
+          const badgeClass = idx === 0 ? "badge-1" : idx === 1 ? "badge-2" : idx === 2 ? "badge-3" : "badge-other";
           const pct = item.winRate.toFixed(1);
           return `
-            <div class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition space-y-2">
+            <div class="p-3.5 rounded-2xl bg-white/75 border border-purple-100 space-y-2">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3 min-w-0">
                   <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
-                  <span class="font-black text-white truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(item.name)}</span>
+                  <span class="font-black text-[#3b1d4a] truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(item.name)}</span>
                 </div>
                 <div class="text-right shrink-0 ml-2">
-                  <span class="font-black text-base text-amber-300">${pct}%</span>
-                  <span class="text-[11px] text-slate-400 block">有效登場 ${item.count} 次</span>
+                  <span class="font-black text-base text-pink-600">${pct}%</span>
+                  <span class="text-[11px] text-[#7c5691] block font-medium">有效登場 ${item.count} 次</span>
                 </div>
               </div>
-              <div class="w-full h-2 bg-black/40 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 rounded-full" style="width: ${pct}%"></div>
+              <div class="w-full h-2 bg-purple-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-pink-400 via-purple-400 to-sky-300 rounded-full" style="width: ${pct}%"></div>
               </div>
             </div>
           `;
@@ -920,12 +1140,12 @@
 
       const pContainer = document.getElementById("lb-pending-list");
       if (pending.length === 0) {
-        pContainer.innerHTML = `<p class="text-xs text-slate-400 col-span-2">暫無累積中數據</p>`;
+        pContainer.innerHTML = `<p class="text-xs text-[#7c5691] col-span-2">暫無累積中數據</p>`;
       } else {
         pContainer.innerHTML = pending.map(item => `
-          <div class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
-            <span class="text-slate-200 font-bold truncate pr-2">${escapeHtml(item.name)}</span>
-            <span class="text-amber-300/90 font-bold shrink-0">${item.winRate.toFixed(0)}% (${item.count}/${MIN_APPEARANCES}次)</span>
+          <div class="px-3.5 py-2.5 rounded-xl bg-white/70 border border-purple-100 flex items-center justify-between text-xs">
+            <span class="text-[#3b1d4a] font-bold truncate pr-2">${escapeHtml(item.name)}</span>
+            <span class="text-purple-700 font-black shrink-0">${item.winRate.toFixed(0)}% (${item.count}/${MIN_APPEARANCES}次)</span>
           </div>
         `).join("");
       }
@@ -937,6 +1157,8 @@
       return div.innerHTML;
     }
 
+    initCastleBackdrop();
+    spawnTranslucentButterflies();
     initDatabase();
   </script>
 </body>
