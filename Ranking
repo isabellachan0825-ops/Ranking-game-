@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>200人終極喜愛度排序大亂鬥</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .rank-badge-1 { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1e1b4b; }
+    .rank-badge-2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #0f172a; }
+    .rank-badge-3 { background: linear-gradient(135deg, #d97706, #92400e); color: #ffffff; }
+    .rank-badge-other { background: rgba(255, 255, 255, 0.15); color: #f8fafc; }
+    .pop-in {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- 頂部導航 -->
+  <header class="max-w-3xl mx-auto px-4 pt-6 pb-4 flex items-center justify-between">
+    <div onclick="goHome()" class="cursor-pointer flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 to-violet-500 flex items-center justify-center shadow-lg">
+        <i class="fa-solid fa-crown text-white text-lg"></i>
+      </div>
+      <div>
+        <h1 class="font-black text-lg sm:text-xl tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-200 to-indigo-300">
+          200人喜愛度大亂鬥
+        </h1>
+        <p id="db-status-badge" class="text-[11px] text-slate-400 flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 檢查連線狀態中...
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-2">
+      <button onclick="openLeaderboard('blind')" class="px-3 py-2 rounded-xl glass-card hover:bg-white/15 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-trophy text-amber-400"></i> 排行榜
+      </button>
+    </div>
+  </header>
+
+  <!-- 主容器 -->
+  <main class="max-w-3xl mx-auto px-4 mt-2">
+
+    <!-- 畫面 1：主選單 -->
+    <section id="view-home" class="space-y-6 pop-in">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+          隨機 7 人對決 • 唔識可抌垃圾桶重抽
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">揀一種玩法開始排位</h2>
+        <p class="text-slate-300 text-sm max-w-lg mx-auto leading-relaxed">
+          從 200 位跨界人物（政治、神明、AI、泰百CP、香港藝人、動漫）中隨機抽出 7 位。遇到唔認識嘅人物可以隨時抌落垃圾桶重抽，唔會影響佢嘅分數！
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <!-- 玩法 A：盲排鎖死制 -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-pink-400/50 transition group">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-shuffle"></i>
+            </div>
+            <h3 class="text-xl font-black text-white group-hover:text-pink-300 transition">玩法一：盲排鎖死制</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              每次只抽 <strong class="text-white">1 位</strong>人物，你必須即時決定將佢放入第 1 至 7 名的空位。<strong class="text-pink-300">放低咗就唔可以改！</strong> 極度考驗運氣同預判。
+            </p>
+          </div>
+          <div class="mt-6 space-y-2">
+            <button onclick="startGame('blind')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 font-bold text-white shadow-lg shadow-pink-500/25 transition">
+              開始盲排挑戰
+            </button>
+            <button onclick="openLeaderboard('blind')" class="w-full py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-white/5 transition">
+              查看盲排全服排行榜 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 玩法 B：同場自由排位制 -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-indigo-400/50 transition group">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-arrow-down-1-9"></i>
+            </div>
+            <h3 class="text-xl font-black text-white group-hover:text-indigo-300 transition">玩法二：同場自由排位</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              一次過抽出 <strong class="text-white">7 位</strong>人物同場對決！你可以自由調動佢哋嘅第 1 至 7 名次序，唔識嘅直接抌垃圾桶換人，排到最滿意先提交。
+            </p>
+          </div>
+          <div class="mt-6 space-y-2">
+            <button onclick="startGame('free')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 font-bold text-white shadow-lg shadow-indigo-500/25 transition">
+              開始自由排位
+            </button>
+            <button onclick="openLeaderboard('free')" class="w-full py-2 rounded-xl text-xs text-slate-300 hover:text-white hover:bg-white/5 transition">
+              查看自由排位排行榜 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畫面 2：盲排遊戲進行中 -->
+    <section id="view-blind" class="hidden space-y-5 pop-in">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+          玩法一：盲排鎖死制
+        </span>
+        <span class="text-xs text-slate-400" id="blind-pool-info">剩餘候補：199 人</span>
+      </div>
+
+      <!-- 當前抽中人物卡片 -->
+      <div class="glass-card rounded-3xl p-6 text-center space-y-4 border-pink-500/30">
+        <p class="text-xs uppercase tracking-widest text-pink-300 font-bold">目前抽中人物（請選擇下方空位放入）</p>
+        <div id="blind-current-card" class="py-4 px-6 rounded-2xl bg-white/10 border border-white/20 inline-block min-w-[220px] max-w-full">
+          <h3 id="blind-current-name" class="text-2xl sm:text-3xl font-black text-white break-words">載入中...</h3>
+        </div>
+        <div class="flex justify-center">
+          <button onclick="rerollBlind()" id="btn-blind-trash" class="px-4 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-500/30 text-sm font-bold transition flex items-center gap-2">
+            <i class="fa-solid fa-trash-can"></i> 唔識佢！抌落垃圾桶重抽
+          </button>
+        </div>
+      </div>
+
+      <!-- 7 個排位空槽 -->
+      <div class="space-y-2.5" id="blind-slots-container">
+        <!-- JS 動態生成 1-7 名槽位 -->
+      </div>
+    </section>
+
+    <!-- 畫面 3：同場自由排位進行中 -->
+    <section id="view-free" class="hidden space-y-5 pop-in">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+          玩法二：同場自由排位
+        </span>
+        <span class="text-xs text-slate-400" id="free-pool-info">剩餘候補：192 人</span>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 text-xs sm:text-sm text-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <span>💡 撳 <strong class="text-white">▲ / ▼</strong> 調動名次（或者點選兩張卡交換位置），唔識嘅撳 <strong class="text-red-300">🗑️</strong> 換人。</span>
+      </div>
+
+      <!-- 7 位人物列表 -->
+      <div class="space-y-2.5" id="free-list-container">
+        <!-- JS 動態生成 -->
+      </div>
+
+      <div class="pt-2 flex gap-3">
+        <button onclick="goHome()" class="px-5 py-3.5 rounded-xl glass-card hover:bg-white/15 font-bold text-slate-300 transition">
+          放棄本局
+        </button>
+        <button onclick="submitFreeRanking()" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 font-black text-white shadow-lg shadow-indigo-500/30 transition">
+          確認提交此排位結果！
+        </button>
+      </div>
+    </section>
+
+    <!-- 畫面 4：本局結算 -->
+    <section id="view-result" class="hidden space-y-6 pop-in">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 class="text-2xl font-black text-white">排位已記錄並同步至排行榜！</h2>
+        <p id="result-mode-label" class="text-sm text-slate-300">本局得分已計入全服機率勝率統計</p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 space-y-2.5" id="result-summary-list">
+        <!-- JS 動態顯示本局結果 -->
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <button id="btn-play-again" class="py-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 font-bold text-white shadow-lg transition">
+          再玩一局
+        </button>
+        <button id="btn-view-mode-lb" class="py-3.5 rounded-xl glass-card hover:bg-white/15 font-bold text-white transition">
+          查看此模式排行榜
+        </button>
+      </div>
+    </section>
+
+    <!-- 畫面 5：全服排行榜 -->
+    <section id="view-leaderboard" class="hidden space-y-5 pop-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button onclick="goHome()" class="px-3.5 py-2 rounded-xl glass-card hover:bg-white/15 text-sm font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i> 返回主頁
+        </button>
+
+        <!-- 模式切換 Tab -->
+        <div class="flex p-1 rounded-xl glass-card">
+          <button id="tab-lb-blind" onclick="switchLeaderboardTab('blind')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+            盲排鎖死榜
+          </button>
+          <button id="tab-lb-free" onclick="switchLeaderboardTab('free')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+            自由排位榜
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <h2 id="lb-title" class="text-xl font-black text-white">盲排鎖死制 • 全服喜愛度榜</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              計分公式：平均勝率 %（第1名 100分 ～ 第7名 0分）｜需被有效排位滿 <strong class="text-slate-200">3 次</strong> 正式上榜
+            </p>
+          </div>
+          <input type="text" id="lb-search" oninput="renderLeaderboard()" placeholder="搜尋人物名稱..." class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pink-400 w-full sm:w-48" />
+        </div>
+
+        <!-- 正式上榜名單 -->
+        <div id="lb-qualified-list" class="space-y-2">
+          <p class="text-center text-slate-400 py-8">載入數據中...</p>
+        </div>
+      </div>
+
+      <!-- 累積數據中（未滿3次） -->
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+          <i class="fa-solid fa-hourglass-half text-amber-400"></i> 累積數據中（有效排位未滿 3 次，暫不計入正式排名）
+        </h3>
+        <div id="lb-pending-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Firebase SDK (Compat 版本，單檔 HTML 直接可用) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // 【重要設定區】請將你在 Firebase Console 取得的 firebaseConfig 貼在這裡！
+    // 如果保持預設空白，遊戲會自動使用「本機儲存模式 (LocalStorage)」，一樣可以正常試玩！
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // =========================================================================
+    // 200 個人物完整名單（已自動合併重複的「張曦雯」以確保分數集中計算）
+    // =========================================================================
+    const RAW_CHARACTERS = [
+      "霍金", "路易十六", "習近平", "毛澤東", "孫中山", "特朗普", "拜登", "奧巴馬", "金正恩", "金主愛",
+      "普京", "李家超", "李嘉誠", "李克勤", "黃仁勳", "黃樂", "黃之峰", "黎智英", "蔣介石", "袁世凱",
+      "陳茂波", "陳奕迅", "劉德華", "董建華", "曾蔭權", "梁振英", "林鄭月娥", "蔡英文", "柯文哲", "賴清德",
+      "鄭麗文", "韓國瑜", "江啟臣", "蔣萬安", "沈伯洋", "王妃天崩開局穿越整頓霸凌者侶廣洋", "侶廣洋", "史諾登", "Gemini", "Deepseek",
+      "豆包", "Siri", "Chat gpt", "于朦朧", "耶穌", "上帝", "奶龍", "奶娃", "聖母瑪利婭", "Allah",
+      "La", "Baifern Pimchanok", "Nadech yaya", "Lingorm", "BKPP", "Lenamiu", "Oombam", "Tanyuyu", "Emibonnie", "Namtanfilm",
+      "Milklove", "FreenBecky", "Englot", "JanJingjing", "LMSY", "諸葛亮", "豬八戒", "李白", "蘇軾", "藺相如",
+      "林黛玉", "武則天", "秦始皇", "孫悟空", "孫子", "孔子", "孟子", "老子", "韓非子", "Baby shark",
+      "喜羊羊", "多啦A夢", "蠟筆小新", "Steve Jobs", "John park", "周杰倫", "炭治郎", "溫迪", "王櫓杰", "張桂源",
+      "五條悟", "虎杖悠仁", "Ado", "米津玄師", "Mafumafu", "蔡天鳳", "鄺球", "鄺港智", "劉馬車", "尊",
+      "有感筆電", "放火", "鷗麥麥麥", "錫蘭", "蘇菲", "笑波子", "羅倫", "米豆綠", "詩敏", "黃子弘凡",
+      "Mr Beast", "Ishowspeed", "蕭邦", "Emma Watson", "迪麗熱巴", "白鹿", "Angelababy", "田曦薇", "虞書欣", "張凌赫",
+      "王一博", "王鶴棣（沒弟弟版）", "羽生結弦", "Twins", "容祖兒", "王菲", "鄧麗君", "鄧紫棋", "鄧麗欣", "李小龍",
+      "泳兒", "鄭秀文", "Gin Lee", "衞詩雅", "鍾雪瀅", "廖子妤", "陳家樂", "陳瀅", "陳曉華", "張曦雯",
+      "劉佩玥", "佘詩曼", "楊怡", "高海寧", "李施嬅", "王敏奕", "黃智雯", "黃翠如", "連詩雅", "李佳芯",
+      "唐詩詠", "張曦雯", "姚子羚", "蕭正楠", "陳豪", "馬國明", "陳展鵬", "黃宗澤", "吳卓羲", "張智霖",
+      "張學友", "張敬軒", "張國榮", "張柏芝", "張天賦", "周柏豪", "陳柏宇", "陳小春", "邵美琪", "劉亦菲",
+      "吳鎮宇", "張振朗", "曹永廉", "豬哥亮", "劉寶傑", "許光漢", "楊丞琳", "蔡依林", "周子瑜", "田馥甄",
+      "張元英", "安宥真", "五月天", "張惠妹", "許瑋甯", "劉以豪", "林俊傑", "林依晨", "蔡少芬", "Taylor Swift",
+      "BESTie", "Blackpink", "Illit", "Babymonster", "NewJeans", "Hearts2hearts", "Ive", "g-Idel", "Fifty Fifty", "Shu Yamino"
+    ];
+
+    // 去重並建立角色物件清單
+    const CHARACTERS = Array.from(new Set(RAW_CHARACTERS)).map((name, idx) => ({
+      id: `char_${idx}`,
+      name: name
+    }));
+
+    // 單局 1~7 名對應分數（100分制勝率）
+    const RANK_SCORES = [100, 83.3333, 66.6667, 50, 33.3333, 16.6667, 0];
+    const MIN_APPEARANCES = 3; // 正式上榜最少有效登場次數
+
+    // =========================================================================
+    // Firebase 初始化與雙軌資料存取層
+    // =========================================================================
+    let db = null;
+    let useFirebase = false;
+
+    function initDatabase() {
+      const badge = document.getElementById("db-status-badge");
+      const isConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.databaseURL.includes("firebaseio.com") || firebaseConfig.databaseURL.includes("firebasedatabase.app") && !firebaseConfig.databaseURL.includes("YOUR_PROJECT_ID");
+
+      if (isConfigured) {
+        try {
+          firebase.initializeApp(firebaseConfig);
+          db = firebase.database();
+          useFirebase = true;
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> 全服連線排行榜已啟用`;
+        } catch (err) {
+          console.error("Firebase 初始化失敗，切換至本機模式:", err);
+          useFirebase = false;
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 本機單機模式（未連接 Firebase）`;
+        }
+      } else {
+        useFirebase = false;
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 本機測試模式（填入 Firebase 設定即變全服榜）`;
+      }
+    }
+
+    // 寫入一局排位結果（mode: 'blind' | 'free', rankedChars: [charObj1, ..., charObj7]）
+    async function saveGameResult(mode, rankedChars) {
+      if (useFirebase && db) {
+        const updates = {};
+        for (let i = 0; i < rankedChars.length; i++) {
+          const char = rankedChars[i];
+          const points = RANK_SCORES[i];
+          const ref = db.ref(`leaderboards/${mode}/${char.id}`);
+          await ref.transaction((current) => {
+            if (!current) {
+              return { name: char.name, totalScore: points, count: 1 };
+            }
+            return {
+              name: char.name,
+              totalScore: (current.totalScore || 0) + points,
+              count: (current.count || 0) + 1
+            };
+          });
+        }
+      } else {
+        // LocalStorage 備援
+        const key = `ranking_game_lb_${mode}`;
+        const data = JSON.parse(localStorage.getItem(key) || "{}");
+        rankedChars.forEach((char, idx) => {
+          if (!data[char.id]) {
+            data[char.id] = { name: char.name, totalScore: 0, count: 0 };
+          }
+          data[char.id].totalScore += RANK_SCORES[idx];
+          data[char.id].count += 1;
+        });
+        localStorage.setItem(key, JSON.stringify(data));
+      }
+    }
+
+    // 讀取指定模式排行榜數據
+    async function fetchLeaderboardData(mode) {
+      if (useFirebase && db) {
+        const snapshot = await db.ref(`leaderboards/${mode}`).once("value");
+        return snapshot.val() || {};
+      } else {
+        const key = `ranking_game_lb_${mode}`;
+        return JSON.parse(localStorage.getItem(key) || "{}");
+      }
+    }
+
+    // =========================================================================
+    // 遊戲狀態管理
+    // =========================================================================
+    let currentMode = "blind";
+    let pool = []; // 本局尚未抽出的候補池
+
+    // 盲排狀態
+    let blindSlots = Array(7).fill(null);
+    let blindCurrentChar = null;
+
+    // 自由排位狀態
+    let freeList = [];
+    let selectedSwapIndex = null;
+
+    // 排行榜當前分頁
+    let activeLbTab = "blind";
+    let cachedLbData = {};
+
+    function showView(viewId) {
+      ["view-home", "view-blind", "view-free", "view-result", "view-leaderboard"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      showView("view-home");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function drawOneFromPool() {
+      if (pool.length === 0) return null;
+      return pool.pop();
+    }
+
+    function startGame(mode) {
+      currentMode = mode;
+      pool = shuffleArray(CHARACTERS);
+
+      if (mode === "blind") {
+        blindSlots = Array(7).fill(null);
+        blindCurrentChar = drawOneFromPool();
+        renderBlindGame();
+        showView("view-blind");
+      } else {
+        freeList = [];
+        selectedSwapIndex = null;
+        for (let i = 0; i < 7; i++) {
+          freeList.push(drawOneFromPool());
+        }
+        renderFreeGame();
+        showView("view-free");
+      }
+    }
+
+    // =========================================================================
+    // 玩法一：盲排鎖死制邏輯
+    // =========================================================================
+    function renderBlindGame() {
+      document.getElementById("blind-current-name").textContent = blindCurrentChar ? blindCurrentChar.name : "完成！";
+      document.getElementById("blind-pool-info").textContent = `剩餘候補：${pool.length} 人`;
+      document.getElementById("btn-blind-trash").disabled = pool.length === 0;
+
+      const container = document.getElementById("blind-slots-container");
+      container.innerHTML = "";
+
+      for (let i = 0; i < 7; i++) {
+        const slotChar = blindSlots[i];
+        const badgeClass = i === 0 ? "rank-badge-1" : i === 1 ? "rank-badge-2" : i === 2 ? "rank-badge-3" : "rank-badge-other";
+
+        const div = document.createElement("div");
+        if (slotChar) {
+          div.className = "glass-card rounded-2xl p-3.5 flex items-center justify-between border-white/20 bg-white/10";
+          div.innerHTML = `
+            <div class="flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm shadow">${i + 1}</span>
+              <span class="font-bold text-base sm:text-lg text-white">${escapeHtml(slotChar.name)}</span>
+            </div>
+            <span class="text-xs text-slate-400 font-medium"><i class="fa-solid fa-lock mr-1"></i>已鎖定</span>
+          `;
+        } else {
+          div.className = "rounded-2xl p-3.5 border-2 border-dashed border-pink-400/40 hover:border-pink-400 hover:bg-pink-500/15 cursor-pointer transition flex items-center justify-between group";
+          div.onclick = () => placeBlindSlot(i);
+          div.innerHTML = `
+            <div class="flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm opacity-75 group-hover:opacity-100">${i + 1}</span>
+              <span class="text-sm sm:text-base text-pink-200/70 group-hover:text-white font-bold">點擊將「${escapeHtml(blindCurrentChar.name)}」放入第 ${i + 1} 名</span>
+            </div>
+            <i class="fa-solid fa-plus text-pink-400 opacity-60 group-hover:opacity-100"></i>
+          `;
+        }
+        container.appendChild(div);
+      }
+    }
+
+    function rerollBlind() {
+      if (pool.length === 0) {
+        alert("候補名單已經抽晒啦！");
+        return;
+      }
+      // 直接丟棄現有 blindCurrentChar，唔入分，抽下一個
+      blindCurrentChar = drawOneFromPool();
+      renderBlindGame();
+    }
+
+    async function placeBlindSlot(index) {
+      if (blindSlots[index] !== null || !blindCurrentChar) return;
+      blindSlots[index] = blindCurrentChar;
+
+      // 檢查係咪已經填滿 7 個位
+      if (blindSlots.every(item => item !== null)) {
+        blindCurrentChar = null;
+        await finishGame("blind", blindSlots);
+      } else {
+        blindCurrentChar = drawOneFromPool();
+        renderBlindGame();
+      }
+    }
+
+    // =========================================================================
+    // 玩法二：同場自由排位制邏輯
+    // =========================================================================
+    function renderFreeGame() {
+      document.getElementById("free-pool-info").textContent = `剩餘候補：${pool.length} 人`;
+      const container = document.getElementById("free-list-container");
+      container.innerHTML = "";
+
+      freeList.forEach((char, idx) => {
+        const badgeClass = idx === 0 ? "rank-badge-1" : idx === 1 ? "rank-badge-2" : idx === 2 ? "rank-badge-3" : "rank-badge-other";
+        const isSelected = selectedSwapIndex === idx;
+
+        const row = document.createElement("div");
+        row.className = `glass-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2 transition ${isSelected ? "ring-2 ring-amber-400 bg-amber-500/15" : "hover:bg-white/10"}`;
+
+        row.innerHTML = `
+          <div onclick="handleCardTapSwap(${idx})" class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
+            <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm shadow">${idx + 1}</span>
+            <span class="font-bold text-base sm:text-lg text-white truncate">${escapeHtml(char.name)}</span>
+            ${isSelected ? '<span class="text-xs text-amber-300 font-bold shrink-0">(再點另一張交換)</span>' : ''}
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="moveFreeItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-25 flex items-center justify-center text-xs transition" title="上移">
+              <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <button onclick="moveFreeItem(${idx}, 1)" ${idx === 6 ? "disabled" : ""} class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-25 flex items-center justify-center text-xs transition" title="下移">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <button onclick="rerollFreeItem(${idx})" class="w-8 h-8 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-300 flex items-center justify-center text-xs transition ml-1" title="唔識佢！抌落垃圾桶換人">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveFreeItem(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= freeList.length) return;
+      selectedSwapIndex = null;
+      [freeList[index], freeList[target]] = [freeList[target], freeList[index]];
+      renderFreeGame();
+    }
+
+    function handleCardTapSwap(index) {
+      if (selectedSwapIndex === null) {
+        selectedSwapIndex = index;
+      } else if (selectedSwapIndex === index) {
+        selectedSwapIndex = null;
+      } else {
+        [freeList[selectedSwapIndex], freeList[index]] = [freeList[index], freeList[selectedSwapIndex]];
+        selectedSwapIndex = null;
+      }
+      renderFreeGame();
+    }
+
+    function rerollFreeItem(index) {
+      if (pool.length === 0) {
+        alert("候補名單已經抽晒啦！");
+        return;
+      }
+      selectedSwapIndex = null;
+      // 丟棄原有人物，即刻補入新人
+      freeList[index] = drawOneFromPool();
+      renderFreeGame();
+    }
+
+    async function submitFreeRanking() {
+      await finishGame("free", freeList);
+    }
+
+    // =========================================================================
+    // 結算與排行榜渲染
+    // =========================================================================
+    async function finishGame(mode, rankedChars) {
+      await saveGameResult(mode, rankedChars);
+
+      const modeName = mode === "blind" ? "玩法一：盲排鎖死制" : "玩法二：同場自由排位制";
+      document.getElementById("result-mode-label").textContent = `${modeName} • 數據已同步至專屬排行榜`;
+
+      const list = document.getElementById("result-summary-list");
+      list.innerHTML = "";
+      rankedChars.forEach((char, idx) => {
+        const badgeClass = idx === 0 ? "rank-badge-1" : idx === 1 ? "rank-badge-2" : idx === 2 ? "rank-badge-3" : "rank-badge-other";
+        const score = Math.round(RANK_SCORES[idx] * 10) / 10;
+        list.innerHTML += `
+          <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/5">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
+              <span class="font-bold text-white">${escapeHtml(char.name)}</span>
+            </div>
+            <span class="text-xs font-bold text-emerald-300">+${score} 勝率分</span>
+          </div>
+        `;
+      });
+
+      document.getElementById("btn-play-again").onclick = () => startGame(mode);
+      document.getElementById("btn-view-mode-lb").onclick = () => openLeaderboard(mode);
+
+      showView("view-result");
+    }
+
+    async function openLeaderboard(mode) {
+      activeLbTab = mode;
+      showView("view-leaderboard");
+      await switchLeaderboardTab(mode);
+    }
+
+    async function switchLeaderboardTab(mode) {
+      activeLbTab = mode;
+      const tabBlind = document.getElementById("tab-lb-blind");
+      const tabFree = document.getElementById("tab-lb-free");
+
+      if (mode === "blind") {
+        tabBlind.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-pink-500 text-white shadow";
+        tabFree.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white";
+        document.getElementById("lb-title").textContent = "盲排鎖死制 • 全服喜愛度榜";
+      } else {
+        tabFree.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-500 text-white shadow";
+        tabBlind.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white";
+        document.getElementById("lb-title").textContent = "同場自由排位 • 全服喜愛度榜";
+      }
+
+      document.getElementById("lb-qualified-list").innerHTML = `<p class="text-center text-slate-400 py-8"><i class="fa-solid fa-spinner fa-spin mr-2"></i>讀取最新全服數據中...</p>`;
+      cachedLbData = await fetchLeaderboardData(mode);
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const keyword = document.getElementById("lb-search").value.trim().toLowerCase();
+      const entries = Object.values(cachedLbData).map(item => ({
+        name: item.name,
+        count: item.count || 0,
+        winRate: item.count > 0 ? (item.totalScore / item.count) : 0
+      }));
+
+      // 過濾搜尋字眼
+      const filtered = keyword ? entries.filter(e => e.name.toLowerCase().includes(keyword)) : entries;
+
+      // 分開「正式上榜 (>=3次)」與「累積數據中 (<3次)」
+      const qualified = filtered
+        .filter(e => e.count >= MIN_APPEARANCES)
+        .sort((a, b) => b.winRate - a.winRate || b.count - a.count);
+
+      const pending = filtered
+        .filter(e => e.count > 0 && e.count < MIN_APPEARANCES)
+        .sort((a, b) => b.winRate - a.winRate);
+
+      const qContainer = document.getElementById("lb-qualified-list");
+      if (qualified.length === 0) {
+        qContainer.innerHTML = `<p class="text-center text-slate-400 py-8 text-sm">暫時未有人物累積滿 ${MIN_APPEARANCES} 次有效排位，快啲玩多幾局衝榜啦！</p>`;
+      } else {
+        qContainer.innerHTML = qualified.map((item, idx) => {
+          const badgeClass = idx === 0 ? "rank-badge-1" : idx === 1 ? "rank-badge-2" : idx === 2 ? "rank-badge-3" : "rank-badge-other";
+          const pct = item.winRate.toFixed(1);
+          return `
+            <div class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 transition space-y-1.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 shrink-0 rounded-lg ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
+                  <span class="font-bold text-white truncate">${escapeHtml(item.name)}</span>
+                </div>
+                <div class="text-right shrink-0 ml-2">
+                  <span class="font-black text-base text-pink-300">${pct}%</span>
+                  <span class="text-[11px] text-slate-400 block">有效登場 ${item.count} 次</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-pink-500 to-indigo-400 rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const pContainer = document.getElementById("lb-pending-list");
+      if (pending.length === 0) {
+        pContainer.innerHTML = `<p class="text-xs text-slate-500 col-span-2">暫無累積中數據</p>`;
+      } else {
+        pContainer.innerHTML = pending.map(item => `
+          <div class="px-3 py-2 rounded-xl bg-white/5 flex items-center justify-between text-xs">
+            <span class="text-slate-200 font-medium truncate pr-2">${escapeHtml(item.name)}</span>
+            <span class="text-slate-400 shrink-0">${item.winRate.toFixed(0)}% (${item.count}/${MIN_APPEARANCES}次)</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // 啟動初始化
+    initDatabase();
+  </script>
+</body>
+</html>
