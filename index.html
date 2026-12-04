@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🦋 200人童話秘境 • 主題專場 × 雙人猜心排位賽</title>
+  <title>🦋 200人童話秘境 • 主題劇本選角 × 雙人猜心排位賽</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
@@ -11,8 +11,8 @@
     @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
 
     :root {
-      --berry-ink: #3b1d4a;
-      --soft-plum: #6e4b82;
+      --berry-ink: #381847;
+      --soft-plum: #6c4780;
     }
 
     body {
@@ -22,11 +22,11 @@
       overflow-x: hidden;
       position: relative;
       background:
-        radial-gradient(circle at 12% 15%, rgba(255, 182, 217, 0.72) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(196, 173, 255, 0.72) 0%, transparent 45%),
-        radial-gradient(circle at 75% 82%, rgba(168, 226, 255, 0.68) 0%, transparent 46%),
-        radial-gradient(circle at 22% 85%, rgba(255, 224, 185, 0.65) 0%, transparent 44%),
-        linear-gradient(145deg, #fff5fa 0%, #f5edff 48%, #ebf7ff 100%);
+        radial-gradient(circle at 12% 14%, rgba(255, 178, 215, 0.78) 0%, transparent 44%),
+        radial-gradient(circle at 88% 16%, rgba(192, 168, 255, 0.78) 0%, transparent 46%),
+        radial-gradient(circle at 76% 84%, rgba(162, 224, 255, 0.74) 0%, transparent 48%),
+        radial-gradient(circle at 20% 86%, rgba(255, 220, 178, 0.72) 0%, transparent 45%),
+        linear-gradient(145deg, #fff4fa 0%, #f3eaff 50%, #e8f6ff 100%);
     }
 
     .fairytale-title-font {
@@ -44,13 +44,32 @@
     .glow-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(45px);
-      opacity: 0.65;
+      filter: blur(48px);
+      opacity: 0.68;
       animation: orbFloat 9s ease-in-out infinite alternate;
     }
     @keyframes orbFloat {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, -28px) scale(1.12); }
+      100% { transform: translate(26px, -28px) scale(1.12); }
+    }
+
+    /* 童話星月魔法環 */
+    .magic-ring {
+      position: fixed;
+      top: 90px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(192, 132, 252, 0.45);
+      box-shadow: inset 0 0 35px rgba(244, 114, 182, 0.16);
+      z-index: -1;
+      pointer-events: none;
+      animation: slowSpin 42s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .castle-silhouette {
@@ -58,10 +77,10 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 190px;
+      height: 195px;
       z-index: -1;
       pointer-events: none;
-      opacity: 0.24;
+      opacity: 0.25;
       background-repeat: no-repeat;
       background-position: bottom center;
       background-size: contain;
@@ -113,8 +132,8 @@
       position: fixed;
       pointer-events: none;
       z-index: 0;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 0 10px rgba(244, 114, 182, 0.8), 0 0 18px rgba(167, 139, 250, 0.7);
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 0 10px rgba(244, 114, 182, 0.85), 0 0 18px rgba(167, 139, 250, 0.75);
       animation: starTwinkle 2.6s ease-in-out infinite alternate;
     }
     @keyframes starTwinkle {
@@ -122,28 +141,57 @@
       100% { transform: scale(1.25) rotate(25deg); opacity: 0.95; }
     }
 
+    /* 華麗童話蕾絲相框卡片 */
     .dream-card {
-      background: rgba(255, 255, 255, 0.76);
+      position: relative;
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(18px);
-      border: 2px solid rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.95);
       box-shadow:
-        0 14px 36px -10px rgba(168, 85, 247, 0.18),
-        0 4px 14px -2px rgba(244, 114, 182, 0.2),
-        inset 0 0 0 1.5px rgba(249, 168, 212, 0.45);
+        0 14px 36px -10px rgba(168, 85, 247, 0.2),
+        0 4px 14px -2px rgba(244, 114, 182, 0.22),
+        inset 0 0 0 1.5px rgba(249, 168, 212, 0.5);
     }
 
+    /* 花邊角飾點綴 */
+    .ornate-frame::before,
+    .ornate-frame::after {
+      content: "✦";
+      position: absolute;
+      font-size: 13px;
+      color: rgba(219, 39, 119, 0.45);
+      pointer-events: none;
+    }
+    .ornate-frame::before { top: 10px; left: 14px; }
+    .ornate-frame::after { bottom: 10px; right: 14px; }
+
     .crystal-stage {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 232, 244, 0.82), rgba(237, 226, 255, 0.86));
+      position: relative;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 232, 244, 0.84), rgba(235, 224, 255, 0.88));
       backdrop-filter: blur(20px);
-      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
       box-shadow:
-        0 18px 42px -10px rgba(236, 72, 153, 0.25),
-        0 0 0 3px rgba(244, 114, 182, 0.25),
-        inset 0 1px 16px rgba(255, 255, 255, 0.9);
+        0 18px 44px -10px rgba(236, 72, 153, 0.26),
+        0 0 0 3px rgba(244, 114, 182, 0.28),
+        inset 0 1px 18px rgba(255, 255, 255, 0.95);
+    }
+
+    /* 華麗分享戰報卡專屬設計 */
+    .share-poster-card {
+      position: relative;
+      background:
+        radial-gradient(circle at top right, rgba(255, 182, 217, 0.55), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(165, 228, 255, 0.55), transparent 45%),
+        linear-gradient(155deg, rgba(255, 252, 255, 0.94), rgba(250, 240, 255, 0.92), rgba(240, 249, 255, 0.94));
+      border: 2.5px solid rgba(255, 255, 255, 0.98);
+      box-shadow:
+        0 22px 50px -12px rgba(139, 92, 246, 0.28),
+        0 0 0 4px rgba(244, 114, 182, 0.22),
+        inset 0 0 28px rgba(255, 255, 255, 0.9);
     }
 
     .silver-holo-text {
-      background: linear-gradient(120deg, #5b2c73 0%, #9d4edd 28%, #e0aaff 48%, #7bdff2 68%, #4a1d63 100%);
+      background: linear-gradient(120deg, #52236b 0%, #9333ea 28%, #e879f9 48%, #38bdf8 68%, #43185c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -174,17 +222,25 @@
     .jelly-peach:hover { transform: translateY(-2px) scale(1.01); }
     .jelly-peach:active { transform: translateY(4px) scale(0.98); box-shadow: 0 2px 0 #be185d; }
 
+    .jelly-mint {
+      background: linear-gradient(135deg, #34d399 0%, #38bdf8 60%, #a78bfa 100%);
+      box-shadow: 0 6px 0 #0d9488, 0 12px 24px rgba(20, 184, 166, 0.28);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+    }
+    .jelly-mint:hover { transform: translateY(-2px) scale(1.01); }
+    .jelly-mint:active { transform: translateY(4px) scale(0.98); box-shadow: 0 2px 0 #0d9488; }
+
     .badge-1 { background: linear-gradient(135deg, #ffe066, #ffb703, #ff8fab); color: #4a154b; box-shadow: 0 0 16px rgba(255, 183, 3, 0.55); }
     .badge-2 { background: linear-gradient(135deg, #f8fafc, #cbd5e1, #e9d5ff); color: #334155; }
     .badge-3 { background: linear-gradient(135deg, #fbcfe8, #f9a8d4, #fdba74); color: #6b21a8; }
-    .badge-other { background: rgba(255, 255, 255, 0.85); color: #6b3fa0; border: 1.5px solid rgba(216, 180, 254, 0.8); }
+    .badge-other { background: rgba(255, 255, 255, 0.9); color: #6b3fa0; border: 1.5px solid rgba(216, 180, 254, 0.85); }
 
     @keyframes fairyPop {
-      0% { transform: scale(0.84) translateY(10px); opacity: 0; }
-      70% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+      0% { transform: scale(0.86) translateY(10px); opacity: 0; }
+      70% { transform: scale(1.02) translateY(-2px); opacity: 1; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
-    .animate-fairy-pop { animation: fairyPop 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-fairy-pop { animation: fairyPop 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
 
     @keyframes trashFly {
       0% { transform: scale(1) rotate(0deg); opacity: 1; }
@@ -204,15 +260,14 @@
 </head>
 <body class="pb-16">
 
-  <!-- 童話柔光背景 -->
+  <!-- 童話背景與魔法陣 -->
   <div class="fairytale-backdrop">
     <div class="glow-orb w-80 h-80 bg-pink-300/60 top-6 -left-16"></div>
     <div class="glow-orb w-96 h-96 bg-purple-300/60 top-32 -right-24" style="animation-delay: -3s;"></div>
     <div class="glow-orb w-80 h-80 bg-sky-200/70 bottom-16 left-1/4" style="animation-delay: -6s;"></div>
     <div class="glow-orb w-72 h-72 bg-amber-200/60 bottom-8 right-10" style="animation-delay: -2s;"></div>
   </div>
-
-  <!-- 童話城堡剪影 -->
+  <div class="magic-ring"></div>
   <div class="castle-silhouette" id="castle-bg"></div>
 
   <!-- 閃爍星光 -->
@@ -221,14 +276,14 @@
   <div class="twinkle-star text-base top-[58%] left-[7%]" style="animation-delay: -1.6s;">✦</div>
   <div class="twinkle-star text-xl top-[72%] right-[8%]" style="animation-delay: -2.1s;">✧</div>
 
-  <!-- 透明蝴蝶特效層 -->
+  <!-- 透明拍翼蝴蝶特效層 -->
   <div id="butterfly-layer" aria-hidden="true"></div>
 
   <!-- 頂部導航列 -->
   <header class="content-layer max-w-3xl mx-auto px-4 pt-6 pb-3 flex items-center justify-between">
     <div onclick="goHome()" class="cursor-pointer flex items-center gap-3 group">
       <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-400 via-purple-400 to-sky-300 p-[2px] shadow-md group-hover:scale-105 transition">
-        <div class="w-full h-full rounded-[14px] bg-white/90 flex items-center justify-center text-pink-500 text-xl">
+        <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center text-pink-500 text-xl">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
         </div>
       </div>
@@ -247,7 +302,7 @@
         <i class="fa-solid fa-volume-high"></i>
       </button>
       <button onclick="openLeaderboard('blind')" class="px-3.5 py-2.5 rounded-2xl dream-card hover:bg-white text-xs sm:text-sm font-black text-purple-800 transition flex items-center gap-1.5">
-        <i class="fa-solid fa-crown text-amber-500"></i> 夢幻榜單
+        <i class="fa-solid fa-crown text-amber-500"></i> 全服榜單
       </button>
     </div>
   </header>
@@ -256,64 +311,63 @@
 
     <!-- ==================== 畫面 1：童話主選單 ==================== -->
     <section id="view-home" class="space-y-6 animate-fairy-pop">
-      <div class="crystal-stage rounded-[2rem] p-6 sm:p-7 text-center space-y-3">
-        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1 rounded-full text-xs font-black bg-white/85 text-pink-600 border border-pink-200 shadow-sm">
-          <span>🦋 透明蝴蝶仙境</span>
+      <!-- 專場選擇卡（用於正式全服榜排位） -->
+      <div class="crystal-stage ornate-frame rounded-[2rem] p-6 sm:p-7 text-center space-y-3">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1 rounded-full text-xs font-black bg-white/90 text-pink-600 border border-pink-200 shadow-sm">
+          <span>🦋 透明蝴蝶秘境</span>
           <span>•</span>
-          <span>🎭 四大主題專場</span>
+          <span>🎭 劇集/電影/名著選角</span>
           <span>•</span>
-          <span>💞 雙人默契猜心</span>
+          <span>💞 雙人10人大洗牌</span>
         </div>
 
         <h2 class="text-2xl sm:text-3xl font-black tracking-tight silver-holo-text leading-snug">
-          選擇主題專場或同朋友玩猜心對決！
+          走入童話秘境，排定你嘅心水陣容！
         </h2>
 
-        <!-- 主題專場選擇器（用於正式計分排位） -->
-        <div class="pt-2">
-          <p class="text-xs font-black text-purple-800 mb-2.5">👇 先揀正式排位嘅【主題大亂鬥專場】（賽果公平計入全服榜）：</p>
+        <div class="pt-1">
+          <p class="text-xs font-black text-purple-900 mb-2">👇 正式全服榜專場選擇（盲排 / 自由排位適用）：</p>
           <div id="category-selector" class="flex flex-wrap justify-center gap-2">
             <button onclick="selectCategory('all')" data-cat="all" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow">
-              🌍 全員大亂鬥 (200)
+              🌍 全員 (200)
             </button>
-            <button onclick="selectCategory('cp')" data-cat="cp" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/80 text-purple-800 border border-purple-200 hover:bg-white">
+            <button onclick="selectCategory('cp')" data-cat="cp" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/85 text-purple-800 border border-purple-200 hover:bg-white">
               💖 CP 專場
             </button>
-            <button onclick="selectCategory('celebrity')" data-cat="celebrity" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/80 text-purple-800 border border-purple-200 hover:bg-white">
-              🌟 藝人 / 偶像專場
+            <button onclick="selectCategory('celebrity')" data-cat="celebrity" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/85 text-purple-800 border border-purple-200 hover:bg-white">
+              🌟 藝人專場
             </button>
-            <button onclick="selectCategory('politics')" data-cat="politics" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/80 text-purple-800 border border-purple-200 hover:bg-white">
-              🏛️ 政治人物專場
+            <button onclick="selectCategory('politics')" data-cat="politics" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/85 text-purple-800 border border-purple-200 hover:bg-white">
+              🏛️ 政治人物
             </button>
-            <button onclick="selectCategory('other')" data-cat="other" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/80 text-purple-800 border border-purple-200 hover:bg-white">
-              ✨ 其他（動漫/AI/神話）
+            <button onclick="selectCategory('other')" data-cat="other" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/85 text-purple-800 border border-purple-200 hover:bg-white">
+              ✨ 其他
             </button>
           </div>
           <p id="selected-cat-info" class="text-[11px] font-bold text-[#6e4b82] mt-2">
-            目前選擇：【🌍 全員大亂鬥】共 199 位候補人物
+            目前選擇：【🌍 全員】共 199 位候補人物
           </p>
         </div>
       </div>
 
-      <!-- 正式計分雙模式 -->
+      <!-- 正式全服計分：盲排 vs 自由排位 -->
       <div class="grid sm:grid-cols-2 gap-5">
-        <!-- 玩法一：盲排鎖死制 -->
-        <div class="dream-card rounded-[2rem] p-6 flex flex-col justify-between group">
-          <div class="space-y-3">
+        <div class="dream-card ornate-frame rounded-[2rem] p-6 flex flex-col justify-between group">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600 border border-pink-200 text-xs font-black">
-                ✨ 計入全服榜 • 一步定生死
+                ✨ 計入全服榜 • 盲抽鎖死
               </span>
               <span class="text-xl group-hover:scale-125 transition">🎀</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-black text-[#431d54]">玩法一：盲排鎖死制</h3>
+            <h3 class="text-xl font-black text-[#431d54]">玩法一：盲排鎖死制</h3>
             <p class="text-xs sm:text-sm text-[#634275] leading-relaxed">
-              從所選專場每次盲抽 <strong class="text-pink-600">1 位</strong>人物，即刻放入第 1 至 7 名空位，<strong class="text-purple-700">鎖定不可更改</strong>。唔識可抌垃圾桶重抽。
+              每次抽 <strong class="text-pink-600">1 位</strong>人物，即刻放入第 1 至 7 名空位，鎖定不可更改；唔識可抌垃圾桶重抽。
             </p>
           </div>
           <div class="mt-5 space-y-2">
-            <button onclick="startGame('blind')" class="w-full py-3.5 rounded-2xl jelly-pink font-black text-sm sm:text-base text-white tracking-wide flex items-center justify-center gap-2">
-              <i class="fa-solid fa-sparkles"></i> 開始盲排專場
+            <button onclick="startGame('blind')" class="w-full py-3.5 rounded-2xl jelly-pink font-black text-sm text-white flex items-center justify-center gap-2">
+              <i class="fa-solid fa-sparkles"></i> 開始盲排
             </button>
             <button onclick="openLeaderboard('blind')" class="w-full py-1.5 rounded-xl text-xs font-bold text-purple-700 hover:bg-white/70 transition">
               查看盲排全服榜 →
@@ -321,23 +375,22 @@
           </div>
         </div>
 
-        <!-- 玩法二：同場自由排位制 -->
-        <div class="dream-card rounded-[2rem] p-6 flex flex-col justify-between group">
-          <div class="space-y-3">
+        <div class="dream-card ornate-frame rounded-[2rem] p-6 flex flex-col justify-between group">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-200 text-xs font-black">
                 👑 計入全服榜 • 自由調位
               </span>
               <span class="text-xl group-hover:scale-125 transition">🦋</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-black text-[#431d54]">玩法二：同場自由排位</h3>
+            <h3 class="text-xl font-black text-[#431d54]">玩法二：同場自由排位</h3>
             <p class="text-xs sm:text-sm text-[#634275] leading-relaxed">
-              從所選專場一次抽出 <strong class="text-purple-700">7 位</strong>同場對決！拖拉或點擊調好 1–7 名先提交，唔識一樣可以抌垃圾桶換人。
+              一次抽出 <strong class="text-purple-700">7 位</strong>人物同場對決！拖拉、點擊或上下箭咀調好 1–7 名再提交，唔識可抌垃圾桶換人。
             </p>
           </div>
           <div class="mt-5 space-y-2">
-            <button onclick="startGame('free')" class="w-full py-3.5 rounded-2xl jelly-lavender font-black text-sm sm:text-base text-white tracking-wide flex items-center justify-center gap-2">
-              <i class="fa-solid fa-crown"></i> 開始自由排位專場
+            <button onclick="startGame('free')" class="w-full py-3.5 rounded-2xl jelly-lavender font-black text-sm text-white flex items-center justify-center gap-2">
+              <i class="fa-solid fa-crown"></i> 開始自由排位
             </button>
             <button onclick="openLeaderboard('free')" class="w-full py-1.5 rounded-xl text-xs font-bold text-purple-700 hover:bg-white/70 transition">
               查看自由排位全服榜 →
@@ -346,23 +399,80 @@
         </div>
       </div>
 
-      <!-- 玩法三：雙人默契猜心戰（獨立派對模式，不影響全服正式分數） -->
-      <div class="dream-card rounded-[2rem] p-6 border-2 border-amber-200/90 bg-gradient-to-r from-white/85 via-pink-50/85 to-amber-50/85">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black">
-                💞 雙人同機派對模式 • 不計入全服榜
-              </span>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-black text-[#431d54]">玩法三：朋友默契猜心戰（你排我估！）</h3>
-            <p class="text-xs sm:text-sm text-[#634275] leading-relaxed">
-              一位朋友秘密排好 5 位人物，再交畀另一位朋友估！<strong>每估中 1 個位，猜題者得 1 分；估唔中，排位者得 1 分！</strong>純粹朋友對決，完全唔會影響全服正式排名。
-            </p>
+      <!-- 獨立趣味玩法區（不影響全服正式排分） -->
+      <div class="dream-card ornate-frame rounded-[2rem] p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black">
+              🎬 獨立趣味玩法 • 不計入全服正式排分
+            </span>
+            <h3 class="text-xl font-black text-[#431d54] mt-1.5">劇集／電影／名著選角 ＆ 氣質分座</h3>
           </div>
-          <button onclick="openPartySetup()" class="shrink-0 px-6 py-4 rounded-2xl jelly-peach font-black text-sm sm:text-base text-white tracking-wide flex items-center justify-center gap-2">
-            <i class="fa-solid fa-user-group"></i> 雙人開局
-          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/75 border border-purple-100 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="font-black text-base text-[#3b1d4a]">🎭 主題劇本選角排位（10 抽 8 選角）</h4>
+              <p class="text-xs text-[#634275] mt-1 leading-relaxed">
+                涵蓋真實劇集、電影、書本名著與童話劇本！系統抽 <strong>10 位</strong>人物，你自選 <strong>8 位</strong>分配去 8 個角色（留 2 位替補），最後生成華麗劇本海報卡。
+              </p>
+            </div>
+            <button onclick="openScriptSetup()" class="w-full py-3 rounded-xl jelly-mint font-black text-xs sm:text-sm text-white">
+              挑選劇本並開始選角 →
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/75 border border-pink-100 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="font-black text-base text-[#3b1d4a]">🏰 四殿氣質分座（8 人入 4 座）</h4>
+              <p class="text-xs text-[#634275] mt-1 leading-relaxed">
+                抽 <strong>8 位</strong>人物放入「本命真愛殿堂」、「好感欣賞花園」、「純粹食花生區」、「敬而遠之冰窖」，生成品味鑑定卡。
+              </p>
+            </div>
+            <button onclick="startQuadrantGame()" class="w-full py-3 rounded-xl jelly-pink font-black text-xs sm:text-sm text-white">
+              進入四殿分座 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 朋友雙人猜心戰專區（分開「正常版」同「特別搞事版」，均為 10 人大洗牌，不計入全服榜） -->
+      <div class="crystal-stage ornate-frame rounded-[2rem] p-6 space-y-4">
+        <div class="space-y-1">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black">
+            💞 雙人同機猜心對決 • 10人徹底大洗牌 • 不計全服榜
+          </span>
+          <h3 class="text-xl sm:text-2xl font-black text-[#431d54]">朋友默契猜心戰（估中猜題者 +1 分，估錯排位者 +1 分）</h3>
+          <p class="text-xs sm:text-sm text-[#634275]">
+            每次隨機抽 <strong>10 位</strong>人物，交機畀猜題者時會進行<strong>成個 10 人大洗牌</strong>（可拖拉插隊 + 一鍵重洗），分開純默契「正常版」同單卡魔法「特別搞事版」：
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/85 border-2 border-purple-200 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="font-black text-base text-purple-900">🌸 正常猜心版（10 人大洗牌）</h4>
+              <p class="text-xs text-[#634275] mt-1 leading-relaxed">
+                無任何搞事干擾，純粹考驗兩位朋友對彼此口味嘅了解，10 個名次逐個對比計分。
+              </p>
+            </div>
+            <button onclick="openPartySetup('normal')" class="w-full py-3 rounded-xl jelly-lavender font-black text-xs sm:text-sm text-white">
+              開局：正常猜心版
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/85 border-2 border-pink-200 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="font-black text-base text-pink-700">✨ 特別搞事版（10 人大洗牌 + 1張魔法卡）</h4>
+              <p class="text-xs text-[#634275] mt-1 leading-relaxed">
+                只隨機觸發 <strong>1 張童話魔法卡</strong>（蝴蝶迷霧遮字 / 地雷皇冠雙倍分 / 60秒星光限時咒），取消鏡像大挪移。
+              </p>
+            </div>
+            <button onclick="openPartySetup('special')" class="w-full py-3 rounded-xl jelly-peach font-black text-xs sm:text-sm text-white">
+              開局：特別搞事版
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -371,12 +481,8 @@
     <section id="view-blind" class="hidden space-y-4">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div class="flex items-center gap-2">
-          <span class="px-3.5 py-1 rounded-full text-xs font-black bg-white/85 text-pink-600 border border-pink-200 shadow-sm">
-            ✨ 盲排鎖死制
-          </span>
-          <span id="blind-cat-badge" class="px-3 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800">
-            🌍 全員大亂鬥
-          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs font-black bg-white/90 text-pink-600 border border-pink-200">✨ 盲排鎖死制</span>
+          <span id="blind-cat-badge" class="px-3 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800">🌍 全員</span>
         </div>
         <div class="flex items-center gap-3 text-xs font-black">
           <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800" id="blind-progress-text">進度：0 / 7</span>
@@ -384,24 +490,16 @@
         </div>
       </div>
 
-      <div class="crystal-stage rounded-[2rem] p-6 text-center space-y-4">
-        <div>
-          <span id="blind-char-tag" class="inline-block px-3 py-1 rounded-full text-xs font-black bg-white/90 text-purple-700 border border-purple-200 shadow-sm">
-            🌸 童話抽卡中
-          </span>
+      <div class="crystal-stage ornate-frame rounded-[2rem] p-6 text-center space-y-4">
+        <span id="blind-char-tag" class="inline-block px-3 py-1 rounded-full text-xs font-black bg-white/90 text-purple-700 border border-purple-200">
+          🌸 童話抽卡中
+        </span>
+        <div id="blind-current-card" class="py-5 px-6 rounded-3xl bg-white/85 border-2 border-pink-200 mx-auto max-w-md shadow-inner">
+          <h3 id="blind-current-name" class="text-2xl sm:text-4xl font-black silver-holo-text break-words">載入中...</h3>
         </div>
-
-        <div id="blind-current-card" class="py-5 px-6 rounded-3xl bg-white/85 border-2 border-pink-200/90 mx-auto max-w-md shadow-inner">
-          <h3 id="blind-current-name" class="text-2xl sm:text-4xl font-black silver-holo-text tracking-wide break-words">
-            載入中...
-          </h3>
-        </div>
-
-        <div class="flex justify-center">
-          <button onclick="rerollBlind()" id="btn-blind-trash" class="px-5 py-2.5 rounded-2xl bg-white/90 hover:bg-rose-50 text-rose-500 border-2 border-rose-200 font-black text-xs sm:text-sm shadow-sm transition flex items-center gap-2 active:scale-95 disabled:opacity-40">
-            <i class="fa-solid fa-trash-can"></i> 唔識佢！抌入垃圾桶重抽
-          </button>
-        </div>
+        <button onclick="rerollBlind()" id="btn-blind-trash" class="px-5 py-2.5 rounded-2xl bg-white/90 hover:bg-rose-50 text-rose-500 border-2 border-rose-200 font-black text-xs sm:text-sm transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-trash-can"></i> 唔識佢！抌入垃圾桶重抽
+        </button>
       </div>
 
       <div class="space-y-2.5" id="blind-slots-container"></div>
@@ -411,12 +509,8 @@
     <section id="view-free" class="hidden space-y-4">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div class="flex items-center gap-2">
-          <span class="px-3.5 py-1 rounded-full text-xs font-black bg-white/85 text-purple-700 border border-purple-200 shadow-sm">
-            👑 同場自由排位
-          </span>
-          <span id="free-cat-badge" class="px-3 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-800">
-            🌍 全員大亂鬥
-          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs font-black bg-white/90 text-purple-700 border border-purple-200">👑 同場自由排位</span>
+          <span id="free-cat-badge" class="px-3 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-800">🌍 全員</span>
         </div>
         <span class="text-xs font-black text-[#6e4b82]" id="free-pool-info">候補：0 人</span>
       </div>
@@ -428,43 +522,129 @@
       <div class="space-y-2.5" id="free-list-container"></div>
 
       <div class="pt-3 flex gap-3">
-        <button onclick="goHome()" class="px-5 py-4 rounded-2xl dream-card hover:bg-white font-black text-[#6e4b82] transition">
-          返回
-        </button>
-        <button onclick="submitFreeRanking()" class="flex-1 py-4 rounded-2xl jelly-lavender font-black text-base text-white tracking-wide">
+        <button onclick="goHome()" class="px-5 py-4 rounded-2xl dream-card font-black text-[#6e4b82]">返回</button>
+        <button onclick="submitFreeRanking()" class="flex-1 py-4 rounded-2xl jelly-lavender font-black text-base text-white">
           👑 排好啦！提交童話排位
         </button>
       </div>
     </section>
 
-    <!-- ==================== 畫面 4：雙人默契猜心戰（設定 / 排位 / 交接 / 猜題 / 結算） ==================== -->
-    <section id="view-party" class="hidden space-y-5 animate-fairy-pop">
-      <!-- 步驟 A：雙人設定 -->
-      <div id="party-step-setup" class="crystal-stage rounded-[2rem] p-6 sm:p-8 space-y-5">
-        <div class="text-center space-y-2">
-          <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black">
-            💞 雙人默契猜心戰 • 純娛樂不計全服榜
+    <!-- ==================== 畫面 4：主題劇本選角排位（10人抽8個角色 + 選擇空間） ==================== -->
+    <section id="view-script" class="hidden space-y-5 animate-fairy-pop">
+      <!-- 劇本選擇卡 -->
+      <div id="script-setup-box" class="crystal-stage ornate-frame rounded-[2rem] p-6 space-y-4">
+        <div class="text-center space-y-1.5">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black">
+            🎬 真實劇集 / 電影 / 名著 / 童話 • 10人抽8角
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black silver-holo-text">設定兩位玩家同題庫</h2>
+          <h2 class="text-2xl sm:text-3xl font-black silver-holo-text">揀一套劇本開始選角</h2>
           <p class="text-xs sm:text-sm text-[#634275]">
-            一共 5 個名次：<strong>估中 1 個位，猜題者 +1 分；估唔中，排位者 +1 分！</strong>
+            系統會抽 <strong>10 位</strong>人物畀你揀，從中分配 <strong>8 個劇本角色</strong>（留 2 位落選替補），唔影響全服正式榜。
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3" id="script-choices-grid"></div>
+
+        <div class="flex gap-3 pt-2">
+          <button onclick="goHome()" class="px-5 py-3.5 rounded-2xl dream-card font-black text-[#6e4b82]">返回</button>
+          <button onclick="pickRandomScript()" class="px-4 py-3.5 rounded-2xl dream-card hover:bg-white font-black text-sm text-purple-800">
+            🎲 隨機抽劇本
+          </button>
+          <button onclick="startScriptCasting()" class="flex-1 py-3.5 rounded-2xl jelly-mint font-black text-white text-sm sm:text-base">
+            抽 10 人開始選角 →
+          </button>
+        </div>
+      </div>
+
+      <!-- 選角進行畫面 -->
+      <div id="script-casting-box" class="hidden space-y-4">
+        <div class="crystal-stage ornate-frame rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span id="active-script-badge" class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-black">劇本名</span>
+            <span id="script-cast-count" class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-black">已選角：0 / 8</span>
+          </div>
+          <h3 id="active-script-title" class="text-xl sm:text-2xl font-black text-[#3b1d4a] mt-2">劇本標題</h3>
+          <p id="active-script-synopsis" class="text-xs text-[#634275] mt-1">劇本簡介</p>
+        </div>
+
+        <!-- 10 人候選池 -->
+        <div class="dream-card rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="text-xs font-black text-purple-900">
+              🌟 本局抽中 10 位人物（點選一位人物，再點下方角色格分配；或用角色格下拉揀人）：
+            </p>
+            <button onclick="rerollAllTenScriptPool()" class="px-3 py-1 rounded-xl bg-white/90 hover:bg-pink-50 border border-pink-200 text-[11px] font-black text-pink-600">
+              🔄 重抽 10 人
+            </button>
+          </div>
+          <div id="script-ten-pool" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 8 個劇本角色格 -->
+        <div id="script-roles-list" class="space-y-2.5"></div>
+
+        <div class="flex gap-3 pt-2">
+          <button onclick="showScriptSetup()" class="px-5 py-4 rounded-2xl dream-card font-black text-[#6e4b82]">換劇本</button>
+          <button onclick="finishScriptCasting()" class="flex-1 py-4 rounded-2xl jelly-pink font-black text-base text-white">
+            🎬 完成選角！生成華麗劇本戰報
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 5：四殿氣質分座（8人入4座） ==================== -->
+    <section id="view-quadrant" class="hidden space-y-4 animate-fairy-pop">
+      <div class="crystal-stage ornate-frame rounded-3xl p-4 text-center space-y-1">
+        <span class="px-3 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-black">
+          🏰 獨立趣味玩法 • 不計入全服榜
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black silver-holo-text">四殿氣質分座（8 位人物分配）</h2>
+        <p class="text-xs text-[#634275]">先點選一位人物，再點下方 4 個殿堂之一放入（每個殿堂最多 2 位）</p>
+      </div>
+
+      <div class="dream-card rounded-3xl p-4 space-y-2">
+        <p class="text-xs font-black text-purple-900">待分配人物（<span id="quad-remain-count">8</span> 位）：</p>
+        <div id="quad-pool-list" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="quad-halls-grid" class="grid sm:grid-cols-2 gap-4"></div>
+
+      <div class="flex gap-3 pt-1">
+        <button onclick="goHome()" class="px-5 py-3.5 rounded-2xl dream-card font-black text-[#6e4b82]">返回</button>
+        <button onclick="finishQuadrantGame()" class="flex-1 py-3.5 rounded-2xl jelly-lavender font-black text-white">
+          ✨ 生成品味鑑定戰報
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 6：朋友雙人猜心戰（正常版 / 特別搞事版） ==================== -->
+    <section id="view-party" class="hidden space-y-5 animate-fairy-pop">
+      <!-- 步驟 A：設定 -->
+      <div id="party-step-setup" class="crystal-stage ornate-frame rounded-[2rem] p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-2">
+          <span id="party-mode-pill" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black">
+            💞 雙人猜心戰 • 10人徹底大洗牌 • 不計全服榜
+          </span>
+          <h2 id="party-setup-title" class="text-2xl sm:text-3xl font-black silver-holo-text">雙人默契猜心戰</h2>
+          <p id="party-setup-desc" class="text-xs sm:text-sm text-[#634275]">
+            10 個名次：<strong>估中 1 個位，猜題者 +1 分；估唔中，排位者 +1 分！</strong>
           </p>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
-            <label class="text-xs font-black text-purple-900">🎭 排位者（秘密排心水）：</label>
-            <input type="text" id="party-ranker-name" value="玩家 A" maxlength="12" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-pink-200 font-bold text-[#3b1d4a] focus:outline-none focus:border-pink-400" />
+            <label class="text-xs font-black text-purple-900">🎭 排位者（秘密排 10 人）：</label>
+            <input type="text" id="party-ranker-name" value="玩家 A" maxlength="12" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-pink-200 font-bold text-[#3b1d4a]" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-xs font-black text-purple-900">🔍 猜題者（負責估中排位）：</label>
-            <input type="text" id="party-guesser-name" value="玩家 B" maxlength="12" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-purple-200 font-bold text-[#3b1d4a] focus:outline-none focus:border-purple-400" />
+            <label class="text-xs font-black text-purple-900">🔍 猜題者（大洗牌後估 10 人）：</label>
+            <input type="text" id="party-guesser-name" value="玩家 B" maxlength="12" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-purple-200 font-bold text-[#3b1d4a]" />
           </div>
         </div>
 
         <div class="space-y-2">
-          <label class="text-xs font-black text-purple-900 block">🎯 揀今局題庫專場：</label>
-          <select id="party-cat-select" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-purple-200 font-black text-sm text-[#3b1d4a] focus:outline-none focus:border-pink-400">
+          <label class="text-xs font-black text-purple-900 block">🎯 揀今局 10 人題庫專場：</label>
+          <select id="party-cat-select" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-purple-200 font-black text-sm text-[#3b1d4a]">
             <option value="all">🌍 全員大亂鬥（200人）</option>
             <option value="cp">💖 CP 專場</option>
             <option value="celebrity">🌟 藝人 / 偶像專場</option>
@@ -476,124 +656,113 @@
         <div class="flex gap-3 pt-2">
           <button onclick="goHome()" class="px-5 py-3.5 rounded-2xl dream-card font-black text-[#6e4b82]">返回</button>
           <button onclick="startPartyRankerTurn()" class="flex-1 py-3.5 rounded-2xl jelly-peach font-black text-white text-base">
-            開始！由排位者先排 ✨
+            抽 10 人！由排位者秘密排位 ✨
           </button>
         </div>
       </div>
 
-      <!-- 步驟 B：排位者秘密排位（5人） -->
+      <!-- 步驟 B：排位者秘密排 10 人 -->
       <div id="party-step-rank" class="hidden space-y-4">
-        <div class="crystal-stage rounded-3xl p-4 text-center space-y-1">
-          <span class="text-xs font-black text-pink-600">🤫 請勿畀對方偷睇螢幕！</span>
+        <div class="crystal-stage ornate-frame rounded-3xl p-4 text-center space-y-1">
+          <span class="text-xs font-black text-pink-600">🤫 請勿畀對方偷睇！共 10 個名次</span>
           <h3 id="party-rank-heading" class="text-xl font-black text-[#3b1d4a]">輪到 玩家 A 秘密排位</h3>
-          <p class="text-xs text-[#634275]">按你真實喜好排好 1–5 名（唔識可抌垃圾桶換人，排好後即刻鎖定交機）</p>
+          <p class="text-xs text-[#634275]">排好 1–10 名（唔識可抌垃圾桶換人），特別搞事版會喺下一步隨機抽 1 張魔法卡</p>
         </div>
 
-        <div id="party-rank-list" class="space-y-2.5"></div>
+        <div id="party-rank-list" class="space-y-2"></div>
 
         <button onclick="lockPartySecret()" class="w-full py-4 rounded-2xl jelly-pink font-black text-base text-white">
-          🔒 排好晒！鎖定答案並交機畀對方
+          🔒 排好 10 人！鎖定答案並交機畀對方
         </button>
       </div>
 
-      <!-- 步驟 C：防偷睇交接過渡頁 -->
-      <div id="party-step-handoff" class="hidden crystal-stage rounded-[2rem] p-8 text-center space-y-5">
-        <div class="w-16 h-16 rounded-full bg-pink-100 text-pink-500 text-3xl flex items-center justify-center mx-auto shadow-inner">
+      <!-- 步驟 C：交機過渡頁（特別搞事版會喺呢度抽 1 張魔法卡） -->
+      <div id="party-step-handoff" class="hidden crystal-stage ornate-frame rounded-[2rem] p-7 text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-pink-100 text-pink-500 text-3xl flex items-center justify-center mx-auto">
           <i class="fa-solid fa-eye-slash"></i>
         </div>
-        <h3 class="text-2xl font-black text-[#3b1d4a]">答案已安全隱藏！</h3>
-        <p id="party-handoff-desc" class="text-sm text-[#634275] leading-relaxed font-bold">
-          請將手機／平板遞畀【玩家 B】！
-        </p>
-        <button onclick="startPartyGuesserTurn()" class="w-full py-4 rounded-2xl jelly-lavender font-black text-base text-white">
-          👀 我係猜題者，準備好開始估！
-        </button>
-      </div>
+        <h3 class="text-2xl font-black text-[#3b1d4a]">10 人答案已安全隱藏！</h3>
+        <p id="party-handoff-desc" class="text-sm text-[#634275] font-bold"></p>
 
-      <!-- 步驟 D：猜題者估排序（同一份5人名單，打亂順序） -->
-      <div id="party-step-guess" class="hidden space-y-4">
-        <div class="crystal-stage rounded-3xl p-4 text-center space-y-1">
-          <span class="text-xs font-black text-purple-700">🔮 默契大考驗</span>
-          <h3 id="party-guess-heading" class="text-xl font-black text-[#3b1d4a]">輪到 玩家 B 估排位</h3>
-          <p id="party-guess-sub" class="text-xs text-[#634275]">估下對方心目中點排呢 5 位人物！估中每個位 +1 分</p>
+        <!-- 特別搞事版單一魔法卡展示 -->
+        <div id="party-single-gimmick-box" class="hidden p-4 rounded-2xl bg-white/90 border-2 border-amber-300 space-y-1.5 max-w-md mx-auto">
+          <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">✨ 本局抽中唯一童話魔法卡</span>
+          <h4 id="gimmick-card-title" class="text-lg font-black text-pink-600">魔法卡名稱</h4>
+          <p id="gimmick-card-desc" class="text-xs text-[#5c3b6e] font-bold">魔法卡效果</p>
         </div>
 
-        <div id="party-guess-list" class="space-y-2.5"></div>
-
-        <button onclick="revealPartyResult()" class="w-full py-4 rounded-2xl jelly-peach font-black text-base text-white">
-          🎉 鎖定猜測！即刻揭曉邊個贏
+        <button onclick="startPartyGuesserTurn()" class="w-full py-4 rounded-2xl jelly-lavender font-black text-base text-white">
+          🔀 進行 10 人徹底大洗牌，開始估！
         </button>
       </div>
 
-      <!-- 步驟 E：雙人對決結算揭曉 -->
-      <div id="view-party-result" class="hidden space-y-5">
-        <div class="crystal-stage rounded-[2rem] p-6 text-center space-y-4">
-          <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black">
-            🏆 雙人默契猜心戰結算（不計入全服榜）
-          </span>
-          <h2 id="party-winner-banner" class="text-2xl sm:text-3xl font-black silver-holo-text">揭曉結果！</h2>
-
-          <!-- 雙人比分板 -->
-          <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
-            <div class="p-4 rounded-2xl bg-white/85 border-2 border-pink-200">
-              <p id="res-ranker-label" class="text-xs font-black text-pink-600 truncate">排位者</p>
-              <p id="res-ranker-score" class="text-3xl font-black text-[#3b1d4a] mt-1">0 分</p>
-              <p class="text-[11px] text-[#7c5691]">（對方估唔中得分）</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/85 border-2 border-purple-200">
-              <p id="res-guesser-label" class="text-xs font-black text-purple-600 truncate">猜題者</p>
-              <p id="res-guesser-score" class="text-3xl font-black text-[#3b1d4a] mt-1">0 分</p>
-              <p class="text-[11px] text-[#7c5691]">（估中名次得分）</p>
-            </div>
+      <!-- 步驟 D：猜題者 10 人大洗牌估位 -->
+      <div id="party-step-guess" class="hidden space-y-4">
+        <div class="crystal-stage ornate-frame rounded-3xl p-4 space-y-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span id="party-guess-heading" class="text-lg sm:text-xl font-black text-[#3b1d4a]">輪到 玩家 B 估 10 人排位</span>
+            <span id="party-timer-badge" class="hidden px-3 py-1 rounded-full bg-rose-100 text-rose-600 font-black text-xs">⏱️ 60s</span>
+          </div>
+          <p id="party-gimmick-reminder" class="text-xs font-bold text-purple-800"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-xs text-[#634275]">可拖拉卡片插隊、點擊交換或撳 ▲▼</span>
+            <button onclick="reshuffleTenGuessList()" class="px-3.5 py-1.5 rounded-xl bg-white/90 hover:bg-pink-50 border border-pink-300 text-xs font-black text-pink-600">
+              🎲 一鍵再大洗牌
+            </button>
           </div>
         </div>
 
-        <!-- 逐名次對比表 -->
-        <div class="dream-card rounded-[2rem] p-5 space-y-2.5">
-          <h3 class="text-sm font-black text-[#431d54] mb-2">📋 第 1 至 5 名真相逐個對比：</h3>
-          <div id="party-compare-list" class="space-y-2"></div>
-        </div>
+        <div id="party-guess-list" class="space-y-2"></div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button onclick="copyPartyShareText()" id="btn-copy-party" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-300 via-pink-300 to-purple-300 text-[#3b1d4a] font-black text-sm shadow-md">
-            <i class="fa-solid fa-share-nodes"></i> 複製對決戰報
-          </button>
-          <button onclick="swapRolesAndPlayAgain()" class="py-3.5 px-4 rounded-2xl jelly-peach font-black text-sm text-white">
-            <i class="fa-solid fa-repeat"></i> 交換角色再玩
-          </button>
-          <button onclick="goHome()" class="py-3.5 px-4 rounded-2xl dream-card font-black text-sm text-[#431d54]">
-            返回主頁
-          </button>
-        </div>
+        <button onclick="revealPartyResult()" class="w-full py-4 rounded-2xl jelly-peach font-black text-base text-white">
+          🎉 提交 10 人猜測！揭曉勝負
+        </button>
       </div>
     </section>
 
-    <!-- ==================== 畫面 5：正式排位結算 ==================== -->
-    <section id="view-result" class="hidden space-y-5 animate-fairy-pop">
-      <div class="crystal-stage rounded-[2rem] p-6 text-center space-y-3">
-        <div class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-black">
-          ✦ 已公平同步至全服正式排行榜 ✦
+    <!-- ==================== 畫面 7：華麗童話分享戰報頁（共用結算） ==================== -->
+    <section id="view-share-poster" class="hidden space-y-5 animate-fairy-pop">
+      <div id="poster-card-container" class="share-poster-card ornate-frame rounded-[2.2rem] p-6 sm:p-8 space-y-5">
+        <!-- 頂部徽章與主標題 -->
+        <div class="text-center space-y-2 border-b border-pink-200/70 pb-4">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-pink-200 text-xs font-black text-pink-600 shadow-sm">
+            <span>🦋 200人童話秘境</span>
+            <span>•</span>
+            <span id="poster-mode-tag">戰報收藏卡</span>
+          </div>
+          <h2 id="poster-main-title" class="fairytale-title-font text-2xl sm:text-3xl font-black silver-holo-text">
+            童話排位戰報
+          </h2>
+          <p id="poster-subtitle-quote" class="text-xs sm:text-sm font-bold text-[#563569] bg-white/75 rounded-2xl px-4 py-2.5 border border-purple-100">
+            夢幻評語
+          </p>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-black silver-holo-text">本局童話排位戰報</h2>
-        <p id="result-roast-comment" class="text-sm font-bold text-[#4c285e] bg-white/80 rounded-2xl p-3.5 border border-pink-200"></p>
+
+        <!-- 戰報內容區（動態渲染 7人榜 / 8角劇本卡 / 四殿分座 / 雙人10人對決） -->
+        <div id="poster-body-content" class="space-y-2.5"></div>
+
+        <!-- 底部童話印記 -->
+        <div class="pt-3 border-t border-purple-200/60 flex items-center justify-between text-[11px] font-bold text-[#7c5691]">
+          <span>✦ FAIRY TALE RANKING ARCHIVE ✦</span>
+          <span id="poster-score-note">已同步至全服榜</span>
+        </div>
       </div>
 
-      <div class="dream-card rounded-[2rem] p-5 space-y-2" id="result-summary-list"></div>
-
+      <!-- 分享與再玩操作列 -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <button onclick="copyShareText()" id="btn-copy-share" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-300 via-pink-300 to-purple-300 text-[#3b1d4a] font-black text-sm shadow-md">
-          <i class="fa-solid fa-wand-sparkles"></i> 複製戰報分享
+        <button onclick="copyPosterShareText()" id="btn-copy-poster" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-300 via-pink-300 to-purple-300 text-[#3b1d4a] font-black text-sm shadow-md hover:brightness-105 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-wand-sparkles"></i> 一鍵複製戰報分享
         </button>
-        <button id="btn-play-again" class="py-3.5 px-4 rounded-2xl jelly-pink font-black text-sm text-white">
-          <i class="fa-solid fa-rotate-right"></i> 再玩同專場
+        <button id="btn-poster-replay" class="py-3.5 px-4 rounded-2xl jelly-pink font-black text-sm text-white flex items-center justify-center gap-2">
+          <i class="fa-solid fa-rotate-right"></i> 再玩一局
         </button>
-        <button id="btn-view-mode-lb" class="py-3.5 px-4 rounded-2xl dream-card font-black text-sm text-[#431d54]">
-          <i class="fa-solid fa-crown text-amber-500"></i> 查看全服榜
+        <button onclick="goHome()" class="py-3.5 px-4 rounded-2xl dream-card hover:bg-white font-black text-sm text-[#431d54] flex items-center justify-center gap-2">
+          <i class="fa-solid fa-house text-pink-500"></i> 返回主頁
         </button>
       </div>
     </section>
 
-    <!-- ==================== 畫面 6：全服排行榜 ==================== -->
+    <!-- ==================== 畫面 8：全服排行榜 ==================== -->
     <section id="view-leaderboard" class="hidden space-y-5 animate-fairy-pop">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <button onclick="goHome()" class="px-4 py-2 rounded-2xl dream-card hover:bg-white text-sm font-black text-[#431d54] flex items-center gap-2">
@@ -610,7 +779,7 @@
         </div>
       </div>
 
-      <div class="dream-card rounded-[2rem] p-5 space-y-4">
+      <div class="dream-card ornate-frame rounded-[2rem] p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-200/70 pb-3.5">
           <div>
             <h2 id="lb-title" class="text-xl font-black text-[#431d54]">盲排鎖死制 • 全服喜愛度榜</h2>
@@ -619,7 +788,7 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-            <select id="lb-cat-filter" onchange="renderLeaderboard()" class="px-3 py-2 rounded-2xl bg-white/90 border border-purple-200 text-xs font-black text-[#3b1d4a] focus:outline-none">
+            <select id="lb-cat-filter" onchange="renderLeaderboard()" class="px-3 py-2 rounded-2xl bg-white/90 border border-purple-200 text-xs font-black text-[#3b1d4a]">
               <option value="all">全部分類</option>
               <option value="cp">💖 CP</option>
               <option value="celebrity">🌟 藝人/偶像</option>
@@ -635,7 +804,7 @@
         </div>
       </div>
 
-      <div class="dream-card rounded-[2rem] p-5 space-y-3">
+      <div class="dream-card ornate-frame rounded-[2rem] p-5 space-y-3">
         <h3 class="text-xs sm:text-sm font-black text-purple-800 flex items-center gap-2">
           <i class="fa-solid fa-seedling text-pink-500"></i> 累積數據中（有效排位未滿 3 次，暫不計入正式排名）
         </h3>
@@ -664,7 +833,7 @@
     };
 
     // =========================================================================
-    // 童話城堡背景與透明蝴蝶特效
+    // 童話城堡與透明蝴蝶特效
     // =========================================================================
     function initCastleBackdrop() {
       const svg = `
@@ -751,7 +920,7 @@
     }
 
     // =========================================================================
-    // 夢幻音效系統
+    // 音效系統
     // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
@@ -796,7 +965,7 @@
     }
 
     // =========================================================================
-    // 200 個人物完整名單 + 四大主題專場分類（cp / celebrity / politics / other）
+    // 200 個人物完整名單 + 四大主題專場分類
     // =========================================================================
     const RAW_CHARACTERS = [
       "霍金", "路易十六", "習近平", "毛澤東", "孫中山", "特朗普", "拜登", "奧巴馬", "金正恩", "金主愛",
@@ -845,28 +1014,23 @@
     ]);
 
     function classifyCharacter(name) {
-      if (CP_SET.has(name)) return { category: "cp", tag: "💖 CP 專場" };
-      if (POLITICS_SET.has(name)) return { category: "politics", tag: "🏛️ 政治人物" };
-      if (OTHER_SET.has(name)) return { category: "other", tag: "✨ 其他/跨界" };
-      return { category: "celebrity", tag: "🌟 藝人/偶像" };
+      if (CP_SET.has(name)) return { category: "cp", tag: "💖 CP" };
+      if (POLITICS_SET.has(name)) return { category: "politics", tag: "🏛️ 政治" };
+      if (OTHER_SET.has(name)) return { category: "other", tag: "✨ 其他" };
+      return { category: "celebrity", tag: "🌟 藝人" };
     }
 
     const CHARACTERS = Array.from(new Set(RAW_CHARACTERS)).map((name, idx) => {
       const info = classifyCharacter(name);
-      return {
-        id: `char_${idx}`,
-        name,
-        category: info.category,
-        tag: info.tag
-      };
+      return { id: `char_${idx}`, name, category: info.category, tag: info.tag };
     });
 
     const CATEGORY_LABELS = {
-      all: "🌍 全員大亂鬥",
+      all: "🌍 全員",
       cp: "💖 CP 專場",
-      celebrity: "🌟 藝人 / 偶像專場",
-      politics: "🏛️ 政治人物專場",
-      other: "✨ 其他（動漫/AI/神話）"
+      celebrity: "🌟 藝人專場",
+      politics: "🏛️ 政治人物",
+      other: "✨ 其他"
     };
 
     const RANK_SCORES = [100, 83.3333, 66.6667, 50, 33.3333, 16.6667, 0];
@@ -876,6 +1040,54 @@
       if (cat === "all") return [...CHARACTERS];
       return CHARACTERS.filter(c => c.category === cat);
     }
+
+    // =========================================================================
+    // 真實劇集 / 電影 / 名著 / 童話劇本庫（每個劇本 8 個角色位）
+    // =========================================================================
+    const SCRIPTS = [
+      {
+        id: "red_chamber",
+        badge: "📚 名著《紅樓夢》",
+        title: "太虛幻境 • 大觀園詩社風雲",
+        synopsis: "大觀園海棠詩社開宴，8 位人物各自化身園中關鍵角色。",
+        roles: ["林黛玉（詩魂才女）", "薛寶釵（端莊掌櫃）", "賈寶玉（情種公子）", "王熙鳳（精明管家）", "史湘雲（豪爽名士）", "妙玉（清冷仙姑）", "劉姥姥（爆笑智囊）", "賈政（嚴厲家長）"]
+      },
+      {
+        id: "harry_potter",
+        badge: "🪄 奇幻《哈利波特》",
+        title: "霍格華茲 • 禁忌森林與魔法決鬥",
+        synopsis: "分類帽分配 8 位人物進入魔法世界展開奇幻冒險。",
+        roles: ["救世主主角", "冷靜策略軍師", "熱血衝動拍檔", "神秘黑魔王", "嚴厲魔藥教授", "古怪預言家", "魁地奇王牌", "忠心守護獸"]
+      },
+      {
+        id: "empress_palace",
+        badge: "👑 古裝宮廷劇",
+        title: "紫禁深宮 • 鳳印爭奪戰",
+        synopsis: "後宮風雲暗湧，8 位人物各自執掌權謀與命運。",
+        roles: ["幕後逆襲女主", "高冷太后娘娘", "腹黑權臣軍師", "表面溫柔實則狠辣", "無辜吃瓜小主", "深情暗戀侍衛", "牆頭草大總管", "最終登頂掌權者"]
+      },
+      {
+        id: "jujutsu_academy",
+        badge: "🔥 動漫《咒術迴戰》",
+        title: "高專結界 • 特級領域展開",
+        synopsis: "特級咒靈現身，8 位人物組成最強特別任務小隊。",
+        roles: ["最強戰力天花板", "宿儺容器主角", "冷酷劍道擔當", "搞笑氣氛組", "智囊結界師", "神秘幕後黑手", "吐槽役隊長", "最後壓軸救場"]
+      },
+      {
+        id: "twilight_romance",
+        badge: "🌙 電影《暮光之城》",
+        title: "迷霧森林 • 永恆誓約之夜",
+        synopsis: "月光灑落森林，8 位人物上演宿命與心跳交錯嘅故事。",
+        roles: ["清冷吸血鬼男主", "倔強人類女主", "陽光狼人守護者", "預知未來先知", "華麗家族長老", "反派獵手", "旁觀吃瓜好友", "命運轉折關鍵人"]
+      },
+      {
+        id: "fairy_ball",
+        badge: "🦋 童話秘境原創",
+        title: "水晶蝶舞 • 午夜城堡加冕夜",
+        synopsis: "透明蝴蝶引路走入童話城堡，8 位人物各司其職。",
+        roles: ["水晶鞋加冕主角", "蝴蝶仙子嚮導", "傲嬌小王子", "黑魔法女巫", "皇家司儀官", "笨拙小精靈", "神秘舞會嘉賓", "童話結局旁白"]
+      }
+    ];
 
     // =========================================================================
     // Firebase 連線與正式排行榜讀寫
@@ -932,7 +1144,7 @@
     }
 
     // =========================================================================
-    // 主選單專場選擇與正式排位遊戲狀態
+    // 視圖切換與共用工具
     // =========================================================================
     let selectedCategory = "all";
     let currentMode = "blind";
@@ -947,7 +1159,7 @@
 
     let activeLbTab = "blind";
     let cachedLbData = {};
-    let lastShareText = "";
+    let posterShareText = "";
 
     function selectCategory(cat) {
       sfxClickSoft();
@@ -956,7 +1168,7 @@
         if (btn.dataset.cat === cat) {
           btn.className = "cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow";
         } else {
-          btn.className = "cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/80 text-purple-800 border border-purple-200 hover:bg-white";
+          btn.className = "cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/85 text-purple-800 border border-purple-200 hover:bg-white";
         }
       });
       const count = getPoolByCategory(cat).length;
@@ -964,7 +1176,7 @@
     }
 
     function showView(viewId) {
-      ["view-home", "view-blind", "view-free", "view-party", "view-result", "view-leaderboard"].forEach(id => {
+      ["view-home", "view-blind", "view-free", "view-script", "view-quadrant", "view-party", "view-share-poster", "view-leaderboard"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
       document.getElementById(viewId).classList.remove("hidden");
@@ -972,6 +1184,7 @@
     }
 
     function goHome() {
+      clearPartyTimer();
       sfxClickSoft();
       showView("view-home");
     }
@@ -989,6 +1202,26 @@
       return pool.length > 0 ? pool.pop() : null;
     }
 
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function triggerFairyConfetti() {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 95,
+          spread: 75,
+          colors: ["#ff7eb6", "#c084fc", "#7dd3fc", "#fde047", "#ffffff"],
+          origin: { y: 0.62 }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 玩法一 & 二：盲排鎖死制 / 同場自由排位制（計入全服正式榜）
+    // =========================================================================
     function startGame(mode) {
       sfxMagicPop();
       currentMode = mode;
@@ -1011,7 +1244,6 @@
       }
     }
 
-    // 盲排模式
     function animateSlotReveal(targetChar) {
       if (!targetChar) return;
       isRolling = true;
@@ -1104,14 +1336,13 @@
       if (blindSlots.every(item => item !== null)) {
         blindCurrentChar = null;
         document.getElementById("blind-progress-text").textContent = "進度：7 / 7";
-        setTimeout(() => finishGame("blind", blindSlots), 380);
+        setTimeout(() => finishStandardRanking("blind", blindSlots), 380);
       } else {
         blindCurrentChar = drawOneFromPool();
         animateSlotReveal(blindCurrentChar);
       }
     }
 
-    // 自由排位模式
     function renderFreeGame() {
       document.getElementById("free-pool-info").textContent = `候補：${pool.length} 人`;
       const container = document.getElementById("free-list-container");
@@ -1152,17 +1383,10 @@
             </div>
             ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-pink-400 text-white text-[11px] font-black shrink-0">再點另一張交換</span>' : ''}
           </div>
-
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="moveFreeItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 hover:bg-purple-200 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs transition" title="上移">
-              <i class="fa-solid fa-chevron-up"></i>
-            </button>
-            <button onclick="moveFreeItem(${idx}, 1)" ${idx === 6 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 hover:bg-purple-200 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs transition" title="下移">
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <button onclick="rerollFreeItem(${idx})" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-400 text-rose-500 hover:text-white flex items-center justify-center text-xs transition ml-1" title="唔識佢！抌垃圾桶換人">
-              <i class="fa-solid fa-trash-can"></i>
-            </button>
+            <button onclick="moveFreeItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 hover:bg-purple-200 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></button>
+            <button onclick="moveFreeItem(${idx}, 1)" ${idx === 6 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 hover:bg-purple-200 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-down"></i></button>
+            <button onclick="rerollFreeItem(${idx})" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-400 text-rose-500 hover:text-white flex items-center justify-center text-xs ml-1" title="唔識佢！換人"><i class="fa-solid fa-trash-can"></i></button>
           </div>
         `;
         container.appendChild(row);
@@ -1180,11 +1404,9 @@
 
     function handleCardTapSwap(index) {
       sfxClickSoft();
-      if (selectedSwapIndex === null) {
-        selectedSwapIndex = index;
-      } else if (selectedSwapIndex === index) {
-        selectedSwapIndex = null;
-      } else {
+      if (selectedSwapIndex === null) selectedSwapIndex = index;
+      else if (selectedSwapIndex === index) selectedSwapIndex = null;
+      else {
         [freeList[selectedSwapIndex], freeList[index]] = [freeList[index], freeList[selectedSwapIndex]];
         selectedSwapIndex = null;
         sfxMagicPop();
@@ -1201,56 +1423,438 @@
     }
 
     async function submitFreeRanking() {
-      await finishGame("free", freeList);
+      await finishStandardRanking("free", freeList);
+    }
+
+    async function finishStandardRanking(mode, rankedChars) {
+      sfxFairyWin();
+      triggerFairyConfetti();
+      await saveGameResult(mode, rankedChars);
+
+      const modeTitle = mode === "blind" ? "盲排鎖死制" : "同場自由排位";
+      const catLabel = CATEGORY_LABELS[selectedCategory];
+
+      document.getElementById("poster-mode-tag").textContent = `${modeTitle} • ${catLabel}`;
+      document.getElementById("poster-main-title").textContent = "童話排位戰報卡";
+      document.getElementById("poster-subtitle-quote").textContent = `🦋 世一寶座頒畀【${rankedChars[0].name}】，【${rankedChars[6].name}】位列第 7 名！`;
+      document.getElementById("poster-score-note").textContent = "✦ 已公平計入全服正式榜";
+
+      const body = document.getElementById("poster-body-content");
+      body.innerHTML = rankedChars.map((char, idx) => {
+        const badgeClass = idx === 0 ? "badge-1" : idx === 1 ? "badge-2" : idx === 2 ? "badge-3" : "badge-other";
+        const score = Math.round(RANK_SCORES[idx] * 10) / 10;
+        return `
+          <div class="flex items-center justify-between py-2.5 px-4 rounded-2xl bg-white/85 border border-purple-100 shadow-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
+              <span class="font-black text-[#3b1d4a] truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
+            </div>
+            <span class="text-xs font-black text-purple-700 shrink-0 ml-2">+${score} 勝率分</span>
+          </div>
+        `;
+      }).join("");
+
+      const rows = rankedChars.map((c, i) => `${i === 0 ? "👑" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`} ${c.name}`).join("\n");
+      posterShareText = `🦋【200人童話秘境排位賽】(${modeTitle} • ${catLabel})\n${rows}\n\n👉 嚟玩埋一份：\n${window.location.href}`;
+
+      document.getElementById("btn-poster-replay").onclick = () => startGame(mode);
+      showView("view-share-poster");
     }
 
     // =========================================================================
-    // 玩法三：雙人默契猜心戰（完全獨立計分，不寫入 Firebase 正式榜）
+    // 獨立玩法 A：主題劇本選角排位（10人抽8個角色，不影響全服榜）
     // =========================================================================
+    let chosenScriptId = SCRIPTS[0].id;
+    let scriptTenPool = [];
+    let scriptAssignedRoles = Array(8).fill(null);
+    let selectedPoolCharId = null;
+
+    function openScriptSetup() {
+      sfxMagicPop();
+      showView("view-script");
+      showScriptSetup();
+    }
+
+    function showScriptSetup() {
+      document.getElementById("script-setup-box").classList.remove("hidden");
+      document.getElementById("script-casting-box").classList.add("hidden");
+
+      const grid = document.getElementById("script-choices-grid");
+      grid.innerHTML = SCRIPTS.map(sc => {
+        const active = sc.id === chosenScriptId;
+        return `
+          <div onclick="selectScriptCard('${sc.id}')" class="p-4 rounded-2xl cursor-pointer transition border-2 ${active ? "bg-pink-100/90 border-pink-400 shadow" : "bg-white/75 border-purple-100 hover:bg-white"}">
+            <span class="text-[11px] font-black text-purple-700">${sc.badge}</span>
+            <h4 class="font-black text-sm sm:text-base text-[#3b1d4a] mt-0.5">${escapeHtml(sc.title)}</h4>
+            <p class="text-xs text-[#634275] mt-1 line-clamp-2">${escapeHtml(sc.synopsis)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectScriptCard(id) {
+      sfxClickSoft();
+      chosenScriptId = id;
+      showScriptSetup();
+    }
+
+    function pickRandomScript() {
+      sfxMagicPop();
+      const rand = SCRIPTS[Math.floor(Math.random() * SCRIPTS.length)];
+      chosenScriptId = rand.id;
+      showScriptSetup();
+    }
+
+    function startScriptCasting() {
+      sfxMagicPop();
+      const sc = SCRIPTS.find(s => s.id === chosenScriptId) || SCRIPTS[0];
+      scriptTenPool = shuffleArray(CHARACTERS).slice(0, 10);
+      scriptAssignedRoles = Array(8).fill(null);
+      selectedPoolCharId = scriptTenPool[0]?.id || null;
+
+      document.getElementById("active-script-badge").textContent = sc.badge;
+      document.getElementById("active-script-title").textContent = sc.title;
+      document.getElementById("active-script-synopsis").textContent = sc.synopsis;
+
+      document.getElementById("script-setup-box").classList.add("hidden");
+      document.getElementById("script-casting-box").classList.remove("hidden");
+      renderScriptCasting();
+    }
+
+    function rerollAllTenScriptPool() {
+      sfxTrashSoft();
+      scriptTenPool = shuffleArray(CHARACTERS).slice(0, 10);
+      scriptAssignedRoles = Array(8).fill(null);
+      selectedPoolCharId = scriptTenPool[0]?.id || null;
+      renderScriptCasting();
+    }
+
+    function renderScriptCasting() {
+      const sc = SCRIPTS.find(s => s.id === chosenScriptId) || SCRIPTS[0];
+      const assignedIds = new Set(scriptAssignedRoles.filter(Boolean).map(c => c.id));
+      document.getElementById("script-cast-count").textContent = `已選角：${assignedIds.size} / 8`;
+
+      const poolEl = document.getElementById("script-ten-pool");
+      poolEl.innerHTML = scriptTenPool.map(char => {
+        const isUsed = assignedIds.has(char.id);
+        const isSelected = selectedPoolCharId === char.id;
+        return `
+          <button onclick="selectScriptPoolChar('${char.id}')" class="px-3 py-1.5 rounded-xl text-xs font-black transition border ${
+            isSelected
+              ? "bg-gradient-to-r from-pink-500 to-purple-500 text-white border-pink-400 scale-105 shadow"
+              : isUsed
+                ? "bg-purple-100/80 text-purple-800 border-purple-200 opacity-75"
+                : "bg-white/95 text-[#3b1d4a] border-pink-200 hover:border-pink-400"
+          }">
+            ${isUsed ? "✓ " : ""}${escapeHtml(char.name)}
+          </button>
+        `;
+      }).join("");
+
+      const rolesEl = document.getElementById("script-roles-list");
+      rolesEl.innerHTML = sc.roles.map((roleLabel, idx) => {
+        const currentChar = scriptAssignedRoles[idx];
+        const optionsHtml = [`<option value="">-- 揀選一位人物（10人中揀） --</option>`].concat(
+          scriptTenPool.map(c => {
+            const usedElsewhere = scriptAssignedRoles.some((r, rIdx) => r && r.id === c.id && rIdx !== idx);
+            const sel = currentChar && currentChar.id === c.id ? "selected" : "";
+            return `<option value="${c.id}" ${sel}>${escapeHtml(c.name)}${usedElsewhere ? "（已配其他角）" : ""}</option>`;
+          })
+        ).join("");
+
+        return `
+          <div class="dream-card rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl badge-other font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="font-black text-sm text-[#3b1d4a]">${escapeHtml(roleLabel)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="assignSelectedToRole(${idx})" class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-black shrink-0">
+                填入選中人
+              </button>
+              <select onchange="onRoleSelectChange(${idx}, this.value)" class="px-3 py-1.5 rounded-xl bg-white/90 border border-purple-200 text-xs font-black text-[#3b1d4a] min-w-[155px]">
+                ${optionsHtml}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectScriptPoolChar(id) {
+      sfxClickSoft();
+      selectedPoolCharId = id;
+      renderScriptCasting();
+    }
+
+    function assignSelectedToRole(roleIdx) {
+      if (!selectedPoolCharId) return;
+      const char = scriptTenPool.find(c => c.id === selectedPoolCharId);
+      if (!char) return;
+      sfxMagicPop();
+      scriptAssignedRoles[roleIdx] = char;
+      renderScriptCasting();
+    }
+
+    function onRoleSelectChange(roleIdx, charId) {
+      sfxClickSoft();
+      if (!charId) {
+        scriptAssignedRoles[roleIdx] = null;
+      } else {
+        scriptAssignedRoles[roleIdx] = scriptTenPool.find(c => c.id === charId) || null;
+      }
+      renderScriptCasting();
+    }
+
+    function finishScriptCasting() {
+      if (scriptAssignedRoles.some(r => r === null)) {
+        alert("仲有劇本角色未分配人物呀，請填滿 8 個角色先生成戰報！");
+        return;
+      }
+      sfxFairyWin();
+      triggerFairyConfetti();
+
+      const sc = SCRIPTS.find(s => s.id === chosenScriptId) || SCRIPTS[0];
+      const assignedIds = new Set(scriptAssignedRoles.map(c => c.id));
+      const benchChars = scriptTenPool.filter(c => !assignedIds.has(c.id));
+
+      document.getElementById("poster-mode-tag").textContent = `${sc.badge} • 10抽8選角`;
+      document.getElementById("poster-main-title").textContent = sc.title;
+      document.getElementById("poster-subtitle-quote").textContent =
+        benchChars.length > 0
+          ? `🎬 落選替補席：${benchChars.map(b => `【${b.name}】`).join("、")}`
+          : "🎬 10 位入圍人物全數登場！";
+      document.getElementById("poster-score-note").textContent = "✦ 獨立劇本選角 • 不影響全服正式榜";
+
+      const body = document.getElementById("poster-body-content");
+      body.innerHTML = sc.roles.map((roleName, idx) => {
+        const actor = scriptAssignedRoles[idx];
+        return `
+          <div class="flex items-center justify-between py-2 px-4 rounded-2xl bg-white/85 border border-purple-100">
+            <span class="text-xs sm:text-sm font-black text-purple-900 truncate pr-2">${escapeHtml(roleName)}</span>
+            <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-pink-100 to-purple-100 text-[#3b1d4a] font-black text-xs sm:text-sm shrink-0">
+              ${escapeHtml(actor.name)}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      const lines = sc.roles.map((r, i) => `• ${r}：${scriptAssignedRoles[i].name}`).join("\n");
+      posterShareText = `🎬【${sc.title}】(${sc.badge})\n我嘅 8 人劇本選角陣容：\n${lines}\n\n👉 嚟玩埋一份：\n${window.location.href}`;
+
+      document.getElementById("btn-poster-replay").onclick = () => startScriptCasting();
+      showView("view-share-poster");
+    }
+
+    // =========================================================================
+    // 獨立玩法 B：四殿氣質分座（8人入4座，不影響全服榜）
+    // =========================================================================
+    const HALLS = [
+      { id: "love", title: "👑 本命真愛殿堂", desc: "最偏心、最想放喺心頭" },
+      { id: "like", title: "✨ 好感欣賞花園", desc: "幾鍾意、有眼緣" },
+      { id: "tea", title: "🍵 純粹食花生區", desc: "睇戲、圍觀、冇特別立場" },
+      { id: "ice", title: "🧊 敬而遠之冰窖", desc: "最唔啱 Channel 嗰批" }
+    ];
+
+    let quadPool = [];
+    let quadHalls = { love: [], like: [], tea: [], ice: [] };
+    let quadSelectedId = null;
+
+    function startQuadrantGame() {
+      sfxMagicPop();
+      quadPool = shuffleArray(CHARACTERS).slice(0, 8);
+      quadHalls = { love: [], like: [], tea: [], ice: [] };
+      quadSelectedId = quadPool[0]?.id || null;
+      renderQuadrantView();
+      showView("view-quadrant");
+    }
+
+    function renderQuadrantView() {
+      document.getElementById("quad-remain-count").textContent = quadPool.length;
+      const poolEl = document.getElementById("quad-pool-list");
+      poolEl.innerHTML = quadPool.length === 0
+        ? `<span class="text-xs font-bold text-emerald-700">✓ 8 位人物已全部分配完成！</span>`
+        : quadPool.map(c => {
+          const active = quadSelectedId === c.id;
+          return `
+            <button onclick="selectQuadChar('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-black transition border ${
+              active ? "bg-pink-500 text-white border-pink-400 scale-105" : "bg-white/90 text-[#3b1d4a] border-purple-200"
+            }">${escapeHtml(c.name)}</button>
+          `;
+        }).join("");
+
+      const grid = document.getElementById("quad-halls-grid");
+      grid.innerHTML = HALLS.map(h => {
+        const members = quadHalls[h.id];
+        return `
+          <div onclick="placeQuadChar('${h.id}')" class="dream-card rounded-2xl p-4 space-y-2.5 cursor-pointer hover:bg-white/90 transition border-2 ${members.length < 2 ? "border-pink-200/80" : "border-purple-200"}">
+            <div class="flex items-center justify-between">
+              <h4 class="font-black text-sm text-[#3b1d4a]">${h.title}</h4>
+              <span class="text-xs font-black text-purple-700">${members.length}/2</span>
+            </div>
+            <p class="text-[11px] text-[#7c5691]">${h.desc}</p>
+            <div class="space-y-1.5 pt-1">
+              ${members.map((m, idx) => `
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-pink-50/90 border border-pink-200 text-xs font-black text-[#3b1d4a]">
+                  <span>${escapeHtml(m.name)}</span>
+                  <button onclick="event.stopPropagation(); removeQuadMember('${h.id}', ${idx})" class="text-rose-500 hover:text-rose-700 px-1">✕</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectQuadChar(id) {
+      sfxClickSoft();
+      quadSelectedId = id;
+      renderQuadrantView();
+    }
+
+    function placeQuadChar(hallId) {
+      if (!quadSelectedId) return;
+      if (quadHalls[hallId].length >= 2) {
+        alert("呢個殿堂已經滿 2 位啦，請揀其他殿堂！");
+        return;
+      }
+      const idx = quadPool.findIndex(c => c.id === quadSelectedId);
+      if (idx === -1) return;
+      sfxMagicPop();
+      const [char] = quadPool.splice(idx, 1);
+      quadHalls[hallId].push(char);
+      quadSelectedId = quadPool[0]?.id || null;
+      renderQuadrantView();
+    }
+
+    function removeQuadMember(hallId, memberIdx) {
+      sfxTrashSoft();
+      const [char] = quadHalls[hallId].splice(memberIdx, 1);
+      quadPool.push(char);
+      quadSelectedId = char.id;
+      renderQuadrantView();
+    }
+
+    function finishQuadrantGame() {
+      if (quadPool.length > 0) {
+        alert(`仲有 ${quadPool.length} 位人物未放入殿堂呀！`);
+        return;
+      }
+      sfxFairyWin();
+      triggerFairyConfetti();
+
+      document.getElementById("poster-mode-tag").textContent = "🏰 四殿氣質分座 • 8人鑑定";
+      document.getElementById("poster-main-title").textContent = "童話品味鑑定卡";
+      document.getElementById("poster-subtitle-quote").textContent = "✨ 每一殿都反映出你獨一無二嘅審美與直覺！";
+      document.getElementById("poster-score-note").textContent = "✦ 獨立趣味模式 • 不影響全服正式榜";
+
+      const body = document.getElementById("poster-body-content");
+      body.innerHTML = HALLS.map(h => {
+        const names = quadHalls[h.id].map(x => x.name).join("、") || "（空缺）";
+        return `
+          <div class="p-3 rounded-2xl bg-white/85 border border-purple-100">
+            <p class="text-xs font-black text-purple-900">${h.title}</p>
+            <p class="text-sm font-black text-[#3b1d4a] mt-0.5">${escapeHtml(names)}</p>
+          </div>
+        `;
+      }).join("");
+
+      const textLines = HALLS.map(h => `${h.title}：${quadHalls[h.id].map(x => x.name).join("、")}`).join("\n");
+      posterShareText = `🏰【200人童話秘境 • 四殿氣質分座】\n${textLines}\n\n👉 嚟測你點分：\n${window.location.href}`;
+
+      document.getElementById("btn-poster-replay").onclick = () => startQuadrantGame();
+      showView("view-share-poster");
+    }
+
+    // =========================================================================
+    // 玩法三：朋友雙人猜心戰（分開 normal / special，10人徹底大洗牌，不計全服榜）
+    // =========================================================================
+    const GIMMICK_CARDS = [
+      {
+        id: "fog",
+        title: "🌫️ 蝴蝶迷霧",
+        desc: "猜題畫面中隨機 3 個名次會暫時遮住名字（只顯示分類提示）！估中迷霧位猜題者額外 +1 分，估錯排位者額外 +1 分。"
+      },
+      {
+        id: "mine",
+        title: "👑 地雷皇冠",
+        desc: "猜題時第 1 名係「皇冠地雷位」！如果猜題者估錯第 1 名，排位者額外再 +2 分。"
+      },
+      {
+        id: "timer",
+        title: "⏱️ 星光限時咒",
+        desc: "猜題者必須喺 60 秒內完成 10 人大洗牌並提交；如果超時未交，剩餘未完成位由排位者通殺！"
+      }
+    ];
+
     let partyState = {
+      subMode: "normal", // "normal" | "special"
       rankerName: "玩家 A",
       guesserName: "玩家 B",
       category: "all",
       pool: [],
-      secretList: [],
-      guessList: [],
+      secretList: [], // 10 人
+      guessList: [],  // 10 人
+      gimmick: null,
+      fogIndices: new Set(),
       rankSwapIdx: null,
       guessSwapIdx: null,
-      shareText: ""
+      timerSeconds: 60,
+      timerInterval: null,
+      timedOut: false
     };
 
+    function clearPartyTimer() {
+      if (partyState.timerInterval) {
+        clearInterval(partyState.timerInterval);
+        partyState.timerInterval = null;
+      }
+    }
+
     function showPartyStep(stepId) {
-      ["party-step-setup", "party-step-rank", "party-step-handoff", "party-step-guess", "view-party-result"].forEach(id => {
+      ["party-step-setup", "party-step-rank", "party-step-handoff", "party-step-guess"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
       document.getElementById(stepId).classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openPartySetup() {
+    function openPartySetup(subMode) {
+      clearPartyTimer();
       sfxMagicPop();
+      partyState.subMode = subMode;
+
+      if (subMode === "normal") {
+        document.getElementById("party-mode-pill").textContent = "🌸 正常猜心版 • 10人徹底大洗牌 • 不計全服榜";
+        document.getElementById("party-setup-title").textContent = "雙人正常猜心戰（10 人大洗牌）";
+        document.getElementById("party-setup-desc").innerHTML = "排位者排好 <strong>10 人</strong>後，猜題者會迎嚟<strong>成個 10 人大洗牌</strong>！估中猜題者 <strong>+1 分</strong>，估唔中排位者 <strong>+1 分</strong>。";
+      } else {
+        document.getElementById("party-mode-pill").textContent = "✨ 特別搞事版 • 10人大洗牌 + 1張魔法卡 • 不計全服榜";
+        document.getElementById("party-setup-title").textContent = "雙人特別搞事猜心戰（10 人大洗牌）";
+        document.getElementById("party-setup-desc").innerHTML = "排位者排好 <strong>10 人</strong>後，系統會<strong>只抽 1 張童話魔法卡</strong>（無鏡像大挪移），猜題者做 <strong>10 人大洗牌</strong>估位！";
+      }
+
       showView("view-party");
       showPartyStep("party-step-setup");
     }
 
     function startPartyRankerTurn() {
       sfxMagicPop();
-      const rName = document.getElementById("party-ranker-name").value.trim() || "玩家 A";
-      const gName = document.getElementById("party-guesser-name").value.trim() || "玩家 B";
-      const cat = document.getElementById("party-cat-select").value;
+      partyState.rankerName = document.getElementById("party-ranker-name").value.trim() || "玩家 A";
+      partyState.guesserName = document.getElementById("party-guesser-name").value.trim() || "玩家 B";
+      partyState.category = document.getElementById("party-cat-select").value;
+      partyState.pool = shuffleArray(getPoolByCategory(partyState.category));
 
-      partyState.rankerName = rName;
-      partyState.guesserName = gName;
-      partyState.category = cat;
-      partyState.pool = shuffleArray(getPoolByCategory(cat));
+      const countNeeded = Math.min(10, partyState.pool.length);
       partyState.secretList = [];
+      for (let i = 0; i < countNeeded; i++) partyState.secretList.push(partyState.pool.pop());
+
       partyState.rankSwapIdx = null;
+      partyState.gimmick = null;
+      partyState.fogIndices = new Set();
+      partyState.timedOut = false;
 
-      for (let i = 0; i < 5; i++) {
-        partyState.secretList.push(partyState.pool.pop());
-      }
-
-      document.getElementById("party-rank-heading").textContent = `🤫 輪到【${rName}】秘密排位`;
+      document.getElementById("party-rank-heading").textContent = `🤫 輪到【${partyState.rankerName}】秘密排 ${partyState.secretList.length} 人`;
       renderPartyRankList();
       showPartyStep("party-step-rank");
     }
@@ -1264,20 +1868,20 @@
         const isSelected = partyState.rankSwapIdx === idx;
 
         const row = document.createElement("div");
-        row.className = `dream-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2 transition ${isSelected ? "ring-2 ring-pink-400 bg-pink-100/80" : ""}`;
+        row.className = `dream-card rounded-2xl p-3 flex items-center justify-between gap-2 transition ${isSelected ? "ring-2 ring-pink-400 bg-pink-100/80" : ""}`;
         row.innerHTML = `
           <div onclick="tapSwapPartyRank(${idx})" class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
-            <span class="w-9 h-9 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm">${idx + 1}</span>
+            <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
             <div class="min-w-0">
-              <span class="font-black text-base sm:text-lg text-[#3b1d4a] block truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
-              <span class="text-[11px] text-[#7c5691] font-medium">${char.tag}</span>
+              <span class="font-black text-sm sm:text-base text-[#3b1d4a] block truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
+              <span class="text-[10px] text-[#7c5691]">${char.tag}</span>
             </div>
-            ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-pink-400 text-white text-[11px] font-black shrink-0">再點另一張交換</span>' : ''}
+            ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-pink-400 text-white text-[10px] font-black shrink-0">再點另一張交換</span>' : ''}
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="movePartyRank(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></button>
-            <button onclick="movePartyRank(${idx}, 1)" ${idx === 4 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-down"></i></button>
-            <button onclick="rerollPartyRank(${idx})" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-400 text-rose-500 hover:text-white flex items-center justify-center text-xs ml-1" title="唔識佢！換人"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="movePartyRank(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-7 h-7 rounded-lg bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></button>
+            <button onclick="movePartyRank(${idx}, 1)" ${idx === partyState.secretList.length - 1 ? "disabled" : ""} class="w-7 h-7 rounded-lg bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-down"></i></button>
+            <button onclick="rerollPartyRank(${idx})" class="w-7 h-7 rounded-lg bg-rose-100 hover:bg-rose-400 text-rose-500 hover:text-white flex items-center justify-center text-xs ml-1" title="唔識佢！換人"><i class="fa-solid fa-trash-can"></i></button>
           </div>
         `;
         container.appendChild(row);
@@ -1286,7 +1890,7 @@
 
     function movePartyRank(idx, dir) {
       const target = idx + dir;
-      if (target < 0 || target >= 5) return;
+      if (target < 0 || target >= partyState.secretList.length) return;
       sfxClickSoft();
       partyState.rankSwapIdx = null;
       [partyState.secretList[idx], partyState.secretList[target]] = [partyState.secretList[target], partyState.secretList[idx]];
@@ -1314,43 +1918,132 @@
 
     function lockPartySecret() {
       sfxMagicPop();
-      document.getElementById("party-handoff-desc").textContent = `【${partyState.rankerName}】已經秘密排好啦！請將部機交畀【${partyState.guesserName}】，千祈唔好偷睇呀！`;
+      document.getElementById("party-handoff-desc").textContent = `【${partyState.rankerName}】已經排好啦！請將部機交畀【${partyState.guesserName}】，千祈唔好偷睇！`;
+
+      const gimmickBox = document.getElementById("party-single-gimmick-box");
+      if (partyState.subMode === "special") {
+        // 只隨機抽 1 張童話魔法卡
+        const card = GIMMICK_CARDS[Math.floor(Math.random() * GIMMICK_CARDS.length)];
+        partyState.gimmick = card;
+        partyState.fogIndices = new Set();
+
+        if (card.id === "fog") {
+          const idxs = shuffleArray([...Array(partyState.secretList.length).keys()]).slice(0, Math.min(3, partyState.secretList.length));
+          idxs.forEach(i => partyState.fogIndices.add(i));
+        }
+
+        document.getElementById("gimmick-card-title").textContent = card.title;
+        document.getElementById("gimmick-card-desc").textContent = card.desc;
+        gimmickBox.classList.remove("hidden");
+      } else {
+        partyState.gimmick = null;
+        gimmickBox.classList.add("hidden");
+      }
+
       showPartyStep("party-step-handoff");
+    }
+
+    function performTrueFullShuffle(arr) {
+      // 確保洗牌後唔會完全一樣
+      let shuffled = shuffleArray(arr);
+      let guard = 0;
+      while (shuffled.every((c, i) => c.id === arr[i].id) && guard < 10) {
+        shuffled = shuffleArray(arr);
+        guard++;
+      }
+      return shuffled;
     }
 
     function startPartyGuesserTurn() {
       sfxMagicPop();
-      // 將同一份 5 人名單重新洗牌畀猜題者排
-      partyState.guessList = shuffleArray([...partyState.secretList]);
+      partyState.guessList = performTrueFullShuffle([...partyState.secretList]);
       partyState.guessSwapIdx = null;
-      document.getElementById("party-guess-heading").textContent = `🔍 輪到【${partyState.guesserName}】估排位`;
-      document.getElementById("party-guess-sub").textContent = `估下【${partyState.rankerName}】心目中嘅第 1 至 5 名順序！`;
+      partyState.timedOut = false;
+
+      document.getElementById("party-guess-heading").textContent = `🔀 輪到【${partyState.guesserName}】大洗牌估位`;
+
+      const timerBadge = document.getElementById("party-timer-badge");
+      const reminderEl = document.getElementById("party-gimmick-reminder");
+      clearPartyTimer();
+      timerBadge.classList.add("hidden");
+
+      if (partyState.subMode === "normal") {
+        reminderEl.textContent = "🌸 正常猜心版：10 人已徹底打亂，估中每個位 +1 分，估唔中排位者 +1 分。";
+      } else {
+        reminderEl.textContent = `✨ 生效魔法卡：${partyState.gimmick.title} — ${partyState.gimmick.desc}`;
+        if (partyState.gimmick.id === "timer") {
+          partyState.timerSeconds = 60;
+          timerBadge.textContent = `⏱️ ${partyState.timerSeconds}s`;
+          timerBadge.classList.remove("hidden");
+          partyState.timerInterval = setInterval(() => {
+            partyState.timerSeconds--;
+            timerBadge.textContent = `⏱️ ${partyState.timerSeconds}s`;
+            if (partyState.timerSeconds <= 0) {
+              clearPartyTimer();
+              partyState.timedOut = true;
+              revealPartyResult();
+            }
+          }, 1000);
+        }
+      }
+
       renderPartyGuessList();
       showPartyStep("party-step-guess");
+    }
+
+    function reshuffleTenGuessList() {
+      sfxMagicPop();
+      partyState.guessSwapIdx = null;
+      partyState.guessList = performTrueFullShuffle([...partyState.guessList]);
+      renderPartyGuessList();
     }
 
     function renderPartyGuessList() {
       const container = document.getElementById("party-guess-list");
       container.innerHTML = "";
+      const isFogActive = partyState.subMode === "special" && partyState.gimmick && partyState.gimmick.id === "fog";
 
       partyState.guessList.forEach((char, idx) => {
         const badgeClass = idx === 0 ? "badge-1" : idx === 1 ? "badge-2" : idx === 2 ? "badge-3" : "badge-other";
         const isSelected = partyState.guessSwapIdx === idx;
+        const hiddenByFog = isFogActive && partyState.fogIndices.has(idx);
 
         const row = document.createElement("div");
-        row.className = `dream-card rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2 transition ${isSelected ? "ring-2 ring-purple-400 bg-purple-100/80" : ""}`;
+        row.draggable = true;
+        row.className = `dream-card rounded-2xl p-3 flex items-center justify-between gap-2 transition cursor-grab active:cursor-grabbing ${isSelected ? "ring-2 ring-purple-400 bg-purple-100/80" : ""}`;
+
+        row.ondragstart = (e) => {
+          dragSrcIndex = idx;
+          row.classList.add("dragging");
+          e.dataTransfer.effectAllowed = "move";
+        };
+        row.ondragend = () => row.classList.remove("dragging");
+        row.ondragover = (e) => e.preventDefault();
+        row.ondrop = (e) => {
+          e.preventDefault();
+          if (dragSrcIndex !== null && dragSrcIndex !== idx) {
+            const moved = partyState.guessList.splice(dragSrcIndex, 1)[0];
+            partyState.guessList.splice(idx, 0, moved);
+            partyState.guessSwapIdx = null;
+            sfxClickSoft();
+            renderPartyGuessList();
+          }
+        };
+
+        const displayName = hiddenByFog ? `🌫️ 迷霧隱藏卡（${char.tag}）` : escapeHtml(char.name);
+
         row.innerHTML = `
           <div onclick="tapSwapPartyGuess(${idx})" class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
-            <span class="w-9 h-9 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-sm">${idx + 1}</span>
+            <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
             <div class="min-w-0">
-              <span class="font-black text-base sm:text-lg text-[#3b1d4a] block truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
-              <span class="text-[11px] text-[#7c5691] font-medium">${char.tag}</span>
+              <span class="font-black text-sm sm:text-base text-[#3b1d4a] block truncate">${idx === 0 ? "👑 " : ""}${displayName}</span>
+              <span class="text-[10px] text-[#7c5691]">${hiddenByFog ? "估中額外 +1 分" : char.tag}</span>
             </div>
-            ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-purple-500 text-white text-[11px] font-black shrink-0">再點另一張交換</span>' : ''}
+            ${isSelected ? '<span class="px-2 py-0.5 rounded-full bg-purple-500 text-white text-[10px] font-black shrink-0">再點另一張交換</span>' : ''}
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="movePartyGuess(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></button>
-            <button onclick="movePartyGuess(${idx}, 1)" ${idx === 4 ? "disabled" : ""} class="w-8 h-8 rounded-xl bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-down"></i></button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="movePartyGuess(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-7 h-7 rounded-lg bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-up"></i></button>
+            <button onclick="movePartyGuess(${idx}, 1)" ${idx === partyState.guessList.length - 1 ? "disabled" : ""} class="w-7 h-7 rounded-lg bg-purple-100/80 text-purple-800 disabled:opacity-25 flex items-center justify-center text-xs"><i class="fa-solid fa-chevron-down"></i></button>
           </div>
         `;
         container.appendChild(row);
@@ -1359,7 +2052,7 @@
 
     function movePartyGuess(idx, dir) {
       const target = idx + dir;
-      if (target < 0 || target >= 5) return;
+      if (target < 0 || target >= partyState.guessList.length) return;
       sfxClickSoft();
       partyState.guessSwapIdx = null;
       [partyState.guessList[idx], partyState.guessList[target]] = [partyState.guessList[target], partyState.guessList[idx]];
@@ -1378,138 +2071,73 @@
     }
 
     function revealPartyResult() {
+      clearPartyTimer();
       sfxFairyWin();
-      if (typeof confetti === "function") {
-        confetti({
-          particleCount: 95,
-          spread: 75,
-          colors: ["#ff7eb6", "#c084fc", "#7dd3fc", "#fde047", "#ffffff"],
-          origin: { y: 0.62 }
-        });
-      }
+      triggerFairyConfetti();
 
       let guesserScore = 0;
       let rankerScore = 0;
-      const compareContainer = document.getElementById("party-compare-list");
-      compareContainer.innerHTML = "";
+      const n = partyState.secretList.length;
+      const isFog = partyState.subMode === "special" && partyState.gimmick && partyState.gimmick.id === "fog";
+      const isMine = partyState.subMode === "special" && partyState.gimmick && partyState.gimmick.id === "mine";
 
-      for (let i = 0; i < 5; i++) {
+      const rowsHtml = [];
+
+      for (let i = 0; i < n; i++) {
         const realChar = partyState.secretList[i];
         const guessChar = partyState.guessList[i];
-        const isHit = realChar.id === guessChar.id;
+        const hit = !partyState.timedOut && realChar.id === guessChar.id;
 
-        if (isHit) guesserScore++;
-        else rankerScore++;
-
-        const badgeClass = i === 0 ? "badge-1" : i === 1 ? "badge-2" : i === 2 ? "badge-3" : "badge-other";
-        compareContainer.innerHTML += `
-          <div class="p-3.5 rounded-2xl bg-white/80 border ${isHit ? "border-emerald-300" : "border-rose-200"} space-y-1.5">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg ${badgeClass} font-black flex items-center justify-center text-xs">${i + 1}</span>
-                <span class="text-xs font-black text-[#6e4b82]">真實排位：<strong class="text-sm text-[#3b1d4a]">${escapeHtml(realChar.name)}</strong></span>
-              </div>
-              ${isHit
-                ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black">✅ 估中！${escapeHtml(partyState.guesserName)} +1分</span>`
-                : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 text-xs font-black">❌ 估錯！${escapeHtml(partyState.rankerName)} +1分</span>`
-              }
+        if (hit) {
+          let pts = 1;
+          if (isFog && partyState.fogIndices.has(i)) pts += 1;
+          guesserScore += pts;
+          rowsHtml.push(`
+            <div class="p-2.5 rounded-2xl bg-white/85 border border-emerald-200 flex items-center justify-between gap-2 text-xs">
+              <span><strong class="text-purple-900">#${i + 1}</strong> <strong>${escapeHtml(realChar.name)}</strong></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-black shrink-0">✅ 估中！${escapeHtml(partyState.guesserName)} +${pts}</span>
             </div>
-            ${!isHit ? `<p class="text-xs text-[#7c5691] pl-9">👉 ${escapeHtml(partyState.guesserName)} 當時估：<strong>${escapeHtml(guessChar.name)}</strong></p>` : ""}
-          </div>
-        `;
+          `);
+        } else {
+          let pts = 1;
+          if (isMine && i === 0) pts += 2;
+          rankerScore += pts;
+          rowsHtml.push(`
+            <div class="p-2.5 rounded-2xl bg-white/85 border border-rose-200 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <span class="font-black text-purple-900">#${i + 1} 真相：${escapeHtml(realChar.name)}</span>
+                <span class="block text-[10px] text-[#7c5691]">${partyState.timedOut ? "超時未完成" : `估咗：${escapeHtml(guessChar.name)}`}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 font-black shrink-0">❌ 估錯！${escapeHtml(partyState.rankerName)} +${pts}</span>
+            </div>
+          `);
+        }
       }
-
-      document.getElementById("res-ranker-label").textContent = `🎭 排位者：${partyState.rankerName}`;
-      document.getElementById("res-ranker-score").textContent = `${rankerScore} 分`;
-      document.getElementById("res-guesser-label").textContent = `🔍 猜題者：${partyState.guesserName}`;
-      document.getElementById("res-guesser-score").textContent = `${guesserScore} 分`;
 
       const winnerText = guesserScore > rankerScore
-        ? `🎉【${partyState.guesserName}】勝出！神級讀心術！`
-        : `🎭【${partyState.rankerName}】勝出！心思深不可測！`;
-      document.getElementById("party-winner-banner").textContent = winnerText;
+        ? `🎉【${partyState.guesserName}】勝出（${guesserScore} vs ${rankerScore}）！`
+        : rankerScore > guesserScore
+          ? `🎭【${partyState.rankerName}】勝出（${rankerScore} vs ${guesserScore}）！`
+          : `🤝 打成平手（${guesserScore} vs ${rankerScore}）！`;
 
-      partyState.shareText = `💞【200人童話秘境 • 雙人默契猜心戰】\n🎭 排位者 ${partyState.rankerName}：${rankerScore} 分\n🔍 猜題者 ${partyState.guesserName}：${guesserScore} 分\n🏆 結果：${winnerText}\n\n👉 嚟玩埋一份：\n${window.location.href}`;
+      const subTag = partyState.subMode === "normal" ? "正常猜心版 • 10人大洗牌" : `特別搞事版 • ${partyState.gimmick.title}`;
+      document.getElementById("poster-mode-tag").textContent = `💞 雙人猜心戰 • ${subTag}`;
+      document.getElementById("poster-main-title").textContent = winnerText;
+      document.getElementById("poster-subtitle-quote").textContent =
+        `🎭 排位者 ${partyState.rankerName}：${rankerScore} 分  ｜  🔍 猜題者 ${partyState.guesserName}：${guesserScore} 分`;
+      document.getElementById("poster-score-note").textContent = "✦ 朋友獨立對決 • 不計入全服正式榜";
+      document.getElementById("poster-body-content").innerHTML = rowsHtml.join("");
 
-      showPartyStep("view-party-result");
+      posterShareText = `💞【200人童話秘境 • 雙人猜心戰】(${subTag})\n${winnerText}\n🎭 ${partyState.rankerName}：${rankerScore} 分\n🔍 ${partyState.guesserName}：${guesserScore} 分\n\n👉 嚟玩埋一份：\n${window.location.href}`;
+
+      document.getElementById("btn-poster-replay").onclick = () => openPartySetup(partyState.subMode);
+      showView("view-share-poster");
     }
 
-    function copyPartyShareText() {
-      navigator.clipboard.writeText(partyState.shareText).then(() => {
+    function copyPosterShareText() {
+      navigator.clipboard.writeText(posterShareText).then(() => {
         sfxMagicPop();
-        const btn = document.getElementById("btn-copy-party");
-        const old = btn.innerHTML;
-        btn.innerHTML = `<i class="fa-solid fa-check"></i> 已複製戰報！`;
-        setTimeout(() => btn.innerHTML = old, 2000);
-      });
-    }
-
-    function swapRolesAndPlayAgain() {
-      const oldRanker = document.getElementById("party-ranker-name").value;
-      const oldGuesser = document.getElementById("party-guesser-name").value;
-      document.getElementById("party-ranker-name").value = oldGuesser;
-      document.getElementById("party-guesser-name").value = oldRanker;
-      startPartyRankerTurn();
-    }
-
-    // =========================================================================
-    // 正式排位結算
-    // =========================================================================
-    function generateFairyComment(first, last) {
-      const lines = [
-        `🦋 童話占卜：你將【${first}】捧上花冠寶座，同時將【${last}】排喺第7名！`,
-        `✨ 星光評語：【${first}】成為今局心水第一，而【${last}】就留待下一輪再戰！`,
-        `🎀 秘境紀錄：第1名頒畀【${first}】，第7名係【${last}】，呢份排位夠晒特別！`
-      ];
-      return lines[Math.floor(Math.random() * lines.length)];
-    }
-
-    async function finishGame(mode, rankedChars) {
-      sfxFairyWin();
-      if (typeof confetti === "function") {
-        confetti({
-          particleCount: 90,
-          spread: 75,
-          colors: ["#ff7eb6", "#c084fc", "#7dd3fc", "#fde047", "#ffffff"],
-          origin: { y: 0.62 }
-        });
-      }
-
-      await saveGameResult(mode, rankedChars);
-
-      const modeTitle = mode === "blind" ? "盲排鎖死制" : "同場自由排位";
-      const catLabel = CATEGORY_LABELS[selectedCategory];
-      document.getElementById("result-roast-comment").textContent = generateFairyComment(rankedChars[0].name, rankedChars[6].name);
-
-      const shareRows = rankedChars.map((c, i) => `${i === 0 ? "👑" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`} ${c.name}`).join("\n");
-      lastShareText = `🦋【200人童話秘境排位賽】(${modeTitle} • ${catLabel})\n我嘅排位結果：\n${shareRows}\n\n👉 嚟玩埋一份：\n${window.location.href}`;
-
-      const list = document.getElementById("result-summary-list");
-      list.innerHTML = "";
-      rankedChars.forEach((char, idx) => {
-        const badgeClass = idx === 0 ? "badge-1" : idx === 1 ? "badge-2" : idx === 2 ? "badge-3" : "badge-other";
-        const score = Math.round(RANK_SCORES[idx] * 10) / 10;
-        list.innerHTML += `
-          <div class="flex items-center justify-between py-2.5 px-3.5 rounded-2xl bg-white/70 border border-purple-100">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-8 h-8 shrink-0 rounded-xl ${badgeClass} font-black flex items-center justify-center text-xs">${idx + 1}</span>
-              <span class="font-black text-[#3b1d4a] truncate">${idx === 0 ? "👑 " : ""}${escapeHtml(char.name)}</span>
-            </div>
-            <span class="text-xs font-black text-purple-700 shrink-0 ml-2">+${score} 勝率分</span>
-          </div>
-        `;
-      });
-
-      document.getElementById("btn-play-again").onclick = () => startGame(mode);
-      document.getElementById("btn-view-mode-lb").onclick = () => openLeaderboard(mode);
-
-      showView("view-result");
-    }
-
-    function copyShareText() {
-      navigator.clipboard.writeText(lastShareText).then(() => {
-        sfxMagicPop();
-        const btn = document.getElementById("btn-copy-share");
+        const btn = document.getElementById("btn-copy-poster");
         const old = btn.innerHTML;
         btn.innerHTML = `<i class="fa-solid fa-check"></i> 已複製戰報！`;
         setTimeout(() => btn.innerHTML = old, 2000);
@@ -1517,7 +2145,7 @@
     }
 
     // =========================================================================
-    // 排行榜（支援依主題專場篩選查看）
+    // 正式全服排行榜
     // =========================================================================
     const CHAR_CAT_MAP = {};
     CHARACTERS.forEach(c => { CHAR_CAT_MAP[c.id] = c.category; CHAR_CAT_MAP[c.name] = c.category; });
@@ -1608,12 +2236,6 @@
           </div>
         `).join("");
       }
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
     }
 
     initCastleBackdrop();
