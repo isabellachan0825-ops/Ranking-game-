@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🦋 200人童話秘境 • 主題劇本選角 × 雙人猜心排位賽</title>
+  <title>🦋 200人童話秘境 • 四大專場 × 42套劇本選角 × 雙人猜心排位賽</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
@@ -53,7 +53,6 @@
       100% { transform: translate(26px, -28px) scale(1.12); }
     }
 
-    /* 童話星月魔法環 */
     .magic-ring {
       position: fixed;
       top: 90px;
@@ -141,7 +140,6 @@
       100% { transform: scale(1.25) rotate(25deg); opacity: 0.95; }
     }
 
-    /* 華麗童話蕾絲相框卡片 */
     .dream-card {
       position: relative;
       background: rgba(255, 255, 255, 0.78);
@@ -153,7 +151,6 @@
         inset 0 0 0 1.5px rgba(249, 168, 212, 0.5);
     }
 
-    /* 花邊角飾點綴 */
     .ornate-frame::before,
     .ornate-frame::after {
       content: "✦";
@@ -176,7 +173,6 @@
         inset 0 1px 18px rgba(255, 255, 255, 0.95);
     }
 
-    /* 華麗分享戰報卡專屬設計 */
     .share-poster-card {
       position: relative;
       background:
@@ -311,12 +307,12 @@
 
     <!-- ==================== 畫面 1：童話主選單 ==================== -->
     <section id="view-home" class="space-y-6 animate-fairy-pop">
-      <!-- 專場選擇卡（用於正式全服榜排位） -->
+      <!-- 全局四大組別選擇卡（應用至所有模式） -->
       <div class="crystal-stage ornate-frame rounded-[2rem] p-6 sm:p-7 text-center space-y-3">
         <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1 rounded-full text-xs font-black bg-white/90 text-pink-600 border border-pink-200 shadow-sm">
           <span>🦋 透明蝴蝶秘境</span>
           <span>•</span>
-          <span>🎭 劇集/電影/名著選角</span>
+          <span>🎭 42套港台泰韓劇集名著</span>
           <span>•</span>
           <span>💞 雙人10人大洗牌</span>
         </div>
@@ -326,10 +322,10 @@
         </h2>
 
         <div class="pt-1">
-          <p class="text-xs font-black text-purple-900 mb-2">👇 正式全服榜專場選擇（盲排 / 自由排位適用）：</p>
+          <p class="text-xs font-black text-purple-900 mb-2">👇 選擇人物組別（全局應用至所有排位、劇本選角、分座同雙人模式）：</p>
           <div id="category-selector" class="flex flex-wrap justify-center gap-2">
             <button onclick="selectCategory('all')" data-cat="all" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow">
-              🌍 全員 (200)
+              🌍 全員 (199)
             </button>
             <button onclick="selectCategory('cp')" data-cat="cp" class="cat-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition bg-white/85 text-purple-800 border border-purple-200 hover:bg-white">
               💖 CP 專場
@@ -345,7 +341,7 @@
             </button>
           </div>
           <p id="selected-cat-info" class="text-[11px] font-bold text-[#6e4b82] mt-2">
-            目前選擇：【🌍 全員】共 199 位候補人物
+            目前全局組別：【🌍 全員】共 199 位候補人物（所有模式同步套用）
           </p>
         </div>
       </div>
@@ -399,23 +395,23 @@
         </div>
       </div>
 
-      <!-- 獨立趣味玩法區（不影響全服正式排分） -->
+      <!-- 獨立趣味玩法區（套用所選組別，不影響全服正式排分） -->
       <div class="dream-card ornate-frame rounded-[2rem] p-6 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
             <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black">
-              🎬 獨立趣味玩法 • 不計入全服正式排分
+              🎬 獨立趣味玩法 • 套用所選組別 • 不計全服正式排分
             </span>
-            <h3 class="text-xl font-black text-[#431d54] mt-1.5">劇集／電影／名著選角 ＆ 氣質分座</h3>
+            <h3 class="text-xl font-black text-[#431d54] mt-1.5">42套港台泰韓劇集電影選角 ＆ 四殿分座</h3>
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-2xl bg-white/75 border border-purple-100 flex flex-col justify-between space-y-3">
             <div>
-              <h4 class="font-black text-base text-[#3b1d4a]">🎭 主題劇本選角排位（10 抽 8 選角）</h4>
+              <h4 class="font-black text-base text-[#3b1d4a]">🎭 主題劇本選角排位（10 抽 8 角）</h4>
               <p class="text-xs text-[#634275] mt-1 leading-relaxed">
-                涵蓋真實劇集、電影、書本名著與童話劇本！系統抽 <strong>10 位</strong>人物，你自選 <strong>8 位</strong>分配去 8 個角色（留 2 位替補），最後生成華麗劇本海報卡。
+                收錄《使徒行者1-3》《愛我請留言》《白色強人》《婚後事》《我們的秘密》《Only You》《羅密歐與茱麗葉》等 <strong>42 套劇本</strong>！每人限填 1 角，絕不重複。
               </p>
             </div>
             <button onclick="openScriptSetup()" class="w-full py-3 rounded-xl jelly-mint font-black text-xs sm:text-sm text-white">
@@ -427,7 +423,7 @@
             <div>
               <h4 class="font-black text-base text-[#3b1d4a]">🏰 四殿氣質分座（8 人入 4 座）</h4>
               <p class="text-xs text-[#634275] mt-1 leading-relaxed">
-                抽 <strong>8 位</strong>人物放入「本命真愛殿堂」、「好感欣賞花園」、「純粹食花生區」、「敬而遠之冰窖」，生成品味鑑定卡。
+                從當前組別抽 <strong>8 位</strong>人物放入「本命真愛殿堂」、「好感欣賞花園」、「純粹食花生區」、「敬而遠之冰窖」，生成品味鑑定卡。
               </p>
             </div>
             <button onclick="startQuadrantGame()" class="w-full py-3 rounded-xl jelly-pink font-black text-xs sm:text-sm text-white">
@@ -437,15 +433,15 @@
         </div>
       </div>
 
-      <!-- 朋友雙人猜心戰專區（分開「正常版」同「特別搞事版」，均為 10 人大洗牌，不計入全服榜） -->
+      <!-- 朋友雙人猜心戰專區（套用所選組別，10人大洗牌，不計入全服榜） -->
       <div class="crystal-stage ornate-frame rounded-[2rem] p-6 space-y-4">
         <div class="space-y-1">
           <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-black">
-            💞 雙人同機猜心對決 • 10人徹底大洗牌 • 不計全服榜
+            💞 雙人同機猜心對決 • 套用所選組別 • 10人大洗牌 • 不計全服榜
           </span>
           <h3 class="text-xl sm:text-2xl font-black text-[#431d54]">朋友默契猜心戰（估中猜題者 +1 分，估錯排位者 +1 分）</h3>
           <p class="text-xs sm:text-sm text-[#634275]">
-            每次隨機抽 <strong>10 位</strong>人物，交機畀猜題者時會進行<strong>成個 10 人大洗牌</strong>（可拖拉插隊 + 一鍵重洗），分開純默契「正常版」同單卡魔法「特別搞事版」：
+            從當前組別隨機抽 <strong>10 位</strong>人物，交機畀猜題者時進行<strong>成個 10 人大洗牌</strong>（可拖拉插隊 + 一鍵重洗），分開純默契「正常版」同單卡魔法「特別搞事版」：
           </p>
         </div>
 
@@ -466,7 +462,7 @@
             <div>
               <h4 class="font-black text-base text-pink-700">✨ 特別搞事版（10 人大洗牌 + 1張魔法卡）</h4>
               <p class="text-xs text-[#634275] mt-1 leading-relaxed">
-                只隨機觸發 <strong>1 張童話魔法卡</strong>（蝴蝶迷霧遮字 / 地雷皇冠雙倍分 / 60秒星光限時咒），取消鏡像大挪移。
+                只隨機觸發 <strong>1 張童話魔法卡</strong>（蝴蝶迷霧遮字 / 地雷皇冠雙倍分 / 60秒星光限時咒），無鏡像大挪移。
               </p>
             </div>
             <button onclick="openPartySetup('special')" class="w-full py-3 rounded-xl jelly-peach font-black text-xs sm:text-sm text-white">
@@ -529,21 +525,39 @@
       </div>
     </section>
 
-    <!-- ==================== 畫面 4：主題劇本選角排位（10人抽8個角色 + 選擇空間） ==================== -->
+    <!-- ==================== 畫面 4：主題劇本選角排位（10人抽8個角色，不可重複） ==================== -->
     <section id="view-script" class="hidden space-y-5 animate-fairy-pop">
       <!-- 劇本選擇卡 -->
       <div id="script-setup-box" class="crystal-stage ornate-frame rounded-[2rem] p-6 space-y-4">
         <div class="text-center space-y-1.5">
-          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black">
-            🎬 真實劇集 / 電影 / 名著 / 童話 • 10人抽8角
-          </span>
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-black">
+              🎬 42套經典劇集電影名著 • 10抽8選角
+            </span>
+            <span id="script-setup-cat-badge" class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-black">
+              🌍 全員組別
+            </span>
+          </div>
           <h2 class="text-2xl sm:text-3xl font-black silver-holo-text">揀一套劇本開始選角</h2>
           <p class="text-xs sm:text-sm text-[#634275]">
-            系統會抽 <strong>10 位</strong>人物畀你揀，從中分配 <strong>8 個劇本角色</strong>（留 2 位落選替補），唔影響全服正式榜。
+            從當前組別抽 <strong>10 位</strong>人物，自選 <strong>8 位</strong>分配去 8 個真實角色（<strong>每人限填一次，不可重複</strong>），不影響全服正式榜。
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-3" id="script-choices-grid"></div>
+        <!-- 劇本分類篩選 + 搜尋 -->
+        <div class="flex flex-wrap gap-2">
+          <select id="script-region-filter" onchange="renderScriptGrid()" class="px-3 py-2 rounded-2xl bg-white/90 border border-purple-200 text-xs font-black text-[#3b1d4a]">
+            <option value="all">全部地區/類型 (42套)</option>
+            <option value="hk">🇭🇰 港劇 / 港產片</option>
+            <option value="tw">🇹🇼 台劇 / 華語劇</option>
+            <option value="thai">🇹🇭 泰劇 / GL熱劇</option>
+            <option value="kr">🇰🇷 韓劇</option>
+            <option value="west_classic">🌍 西方電影 / 名著 / 動漫</option>
+          </select>
+          <input type="text" id="script-search-input" oninput="renderScriptGrid()" placeholder="🔍 搜尋劇名或角色（如使徒行者、白色強人）..." class="flex-1 px-3.5 py-2 rounded-2xl bg-white/90 border border-purple-200 text-xs sm:text-sm text-[#3b1d4a] placeholder-purple-300 focus:outline-none focus:border-pink-400" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1" id="script-choices-grid"></div>
 
         <div class="flex gap-3 pt-2">
           <button onclick="goHome()" class="px-5 py-3.5 rounded-2xl dream-card font-black text-[#6e4b82]">返回</button>
@@ -560,22 +574,30 @@
       <div id="script-casting-box" class="hidden space-y-4">
         <div class="crystal-stage ornate-frame rounded-3xl p-4 sm:p-5">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <span id="active-script-badge" class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-black">劇本名</span>
-            <span id="script-cast-count" class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-black">已選角：0 / 8</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="active-script-badge" class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-black">劇本名</span>
+              <span id="active-script-cat-badge" class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-black">組別</span>
+            </div>
+            <span id="script-cast-count" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">已選角：0 / 8</span>
           </div>
           <h3 id="active-script-title" class="text-xl sm:text-2xl font-black text-[#3b1d4a] mt-2">劇本標題</h3>
           <p id="active-script-synopsis" class="text-xs text-[#634275] mt-1">劇本簡介</p>
         </div>
 
-        <!-- 10 人候選池 -->
+        <!-- 10 人候選池（不可重複填入） -->
         <div class="dream-card rounded-3xl p-4 space-y-2.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <p class="text-xs font-black text-purple-900">
-              🌟 本局抽中 10 位人物（點選一位人物，再點下方角色格分配；或用角色格下拉揀人）：
+              🌟 本局抽中 10 位人物（每位不可多次填入；點選未分配人物再點角色格）：
             </p>
-            <button onclick="rerollAllTenScriptPool()" class="px-3 py-1 rounded-xl bg-white/90 hover:bg-pink-50 border border-pink-200 text-[11px] font-black text-pink-600">
-              🔄 重抽 10 人
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="clearAllScriptRoles()" class="px-2.5 py-1 rounded-xl bg-white/90 hover:bg-purple-50 border border-purple-200 text-[11px] font-black text-purple-700">
+                清空重配
+              </button>
+              <button onclick="rerollAllTenScriptPool()" class="px-2.5 py-1 rounded-xl bg-white/90 hover:bg-pink-50 border border-pink-200 text-[11px] font-black text-pink-600">
+                🔄 重抽 10 人
+              </button>
+            </div>
           </div>
           <div id="script-ten-pool" class="flex flex-wrap gap-2"></div>
         </div>
@@ -595,15 +617,25 @@
     <!-- ==================== 畫面 5：四殿氣質分座（8人入4座） ==================== -->
     <section id="view-quadrant" class="hidden space-y-4 animate-fairy-pop">
       <div class="crystal-stage ornate-frame rounded-3xl p-4 text-center space-y-1">
-        <span class="px-3 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-black">
-          🏰 獨立趣味玩法 • 不計入全服榜
-        </span>
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <span class="px-3 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-black">
+            🏰 獨立趣味玩法 • 不計入全服榜
+          </span>
+          <span id="quad-cat-badge" class="px-3 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-black">
+            🌍 全員
+          </span>
+        </div>
         <h2 class="text-xl sm:text-2xl font-black silver-holo-text">四殿氣質分座（8 位人物分配）</h2>
         <p class="text-xs text-[#634275]">先點選一位人物，再點下方 4 個殿堂之一放入（每個殿堂最多 2 位）</p>
       </div>
 
       <div class="dream-card rounded-3xl p-4 space-y-2">
-        <p class="text-xs font-black text-purple-900">待分配人物（<span id="quad-remain-count">8</span> 位）：</p>
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-black text-purple-900">待分配人物（<span id="quad-remain-count">8</span> 位）：</p>
+          <button onclick="startQuadrantGame()" class="px-3 py-1 rounded-xl bg-white/90 border border-pink-200 text-[11px] font-black text-pink-600">
+            🔄 重抽 8 人
+          </button>
+        </div>
         <div id="quad-pool-list" class="flex flex-wrap gap-2"></div>
       </div>
 
@@ -643,13 +675,13 @@
         </div>
 
         <div class="space-y-2">
-          <label class="text-xs font-black text-purple-900 block">🎯 揀今局 10 人題庫專場：</label>
-          <select id="party-cat-select" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-purple-200 font-black text-sm text-[#3b1d4a]">
-            <option value="all">🌍 全員大亂鬥（200人）</option>
+          <label class="text-xs font-black text-purple-900 block">🎯 題庫組別（已自動同步主選單所選組別，亦可微調）：</label>
+          <select id="party-cat-select" onchange="syncCategoryFromPartySelect(this.value)" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-purple-200 font-black text-sm text-[#3b1d4a]">
+            <option value="all">🌍 全員 (199)</option>
             <option value="cp">💖 CP 專場</option>
-            <option value="celebrity">🌟 藝人 / 偶像專場</option>
-            <option value="politics">🏛️ 政治人物專場</option>
-            <option value="other">✨ 其他（動漫/AI/神話）</option>
+            <option value="celebrity">🌟 藝人專場</option>
+            <option value="politics">🏛️ 政治人物</option>
+            <option value="other">✨ 其他</option>
           </select>
         </div>
 
@@ -676,7 +708,7 @@
         </button>
       </div>
 
-      <!-- 步驟 C：交機過渡頁（特別搞事版會喺呢度抽 1 張魔法卡） -->
+      <!-- 步驟 C：交機過渡頁 -->
       <div id="party-step-handoff" class="hidden crystal-stage ornate-frame rounded-[2rem] p-7 text-center space-y-5">
         <div class="w-16 h-16 rounded-full bg-pink-100 text-pink-500 text-3xl flex items-center justify-center mx-auto">
           <i class="fa-solid fa-eye-slash"></i>
@@ -684,7 +716,6 @@
         <h3 class="text-2xl font-black text-[#3b1d4a]">10 人答案已安全隱藏！</h3>
         <p id="party-handoff-desc" class="text-sm text-[#634275] font-bold"></p>
 
-        <!-- 特別搞事版單一魔法卡展示 -->
         <div id="party-single-gimmick-box" class="hidden p-4 rounded-2xl bg-white/90 border-2 border-amber-300 space-y-1.5 max-w-md mx-auto">
           <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">✨ 本局抽中唯一童話魔法卡</span>
           <h4 id="gimmick-card-title" class="text-lg font-black text-pink-600">魔法卡名稱</h4>
@@ -720,10 +751,9 @@
       </div>
     </section>
 
-    <!-- ==================== 畫面 7：華麗童話分享戰報頁（共用結算） ==================== -->
+    <!-- ==================== 畫面 7：華麗童話分享戰報頁 ==================== -->
     <section id="view-share-poster" class="hidden space-y-5 animate-fairy-pop">
       <div id="poster-card-container" class="share-poster-card ornate-frame rounded-[2.2rem] p-6 sm:p-8 space-y-5">
-        <!-- 頂部徽章與主標題 -->
         <div class="text-center space-y-2 border-b border-pink-200/70 pb-4">
           <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-pink-200 text-xs font-black text-pink-600 shadow-sm">
             <span>🦋 200人童話秘境</span>
@@ -738,17 +768,14 @@
           </p>
         </div>
 
-        <!-- 戰報內容區（動態渲染 7人榜 / 8角劇本卡 / 四殿分座 / 雙人10人對決） -->
         <div id="poster-body-content" class="space-y-2.5"></div>
 
-        <!-- 底部童話印記 -->
         <div class="pt-3 border-t border-purple-200/60 flex items-center justify-between text-[11px] font-bold text-[#7c5691]">
           <span>✦ FAIRY TALE RANKING ARCHIVE ✦</span>
           <span id="poster-score-note">已同步至全服榜</span>
         </div>
       </div>
 
-      <!-- 分享與再玩操作列 -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button onclick="copyPosterShareText()" id="btn-copy-poster" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-300 via-pink-300 to-purple-300 text-[#3b1d4a] font-black text-sm shadow-md hover:brightness-105 transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-wand-sparkles"></i> 一鍵複製戰報分享
@@ -791,7 +818,7 @@
             <select id="lb-cat-filter" onchange="renderLeaderboard()" class="px-3 py-2 rounded-2xl bg-white/90 border border-purple-200 text-xs font-black text-[#3b1d4a]">
               <option value="all">全部分類</option>
               <option value="cp">💖 CP</option>
-              <option value="celebrity">🌟 藝人/偶像</option>
+              <option value="celebrity">🌟 藝人專場</option>
               <option value="politics">🏛️ 政治人物</option>
               <option value="other">✨ 其他</option>
             </select>
@@ -965,7 +992,7 @@
     }
 
     // =========================================================================
-    // 200 個人物完整名單 + 四大主題專場分類
+    // 200 個人物完整名單 + 四大組別分類（全局應用至所有模式）
     // =========================================================================
     const RAW_CHARACTERS = [
       "霍金", "路易十六", "習近平", "毛澤東", "孫中山", "特朗普", "拜登", "奧巴馬", "金正恩", "金主愛",
@@ -1042,50 +1069,354 @@
     }
 
     // =========================================================================
-    // 真實劇集 / 電影 / 名著 / 童話劇本庫（每個劇本 8 個角色位）
+    // 42 套劇本庫（含《使徒行者1-3》《愛我請留言》《白色強人》《婚後事》《我們的秘密》《Only You》《羅密歐與茱麗葉》及港台泰韓劇）
+    // 每套嚴格配備 8 個真實角色名
     // =========================================================================
     const SCRIPTS = [
+      // --- 港劇 / 港產片 (hk) ---
       {
-        id: "red_chamber",
-        badge: "📚 名著《紅樓夢》",
-        title: "太虛幻境 • 大觀園詩社風雲",
-        synopsis: "大觀園海棠詩社開宴，8 位人物各自化身園中關鍵角色。",
-        roles: ["林黛玉（詩魂才女）", "薛寶釵（端莊掌櫃）", "賈寶玉（情種公子）", "王熙鳳（精明管家）", "史湘雲（豪爽名士）", "妙玉（清冷仙姑）", "劉姥姥（爆笑智囊）", "賈政（嚴厲家長）"]
+        id: "line_walker_1",
+        region: "hk",
+        badge: "🇭🇰 港劇《使徒行者 1》",
+        title: "使徒行者 1 • 尋找五個臥底",
+        synopsis: "康道行殉職後，卓凱聯繫五名失聯臥底追查警隊黑警。",
+        roles: ["爆Seed（薛家強）", "釘姐（丁小嘉）", "卓凱（卓Sir）", "覃歡喜（歡喜哥）", "連浩勤（Kobe）", "莫羨昕（Yan）", "葉兆良（葉Sir）", "撻Q"]
+      },
+      {
+        id: "line_walker_2",
+        region: "hk",
+        badge: "🇭🇰 港劇《使徒行者 2》",
+        title: "使徒行者 2 • 臥底誕生與社團風雲",
+        synopsis: "泰國曼谷行動全軍覆沒後，卓凱重新培育新臥底對抗魏德信。",
+        roles: ["卓凱（卓Sir）", "覃歡喜（歡喜哥）", "樂少鋒（樂少）", "鄭淑梅（阿梅）", "徐天堂（天堂哥）", "魏德信（Victor）", "施嘉莉（Scarlett）", "Pak-key哥"]
+      },
+      {
+        id: "line_walker_3",
+        region: "hk",
+        badge: "🇭🇰 港劇《使徒行者 3》",
+        title: "使徒行者 3 • 保安局與跨國暗網",
+        synopsis: "薛家強出獄重返臥底戰線，捲入保安局情報科與龐浩洋之爭。",
+        roles: ["爆Seed（薛家強）", "釘姐（丁小嘉）", "卓凱（卓Sir）", "韋作榮（魏德禮）", "龐浩洋", "鄭淑梅（阿梅）", "徐天堂", "章紀孜（Madam G）"]
+      },
+      {
+        id: "swipe_tap_love",
+        region: "hk",
+        badge: "🇭🇰 港劇《愛我請留言》",
+        title: "愛我請留言 • 遺憾與錯過嘅短訊",
+        synopsis: "玻璃藝術家與巧克力店老闆在「已讀不回」時代重新學會去愛。",
+        roles: ["茹初見", "樂天送", "黃金貴（Roger）", "蔡妍", "皎妃（Rose）", "何志安", "悠悠", "張日熙"]
+      },
+      {
+        id: "big_white_duel",
+        region: "hk",
+        badge: "🇭🇰 港劇《白色強人》",
+        title: "白色強人 • 明成北醫改角力",
+        synopsis: "明成北醫院急症室與心胸肺科在醫改風暴下拯救生命。",
+        roles: ["唐明（唐醫生）", "楊逸滔（YT）", "蘇怡（Zoe）", "程洛雯（Kennis）", "潘懷德（Max）", "呂靄寧（Yan）", "呂仲學院長", "游國棟（Samuel）"]
+      },
+      {
+        id: "happy_ever_after",
+        region: "hk",
+        badge: "🇭🇰 港劇《婚後事》",
+        title: "婚後事 • 離婚、不忠與羅生門",
+        synopsis: "六重視角拆解一段婚姻裡嘅愛恨、執念與自我救贖。",
+        roles: ["潘善仁（Tim）", "張明芯（Emma）", "呂靜林（Mira）", "甘誠鈞（Davey）", "呂靜海（Gina）", "程天暉", "潘悅（悅悅）", "顧蘭"]
+      },
+      {
+        id: "queen_of_news",
+        region: "hk",
+        badge: "🇭🇰 港劇《新聞女王》",
+        title: "新聞女王 • SNK 黃金時段主播戰",
+        synopsis: "文家軍與佐治派在新聞直播間展開權力博弈。",
+        roles: ["文慧心（Man姐）", "梁景仁（George）", "張家妍", "許詩晴（Cathy）", "徐曉薇", "飛爺（余英飛）", "方太太", "劉艷"]
+      },
+      {
+        id: "barrack_karma",
+        region: "hk",
+        badge: "🇭🇰 港劇《金宵大廈》",
+        title: "金宵大廈 • 夢與前世今生奇譚",
+        synopsis: "保安阿蕭與空姐 Alex 在金宵大廈穿梭奇幻單元與宿命。",
+        roles: ["蕭偉明（阿蕭）", "章瑋（Alex / Coco）", "林若思（林老師）", "靚寶（黑貓）", "佳爺", "莎莎", "徐志明", "Yuki姐"]
+      },
+      {
+        id: "exorcist_meter",
+        region: "hk",
+        badge: "🇭🇰 港劇《降魔的》",
+        title: "降魔的 • 的士司機靈異夜行",
+        synopsis: "夜更的士司機小馬意外覺醒靈力，守護身邊所愛之人。",
+        roles: ["馬季（小馬）", "莊芷若", "石敢當", "貝貝娜（啤啤）", "郭展明", "龍貓", "梁晶晶", "莉莉"]
+      },
+      {
+        id: "forensic_heroes",
+        region: "hk",
+        badge: "🇭🇰 港劇《法證先鋒》",
+        title: "法證先鋒 • 滅罪鐵三角",
+        synopsis: "法證、法醫與重案組聯手從微細證據揭開真相。",
+        roles: ["高彥博（Tim Sir）", "古澤琛（Sam）", "梁小柔（Madam Leung）", "林汀汀", "沈雄", "莫淑媛", "趙雪敏", "高通"]
+      },
+      {
+        id: "beyond_realm",
+        region: "hk",
+        badge: "🇭🇰 港劇《宮心計》",
+        title: "宮心計 • 尚宮局三好與金鈴",
+        synopsis: "唐代後宮尚宮局中，劉三好與姚金鈴由姊妹走向決裂。",
+        roles: ["劉三好", "姚金鈴", "高顯揚", "李怡（光王 / 皇上）", "阮翠雲（阮司珍）", "鍾雪霞（鍾司制）", "蔡仲屏（蔡尚宮）", "郭太后"]
+      },
+      {
+        id: "heart_of_greed",
+        region: "hk",
+        badge: "🇭🇰 港劇《溏心風暴》",
+        title: "溏心風暴 • 鮑魚世家爭產風雲",
+        synopsis: "唐家大宅內大契與細契為家產與感情掀起波瀾。",
+        roles: ["唐仁佳", "凌巧（大契）", "王秀琴（細契）", "唐至安（得得地）", "常在心", "程亮", "唐至逸", "凌莉"]
+      },
+      {
+        id: "infernal_affairs",
+        region: "hk",
+        badge: "🇭🇰 港產片《無間道》",
+        title: "無間道 • 天台對決",
+        synopsis: "警隊臥底與黑幫臥底在無間地獄中尋找身份。",
+        roles: ["陳永仁", "劉建明", "黃志誠警司", "韓琛", "Mary", "傻強", "陸啟昌", "楊錦榮"]
+      },
+      {
+        id: "kung_fu_hustle",
+        region: "hk",
+        badge: "🇭🇰 港產片《功夫》",
+        title: "功夫 • 豬籠城寨高手雲集",
+        synopsis: "隱世絕世高手隱藏在豬籠城寨對抗斧頭幫與火雲邪神。",
+        roles: ["星仔", "包租婆", "包租公", "火雲邪神", "斧頭幫琛哥", "啞女芳兒", "裁縫師", "苦力強"]
+      },
+
+      // --- 泰劇 / 熱門 GL (thai) ---
+      {
+        id: "secret_of_us",
+        region: "thai",
+        badge: "🇹🇭 泰劇《我們的秘密》",
+        title: "我們的秘密（The Secret of Us）• 醫生與大明星",
+        synopsis: "皮膚科醫生 Fahlada 與人氣女星 Earn 重逢後的破鏡重圓。",
+        roles: ["Fahlada（Lada醫生）", "Sanithada（Earn）", "Ingfah", "Ratee", "Wisnu醫生", "Russamee（Lada母親）", "Susie（經紀人）", "Tan"]
+      },
+      {
+        id: "only_you_thai",
+        region: "thai",
+        badge: "🇹🇭 泰劇《Only You》",
+        title: "Only You（Only You The Series）• 保鏢與頂流偶像",
+        synopsis: "冷靜貼身女保鏢 Tawan 守護閃耀巨星 Ira 的心動任務。",
+        roles: ["Tawan（保鏢）", "Ira（頂流偶像）", "Chanya", "Mek", "Pim", "Niran", "Korn", "Aom"]
+      },
+      {
+        id: "gap_theory",
+        region: "thai",
+        badge: "🇹🇭 泰劇《粉紅理論》",
+        title: "粉紅理論（GAP The Series）• 高冷總裁與小職員",
+        synopsis: "崇拜 Sam 總裁多年的 Mon 入職後展開甜虐交織的愛戀。",
+        roles: ["Khun Sam", "Mon", "Kirk", "Nita", "Jim", "Kade", "Tee", "Yuki"]
+      },
+      {
+        id: "blank_series",
+        region: "thai",
+        badge: "🇹🇭 泰劇《愛填滿空白》",
+        title: "愛填滿空白（Blank The Series）• 畫家與少女",
+        synopsis: "自由隨性的畫家 Khun Nueng 與執著追愛的 Anueng。",
+        roles: ["Khun Nueng", "Anueng", "Chet", "Arthit", "Khun Sam", "Mon", "Fai", "Song"]
+      },
+      {
+        id: "kinn_porsche",
+        region: "thai",
+        badge: "🇹🇭 泰劇《黑幫少爺愛上我》",
+        title: "黑幫少爺愛上我 • 家族暗戰與守護",
+        synopsis: "黑幫繼承人 Kinn 與貼身保鏢 Porsche 在槍林彈雨中相愛。",
+        roles: ["Kinn", "Porsche", "Vegas", "Pete", "Tankhun（大少）", "Kim", "Porchay", "Korn"]
+      },
+      {
+        id: "itsay",
+        region: "thai",
+        badge: "🇹🇭 泰劇《以你的心詮釋我的愛》",
+        title: "以你的心詮釋我的愛 • 布吉島夏日心事",
+        synopsis: "布吉島陽光與海風下，Teh 與 Oh-aew 成長與暗戀的悸動。",
+        roles: ["Teh", "Oh-aew", "Bas", "Tarn", "Hoon", "Mod", "Kai", "Philip"]
+      },
+
+      // --- 台劇 / 華語劇 (tw) ---
+      {
+        id: "someday_or_one_day",
+        region: "tw",
+        badge: "🇹🇼 台劇《想見你》",
+        title: "想見你 • 1998 與 2019 跨時空愛戀",
+        synopsis: "聽著〈Last Dance〉穿越時空尋找彼此的黃雨萱與李子維。",
+        roles: ["黃雨萱", "李子維", "陳韻如", "莫俊傑", "王詮勝", "謝芝齊", "陳思源", "吳文磊"]
+      },
+      {
+        id: "it_started_with_a_kiss",
+        region: "tw",
+        badge: "🇹🇼 台劇《惡作劇之吻》",
+        title: "惡作劇之吻 • 天才直樹與傻氣湘琴",
+        synopsis: "一場地震讓袁湘琴住進江直樹家，展開青春追愛喜劇。",
+        roles: ["江直樹", "袁湘琴", "金元豐（阿金）", "裴子瑜", "江媽媽（阿利嫂）", "袁有才（湘琴爸爸）", "江裕樹", "留農"]
+      },
+      {
+        id: "world_between_us",
+        region: "tw",
+        badge: "🇹🇼 台劇《我們與惡的距離》",
+        title: "我們與惡的距離 • 傷痛與新聞良知",
+        synopsis: "無差別殺人事件後，被害者家屬、辯護律師與媒體人的掙扎。",
+        roles: ["宋喬安", "劉昭國", "王赦", "李大芝", "應思悅", "應思聰", "宋喬平", "林一駿"]
+      },
+      {
+        id: "empresses_in_the_palace",
+        region: "tw",
+        badge: "🏯 華語劇《後宮甄嬛傳》",
+        title: "後宮甄嬛傳 • 紫禁城鳳儀風雲",
+        synopsis: "少女甄嬛入宮後歷經波折成長為執掌後宮的太后。",
+        roles: ["甄嬛", "皇后宜修", "華妃年世蘭", "雍正皇帝", "沈眉莊", "安陵容", "果郡王", "蘇培盛"]
+      },
+      {
+        id: "yanxi_palace",
+        region: "tw",
+        badge: "🏯 華語劇《延禧攻略》",
+        title: "延禧攻略 • 魏瓔珞黑蓮花逆襲",
+        synopsis: "魏瓔珞為查明長姊死因入宮，一路智鬥權謀登上令貴妃之位。",
+        roles: ["魏瓔珞", "富察皇后", "乾隆皇帝", "嫻妃輝發那拉氏", "高貴妃", "傅恆", "明玉", "爾晴"]
+      },
+      {
+        id: "my_fair_princess",
+        region: "tw",
+        badge: "🏯 經典劇《還珠格格》",
+        title: "還珠格格 • 漱芳齋歡喜冤家",
+        synopsis: "小燕子與紫薇陰差陽錯進宮，與永琪、爾康闖出連串趣事。",
+        roles: ["小燕子", "紫薇", "五阿哥永琪", "爾康", "乾隆皇帝", "皇后", "容嬤嬤", "晴兒"]
+      },
+      {
+        id: "chinese_paladin",
+        region: "tw",
+        badge: "🗡️ 仙俠劇《仙劍奇俠傳》",
+        title: "仙劍奇俠傳 • 十年之約與南詔國",
+        synopsis: "李逍遙與趙靈兒、林月如踏上尋找水靈珠拯救蒼生之旅。",
+        roles: ["李逍遙", "趙靈兒", "林月如", "阿奴", "唐鈺小寶", "酒劍仙", "拜月教主", "劉晉元"]
+      },
+
+      // --- 韓劇 (kr) ---
+      {
+        id: "the_glory",
+        region: "kr",
+        badge: "🇰🇷 韓劇《黑暗榮耀》",
+        title: "黑暗榮耀 • 圍棋盤上的復仇棋局",
+        synopsis: "文同珢用盡半生策劃復仇，讓霸凌五人幫付出代價。",
+        roles: ["文同珢", "朴涎鎮", "朱如炡", "全宰寯", "李蓑羅", "崔惠程", "孫慏梧", "姜賢南"]
+      },
+      {
+        id: "crash_landing",
+        region: "kr",
+        badge: "🇰🇷 韓劇《愛的迫降》",
+        title: "愛的迫降 • 滑翔傘跨越三八線",
+        synopsis: "南韓財閥繼承人尹世理因龍捲風迫降北韓，遇上軍官利正赫。",
+        roles: ["利正赫", "尹世理", "徐丹", "具承俊", "趙哲強", "表治秀", "金舟墨", "朴光範"]
+      },
+      {
+        id: "goblin_kr",
+        region: "kr",
+        badge: "🇰🇷 韓劇《孤單又燦爛的神－鬼怪》",
+        title: "鬼怪 • 尋找拔劍的鬼怪新娘",
+        synopsis: "永生鬼怪金信與地獄使者王黎同居，遇見鬼怪新娘池恩倬。",
+        roles: ["金信（鬼怪）", "池恩倬", "王黎（地獄使者）", "Sunny（金善）", "劉德華", "三神奶奶", "朴中元", "金秘書"]
+      },
+      {
+        id: "queen_of_tears",
+        region: "kr",
+        badge: "🇰🇷 韓劇《淚之女王》",
+        title: "淚之女王 • 財閥千金與龍頭里女婿",
+        synopsis: "百貨女王洪海仁與法務理事白賢祐在婚姻危機中重新相愛。",
+        roles: ["白賢祐", "洪海仁", "尹殷盛", "洪秀哲", "千多惠", "牟璡熙", "洪凡資", "羅秘書"]
+      },
+      {
+        id: "descendants_sun",
+        region: "kr",
+        badge: "🇰🇷 韓劇《太陽的後裔》",
+        title: "太陽的後裔 • 烏魯克戰地戀曲",
+        synopsis: "特戰部隊大尉柳時鎮與外科醫生姜暮煙在戰地並肩作戰。",
+        roles: ["柳時鎮", "姜暮煙", "徐大英", "尹明珠", "丹尼爾", "李致勳", "阿古斯", "河子愛"]
+      },
+      {
+        id: "my_love_star",
+        region: "kr",
+        badge: "🇰🇷 韓劇《來自星星的你》",
+        title: "來自星星的你 • 外星教授與國民女神",
+        synopsis: "在地球生活四百年的都敏俊遇上大明星千頌伊。",
+        roles: ["都敏俊", "千頌伊", "李輝京", "劉世美", "李載京", "張英牧律師", "千允才", "洪福子"]
+      },
+
+      // --- 西方電影 / 名著 / 動漫 (west_classic) ---
+      {
+        id: "romeo_juliet",
+        region: "west_classic",
+        badge: "🌹 經典名著《羅密歐與茱麗葉》",
+        title: "羅密歐與茱麗葉 • 維洛納星月悲戀",
+        synopsis: "蒙太古與凱普萊特兩大世仇家族下，羅密歐與茱麗葉的炙熱愛戀。",
+        roles: ["羅密歐", "茱麗葉", "茂丘西奧", "提伯爾特", "勞倫斯神父", "乳母", "帕里斯伯爵", "班伏里奧"]
       },
       {
         id: "harry_potter",
-        badge: "🪄 奇幻《哈利波特》",
-        title: "霍格華茲 • 禁忌森林與魔法決鬥",
-        synopsis: "分類帽分配 8 位人物進入魔法世界展開奇幻冒險。",
-        roles: ["救世主主角", "冷靜策略軍師", "熱血衝動拍檔", "神秘黑魔王", "嚴厲魔藥教授", "古怪預言家", "魁地奇王牌", "忠心守護獸"]
+        region: "west_classic",
+        badge: "🪄 奇幻電影《哈利波特》",
+        title: "哈利波特 • 霍格華茲魔法世界",
+        synopsis: "哈利、妙麗與榮恩在霍格華茲對抗佛地魔與食死人。",
+        roles: ["哈利波特", "妙麗格蘭傑", "榮恩衛斯理", "鄧不利多", "石內卜", "佛地魔", "跩哥馬份", "海格"]
       },
       {
-        id: "empress_palace",
-        badge: "👑 古裝宮廷劇",
-        title: "紫禁深宮 • 鳳印爭奪戰",
-        synopsis: "後宮風雲暗湧，8 位人物各自執掌權謀與命運。",
-        roles: ["幕後逆襲女主", "高冷太后娘娘", "腹黑權臣軍師", "表面溫柔實則狠辣", "無辜吃瓜小主", "深情暗戀侍衛", "牆頭草大總管", "最終登頂掌權者"]
+        id: "twilight",
+        region: "west_classic",
+        badge: "🌙 奇幻電影《暮光之城》",
+        title: "暮光之城 • 福克斯森林之戀",
+        synopsis: "少女貝拉與吸血鬼愛德華、狼人雅各之間的宿命抉擇。",
+        roles: ["貝拉", "愛德華", "雅各", "愛麗絲", "賈斯柏", "卡萊爾", "維多利亞", "阿羅"]
       },
       {
-        id: "jujutsu_academy",
+        id: "titanic",
+        region: "west_classic",
+        badge: "🚢 經典電影《鐵達尼號》",
+        title: "鐵達尼號 • 大西洋永恆誓約",
+        synopsis: "頭等艙貴族少女蘿絲與三等艙畫家傑克在巨輪上的傾城之戀。",
+        roles: ["傑克", "蘿絲", "卡爾（未婚夫）", "蘿絲母親", "史密斯船長", "設計師湯瑪斯", "摩莉布朗", "大副默多克"]
+      },
+      {
+        id: "avengers",
+        region: "west_classic",
+        badge: "🦸 超英電影《復仇者聯盟》",
+        title: "復仇者聯盟 • 終局之戰集結",
+        synopsis: "地球最強英雄集結對抗薩諾斯奪取無限寶石。",
+        roles: ["鋼鐵人", "美國隊長", "雷神索爾", "黑寡婦", "綠巨人浩克", "鷹眼", "洛基", "薩諾斯"]
+      },
+      {
+        id: "frozen",
+        region: "west_classic",
+        badge: "❄️ 迪士尼《冰雪奇緣》",
+        title: "冰雪奇緣 • 艾倫戴爾魔法王國",
+        synopsis: "艾莎女王與安娜公主用真愛融化永恆寒冬。",
+        roles: ["艾莎（Elsa）", "安娜（Anna）", "雪寶（Olaf）", "阿克（Kristoff）", "漢斯王子", "馴鹿斯特", "石精靈長老", "威斯頓公爵"]
+      },
+      {
+        id: "spirited_away",
+        region: "west_classic",
+        badge: "🏮 動畫電影《千與千尋》",
+        title: "千與千尋 • 油屋神隱奇遇",
+        synopsis: "千尋誤闖神明湯屋，在白龍幫助下救回父母並找回名字。",
+        roles: ["千尋", "白龍", "無臉男", "湯婆婆", "錢婆婆", "鍋爐爺爺", "小玲", "坊寶寶"]
+      },
+      {
+        id: "jujutsu_kaisen",
+        region: "west_classic",
         badge: "🔥 動漫《咒術迴戰》",
-        title: "高專結界 • 特級領域展開",
-        synopsis: "特級咒靈現身，8 位人物組成最強特別任務小隊。",
-        roles: ["最強戰力天花板", "宿儺容器主角", "冷酷劍道擔當", "搞笑氣氛組", "智囊結界師", "神秘幕後黑手", "吐槽役隊長", "最後壓軸救場"]
+        title: "咒術迴戰 • 澀谷事變與領域展開",
+        synopsis: "咒術高專師生與特級咒靈展開生死對決。",
+        roles: ["五條悟", "虎杖悠仁", "伏黑惠", "釘崎野薔薇", "兩面宿儺", "夏油傑", "七海建人", "乙骨憂太"]
       },
       {
-        id: "twilight_romance",
-        badge: "🌙 電影《暮光之城》",
-        title: "迷霧森林 • 永恆誓約之夜",
-        synopsis: "月光灑落森林，8 位人物上演宿命與心跳交錯嘅故事。",
-        roles: ["清冷吸血鬼男主", "倔強人類女主", "陽光狼人守護者", "預知未來先知", "華麗家族長老", "反派獵手", "旁觀吃瓜好友", "命運轉折關鍵人"]
-      },
-      {
-        id: "fairy_ball",
-        badge: "🦋 童話秘境原創",
-        title: "水晶蝶舞 • 午夜城堡加冕夜",
-        synopsis: "透明蝴蝶引路走入童話城堡，8 位人物各司其職。",
-        roles: ["水晶鞋加冕主角", "蝴蝶仙子嚮導", "傲嬌小王子", "黑魔法女巫", "皇家司儀官", "笨拙小精靈", "神秘舞會嘉賓", "童話結局旁白"]
+        id: "red_chamber",
+        region: "west_classic",
+        badge: "📚 經典名著《紅樓夢》",
+        title: "紅樓夢 • 大觀園海棠詩社",
+        synopsis: "金陵十二釵與賈寶玉在大觀園中的詩意與悲歡。",
+        roles: ["林黛玉", "薛寶釵", "賈寶玉", "王熙鳳", "史湘雲", "妙玉", "劉姥姥", "賈母"]
       }
     ];
 
@@ -1144,7 +1475,7 @@
     }
 
     // =========================================================================
-    // 視圖切換與共用工具
+    // 全局組別選擇與共用工具（應用至所有模式）
     // =========================================================================
     let selectedCategory = "all";
     let currentMode = "blind";
@@ -1172,7 +1503,14 @@
         }
       });
       const count = getPoolByCategory(cat).length;
-      document.getElementById("selected-cat-info").textContent = `目前選擇：【${CATEGORY_LABELS[cat]}】共 ${count} 位候補人物`;
+      document.getElementById("selected-cat-info").textContent =
+        `目前全局組別：【${CATEGORY_LABELS[cat]}】共 ${count} 位候補人物（所有模式同步套用）`;
+      const partySel = document.getElementById("party-cat-select");
+      if (partySel) partySel.value = cat;
+    }
+
+    function syncCategoryFromPartySelect(cat) {
+      selectCategory(cat);
     }
 
     function showView(viewId) {
@@ -1220,7 +1558,7 @@
     }
 
     // =========================================================================
-    // 玩法一 & 二：盲排鎖死制 / 同場自由排位制（計入全服正式榜）
+    // 玩法一 & 二：盲排鎖死制 / 同場自由排位制（套用全局組別）
     // =========================================================================
     function startGame(mode) {
       sfxMagicPop();
@@ -1462,7 +1800,7 @@
     }
 
     // =========================================================================
-    // 獨立玩法 A：主題劇本選角排位（10人抽8個角色，不影響全服榜）
+    // 獨立玩法 A：主題劇本選角排位（套用全局組別，10人抽8個角色，不可多次填入）
     // =========================================================================
     let chosenScriptId = SCRIPTS[0].id;
     let scriptTenPool = [];
@@ -1471,6 +1809,7 @@
 
     function openScriptSetup() {
       sfxMagicPop();
+      document.getElementById("script-setup-cat-badge").textContent = `${CATEGORY_LABELS[selectedCategory]}組別`;
       showView("view-script");
       showScriptSetup();
     }
@@ -1478,15 +1817,32 @@
     function showScriptSetup() {
       document.getElementById("script-setup-box").classList.remove("hidden");
       document.getElementById("script-casting-box").classList.add("hidden");
+      renderScriptGrid();
+    }
+
+    function renderScriptGrid() {
+      const regionVal = document.getElementById("script-region-filter").value;
+      const kw = document.getElementById("script-search-input").value.trim().toLowerCase();
+
+      const filtered = SCRIPTS.filter(sc => {
+        const matchReg = regionVal === "all" || sc.region === regionVal;
+        const matchKw = !kw || sc.title.toLowerCase().includes(kw) || sc.badge.toLowerCase().includes(kw) || sc.roles.some(r => r.toLowerCase().includes(kw));
+        return matchReg && matchKw;
+      });
 
       const grid = document.getElementById("script-choices-grid");
-      grid.innerHTML = SCRIPTS.map(sc => {
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-center text-xs text-[#6e4b82] py-6 col-span-2">搵唔到符合關鍵字嘅劇本，試下清空搜尋字眼！</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(sc => {
         const active = sc.id === chosenScriptId;
         return `
-          <div onclick="selectScriptCard('${sc.id}')" class="p-4 rounded-2xl cursor-pointer transition border-2 ${active ? "bg-pink-100/90 border-pink-400 shadow" : "bg-white/75 border-purple-100 hover:bg-white"}">
+          <div onclick="selectScriptCard('${sc.id}')" class="p-3.5 rounded-2xl cursor-pointer transition border-2 ${active ? "bg-pink-100/90 border-pink-400 shadow" : "bg-white/75 border-purple-100 hover:bg-white"}">
             <span class="text-[11px] font-black text-purple-700">${sc.badge}</span>
-            <h4 class="font-black text-sm sm:text-base text-[#3b1d4a] mt-0.5">${escapeHtml(sc.title)}</h4>
-            <p class="text-xs text-[#634275] mt-1 line-clamp-2">${escapeHtml(sc.synopsis)}</p>
+            <h4 class="font-black text-sm text-[#3b1d4a] mt-0.5">${escapeHtml(sc.title)}</h4>
+            <p class="text-[11px] text-[#634275] mt-1 line-clamp-2">${escapeHtml(sc.roles.slice(0, 4).join("、"))}...</p>
           </div>
         `;
       }).join("");
@@ -1495,24 +1851,28 @@
     function selectScriptCard(id) {
       sfxClickSoft();
       chosenScriptId = id;
-      showScriptSetup();
+      renderScriptGrid();
     }
 
     function pickRandomScript() {
       sfxMagicPop();
       const rand = SCRIPTS[Math.floor(Math.random() * SCRIPTS.length)];
       chosenScriptId = rand.id;
-      showScriptSetup();
+      document.getElementById("script-region-filter").value = "all";
+      document.getElementById("script-search-input").value = "";
+      renderScriptGrid();
     }
 
     function startScriptCasting() {
       sfxMagicPop();
       const sc = SCRIPTS.find(s => s.id === chosenScriptId) || SCRIPTS[0];
-      scriptTenPool = shuffleArray(CHARACTERS).slice(0, 10);
+      const activePool = getPoolByCategory(selectedCategory);
+      scriptTenPool = shuffleArray(activePool).slice(0, Math.min(10, activePool.length));
       scriptAssignedRoles = Array(8).fill(null);
       selectedPoolCharId = scriptTenPool[0]?.id || null;
 
       document.getElementById("active-script-badge").textContent = sc.badge;
+      document.getElementById("active-script-cat-badge").textContent = CATEGORY_LABELS[selectedCategory];
       document.getElementById("active-script-title").textContent = sc.title;
       document.getElementById("active-script-synopsis").textContent = sc.synopsis;
 
@@ -1523,7 +1883,15 @@
 
     function rerollAllTenScriptPool() {
       sfxTrashSoft();
-      scriptTenPool = shuffleArray(CHARACTERS).slice(0, 10);
+      const activePool = getPoolByCategory(selectedCategory);
+      scriptTenPool = shuffleArray(activePool).slice(0, Math.min(10, activePool.length));
+      scriptAssignedRoles = Array(8).fill(null);
+      selectedPoolCharId = scriptTenPool[0]?.id || null;
+      renderScriptCasting();
+    }
+
+    function clearAllScriptRoles() {
+      sfxClickSoft();
       scriptAssignedRoles = Array(8).fill(null);
       selectedPoolCharId = scriptTenPool[0]?.id || null;
       renderScriptCasting();
@@ -1534,19 +1902,25 @@
       const assignedIds = new Set(scriptAssignedRoles.filter(Boolean).map(c => c.id));
       document.getElementById("script-cast-count").textContent = `已選角：${assignedIds.size} / 8`;
 
+      // 如果當前選中嘅人已經被填入，自動跳去下一位未分配嘅人物
+      if (selectedPoolCharId && assignedIds.has(selectedPoolCharId)) {
+        const nextAvailable = scriptTenPool.find(c => !assignedIds.has(c.id));
+        selectedPoolCharId = nextAvailable ? nextAvailable.id : null;
+      }
+
       const poolEl = document.getElementById("script-ten-pool");
       poolEl.innerHTML = scriptTenPool.map(char => {
         const isUsed = assignedIds.has(char.id);
-        const isSelected = selectedPoolCharId === char.id;
+        const isSelected = !isUsed && selectedPoolCharId === char.id;
         return `
-          <button onclick="selectScriptPoolChar('${char.id}')" class="px-3 py-1.5 rounded-xl text-xs font-black transition border ${
-            isSelected
-              ? "bg-gradient-to-r from-pink-500 to-purple-500 text-white border-pink-400 scale-105 shadow"
-              : isUsed
-                ? "bg-purple-100/80 text-purple-800 border-purple-200 opacity-75"
+          <button onclick="selectScriptPoolChar('${char.id}')" ${isUsed ? "disabled" : ""} class="px-3 py-1.5 rounded-xl text-xs font-black transition border ${
+            isUsed
+              ? "bg-slate-100 text-slate-400 border-slate-200 line-through cursor-not-allowed"
+              : isSelected
+                ? "bg-gradient-to-r from-pink-500 to-purple-500 text-white border-pink-400 scale-105 shadow"
                 : "bg-white/95 text-[#3b1d4a] border-pink-200 hover:border-pink-400"
           }">
-            ${isUsed ? "✓ " : ""}${escapeHtml(char.name)}
+            ${isUsed ? "🔒 已填入：" : ""}${escapeHtml(char.name)}
           </button>
         `;
       }).join("");
@@ -1554,11 +1928,11 @@
       const rolesEl = document.getElementById("script-roles-list");
       rolesEl.innerHTML = sc.roles.map((roleLabel, idx) => {
         const currentChar = scriptAssignedRoles[idx];
-        const optionsHtml = [`<option value="">-- 揀選一位人物（10人中揀） --</option>`].concat(
+        const optionsHtml = [`<option value="">-- 揀選人物（不可重複） --</option>`].concat(
           scriptTenPool.map(c => {
             const usedElsewhere = scriptAssignedRoles.some((r, rIdx) => r && r.id === c.id && rIdx !== idx);
             const sel = currentChar && currentChar.id === c.id ? "selected" : "";
-            return `<option value="${c.id}" ${sel}>${escapeHtml(c.name)}${usedElsewhere ? "（已配其他角）" : ""}</option>`;
+            return `<option value="${c.id}" ${sel} ${usedElsewhere ? "disabled" : ""}>${escapeHtml(c.name)}${usedElsewhere ? "（已填入其他角）" : ""}</option>`;
           })
         ).join("");
 
@@ -1569,10 +1943,10 @@
               <span class="font-black text-sm text-[#3b1d4a]">${escapeHtml(roleLabel)}</span>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="assignSelectedToRole(${idx})" class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-black shrink-0">
+              <button onclick="assignSelectedToRole(${idx})" ${!selectedPoolCharId ? "disabled" : ""} class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 disabled:opacity-40 text-pink-700 text-xs font-black shrink-0">
                 填入選中人
               </button>
-              <select onchange="onRoleSelectChange(${idx}, this.value)" class="px-3 py-1.5 rounded-xl bg-white/90 border border-purple-200 text-xs font-black text-[#3b1d4a] min-w-[155px]">
+              <select onchange="onRoleSelectChange(${idx}, this.value)" class="px-3 py-1.5 rounded-xl bg-white/90 border border-purple-200 text-xs font-black text-[#3b1d4a] min-w-[165px]">
                 ${optionsHtml}
               </select>
             </div>
@@ -1582,6 +1956,8 @@
     }
 
     function selectScriptPoolChar(id) {
+      const isAlreadyUsed = scriptAssignedRoles.some(r => r && r.id === id);
+      if (isAlreadyUsed) return;
       sfxClickSoft();
       selectedPoolCharId = id;
       renderScriptCasting();
@@ -1589,6 +1965,11 @@
 
     function assignSelectedToRole(roleIdx) {
       if (!selectedPoolCharId) return;
+      // 嚴格防止重複填入
+      if (scriptAssignedRoles.some((r, idx) => r && r.id === selectedPoolCharId && idx !== roleIdx)) {
+        alert("呢位人物已經填入咗其他角色啦，唔可以多次填入！");
+        return;
+      }
       const char = scriptTenPool.find(c => c.id === selectedPoolCharId);
       if (!char) return;
       sfxMagicPop();
@@ -1601,6 +1982,11 @@
       if (!charId) {
         scriptAssignedRoles[roleIdx] = null;
       } else {
+        if (scriptAssignedRoles.some((r, idx) => r && r.id === charId && idx !== roleIdx)) {
+          alert("呢位人物已經填入咗其他角色，不可多次填入！");
+          renderScriptCasting();
+          return;
+        }
         scriptAssignedRoles[roleIdx] = scriptTenPool.find(c => c.id === charId) || null;
       }
       renderScriptCasting();
@@ -1618,12 +2004,12 @@
       const assignedIds = new Set(scriptAssignedRoles.map(c => c.id));
       const benchChars = scriptTenPool.filter(c => !assignedIds.has(c.id));
 
-      document.getElementById("poster-mode-tag").textContent = `${sc.badge} • 10抽8選角`;
+      document.getElementById("poster-mode-tag").textContent = `${sc.badge} • ${CATEGORY_LABELS[selectedCategory]}`;
       document.getElementById("poster-main-title").textContent = sc.title;
       document.getElementById("poster-subtitle-quote").textContent =
         benchChars.length > 0
           ? `🎬 落選替補席：${benchChars.map(b => `【${b.name}】`).join("、")}`
-          : "🎬 10 位入圍人物全數登場！";
+          : "🎬 入圍人物全數登場！";
       document.getElementById("poster-score-note").textContent = "✦ 獨立劇本選角 • 不影響全服正式榜";
 
       const body = document.getElementById("poster-body-content");
@@ -1640,14 +2026,14 @@
       }).join("");
 
       const lines = sc.roles.map((r, i) => `• ${r}：${scriptAssignedRoles[i].name}`).join("\n");
-      posterShareText = `🎬【${sc.title}】(${sc.badge})\n我嘅 8 人劇本選角陣容：\n${lines}\n\n👉 嚟玩埋一份：\n${window.location.href}`;
+      posterShareText = `🎬【${sc.title}】(${sc.badge} • ${CATEGORY_LABELS[selectedCategory]})\n我嘅 8 人劇本選角陣容：\n${lines}\n\n👉 嚟玩埋一份：\n${window.location.href}`;
 
       document.getElementById("btn-poster-replay").onclick = () => startScriptCasting();
       showView("view-share-poster");
     }
 
     // =========================================================================
-    // 獨立玩法 B：四殿氣質分座（8人入4座，不影響全服榜）
+    // 獨立玩法 B：四殿氣質分座（套用全局組別，8人入4座，不影響全服榜）
     // =========================================================================
     const HALLS = [
       { id: "love", title: "👑 本命真愛殿堂", desc: "最偏心、最想放喺心頭" },
@@ -1662,9 +2048,11 @@
 
     function startQuadrantGame() {
       sfxMagicPop();
-      quadPool = shuffleArray(CHARACTERS).slice(0, 8);
+      const activePool = getPoolByCategory(selectedCategory);
+      quadPool = shuffleArray(activePool).slice(0, Math.min(8, activePool.length));
       quadHalls = { love: [], like: [], tea: [], ice: [] };
       quadSelectedId = quadPool[0]?.id || null;
+      document.getElementById("quad-cat-badge").textContent = CATEGORY_LABELS[selectedCategory];
       renderQuadrantView();
       showView("view-quadrant");
     }
@@ -1743,7 +2131,7 @@
       sfxFairyWin();
       triggerFairyConfetti();
 
-      document.getElementById("poster-mode-tag").textContent = "🏰 四殿氣質分座 • 8人鑑定";
+      document.getElementById("poster-mode-tag").textContent = `🏰 四殿氣質分座 • ${CATEGORY_LABELS[selectedCategory]}`;
       document.getElementById("poster-main-title").textContent = "童話品味鑑定卡";
       document.getElementById("poster-subtitle-quote").textContent = "✨ 每一殿都反映出你獨一無二嘅審美與直覺！";
       document.getElementById("poster-score-note").textContent = "✦ 獨立趣味模式 • 不影響全服正式榜";
@@ -1760,14 +2148,14 @@
       }).join("");
 
       const textLines = HALLS.map(h => `${h.title}：${quadHalls[h.id].map(x => x.name).join("、")}`).join("\n");
-      posterShareText = `🏰【200人童話秘境 • 四殿氣質分座】\n${textLines}\n\n👉 嚟測你點分：\n${window.location.href}`;
+      posterShareText = `🏰【200人童話秘境 • 四殿氣質分座】(${CATEGORY_LABELS[selectedCategory]})\n${textLines}\n\n👉 嚟測你點分：\n${window.location.href}`;
 
       document.getElementById("btn-poster-replay").onclick = () => startQuadrantGame();
       showView("view-share-poster");
     }
 
     // =========================================================================
-    // 玩法三：朋友雙人猜心戰（分開 normal / special，10人徹底大洗牌，不計全服榜）
+    // 玩法三：朋友雙人猜心戰（套用全局組別，normal / special，10人徹底大洗牌，不計全服榜）
     // =========================================================================
     const GIMMICK_CARDS = [
       {
@@ -1788,13 +2176,13 @@
     ];
 
     let partyState = {
-      subMode: "normal", // "normal" | "special"
+      subMode: "normal",
       rankerName: "玩家 A",
       guesserName: "玩家 B",
       category: "all",
       pool: [],
-      secretList: [], // 10 人
-      guessList: [],  // 10 人
+      secretList: [],
+      guessList: [],
       gimmick: null,
       fogIndices: new Set(),
       rankSwapIdx: null,
@@ -1823,13 +2211,14 @@
       clearPartyTimer();
       sfxMagicPop();
       partyState.subMode = subMode;
+      document.getElementById("party-cat-select").value = selectedCategory;
 
       if (subMode === "normal") {
-        document.getElementById("party-mode-pill").textContent = "🌸 正常猜心版 • 10人徹底大洗牌 • 不計全服榜";
+        document.getElementById("party-mode-pill").textContent = `🌸 正常猜心版 • ${CATEGORY_LABELS[selectedCategory]} • 10人大洗牌`;
         document.getElementById("party-setup-title").textContent = "雙人正常猜心戰（10 人大洗牌）";
         document.getElementById("party-setup-desc").innerHTML = "排位者排好 <strong>10 人</strong>後，猜題者會迎嚟<strong>成個 10 人大洗牌</strong>！估中猜題者 <strong>+1 分</strong>，估唔中排位者 <strong>+1 分</strong>。";
       } else {
-        document.getElementById("party-mode-pill").textContent = "✨ 特別搞事版 • 10人大洗牌 + 1張魔法卡 • 不計全服榜";
+        document.getElementById("party-mode-pill").textContent = `✨ 特別搞事版 • ${CATEGORY_LABELS[selectedCategory]} • 10人大洗牌 + 1魔法卡`;
         document.getElementById("party-setup-title").textContent = "雙人特別搞事猜心戰（10 人大洗牌）";
         document.getElementById("party-setup-desc").innerHTML = "排位者排好 <strong>10 人</strong>後，系統會<strong>只抽 1 張童話魔法卡</strong>（無鏡像大挪移），猜題者做 <strong>10 人大洗牌</strong>估位！";
       }
@@ -1843,6 +2232,7 @@
       partyState.rankerName = document.getElementById("party-ranker-name").value.trim() || "玩家 A";
       partyState.guesserName = document.getElementById("party-guesser-name").value.trim() || "玩家 B";
       partyState.category = document.getElementById("party-cat-select").value;
+      selectedCategory = partyState.category;
       partyState.pool = shuffleArray(getPoolByCategory(partyState.category));
 
       const countNeeded = Math.min(10, partyState.pool.length);
@@ -1854,7 +2244,7 @@
       partyState.fogIndices = new Set();
       partyState.timedOut = false;
 
-      document.getElementById("party-rank-heading").textContent = `🤫 輪到【${partyState.rankerName}】秘密排 ${partyState.secretList.length} 人`;
+      document.getElementById("party-rank-heading").textContent = `🤫 輪到【${partyState.rankerName}】秘密排 ${partyState.secretList.length} 人（${CATEGORY_LABELS[partyState.category]}）`;
       renderPartyRankList();
       showPartyStep("party-step-rank");
     }
@@ -1922,7 +2312,6 @@
 
       const gimmickBox = document.getElementById("party-single-gimmick-box");
       if (partyState.subMode === "special") {
-        // 只隨機抽 1 張童話魔法卡
         const card = GIMMICK_CARDS[Math.floor(Math.random() * GIMMICK_CARDS.length)];
         partyState.gimmick = card;
         partyState.fogIndices = new Set();
@@ -1944,7 +2333,6 @@
     }
 
     function performTrueFullShuffle(arr) {
-      // 確保洗牌後唔會完全一樣
       let shuffled = shuffleArray(arr);
       let guard = 0;
       while (shuffled.every((c, i) => c.id === arr[i].id) && guard < 10) {
@@ -2120,7 +2508,7 @@
           ? `🎭【${partyState.rankerName}】勝出（${rankerScore} vs ${guesserScore}）！`
           : `🤝 打成平手（${guesserScore} vs ${rankerScore}）！`;
 
-      const subTag = partyState.subMode === "normal" ? "正常猜心版 • 10人大洗牌" : `特別搞事版 • ${partyState.gimmick.title}`;
+      const subTag = partyState.subMode === "normal" ? `正常猜心版 • ${CATEGORY_LABELS[partyState.category]}` : `特別搞事版 • ${partyState.gimmick.title}`;
       document.getElementById("poster-mode-tag").textContent = `💞 雙人猜心戰 • ${subTag}`;
       document.getElementById("poster-main-title").textContent = winnerText;
       document.getElementById("poster-subtitle-quote").textContent =
